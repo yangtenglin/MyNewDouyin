@@ -9,8 +9,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,12 +22,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyNewDouyinTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "World",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+//                val navController = rememberNavController()
+//                // 获取当前导航栈的顶层路由
+//                val currentBackStack by navController.currentBackStackEntryAsState()
+//                val currentRoute = currentBackStack?.destination?.route
+
             }
         }
     }
