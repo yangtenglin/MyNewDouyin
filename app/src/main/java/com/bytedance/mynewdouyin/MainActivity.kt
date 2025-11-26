@@ -16,6 +16,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
+import com.bytedance.mynewdouyin.ui.message.MessageScreen
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
 
 class MainActivity : ComponentActivity() {
@@ -38,24 +39,8 @@ class MainActivity : ComponentActivity() {
 //                // 获取当前导航栈的顶层路由
 //                val currentBackStack by navController.currentBackStackEntryAsState()
 //                val currentRoute = currentBackStack?.destination?.route
-
+                MessageScreen()
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MyNewDouyinTheme {
-        Greeting("Android")
     }
 }

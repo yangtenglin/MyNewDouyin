@@ -6,7 +6,9 @@ import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import java.util.Date
 
-
+/**
+ * 消息实体
+ */
 @Entity(tableName = "message")
 data class Message(
     @PrimaryKey
