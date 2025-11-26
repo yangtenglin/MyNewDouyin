@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -77,7 +78,7 @@ fun ConversationList(
             key = { it.conversationId }
         ) { item ->
             ConversationRow(item = item, onClick = { onItemClick(item.conversationId) })
-            Divider()
+            HorizontalDivider()
         }
         
         // 底部加载指示器
