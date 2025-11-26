@@ -17,17 +17,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.bytedance.mynewdouyin.constants.NavRoutes
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
 import com.bytedance.mynewdouyin.ui.message.MessageScreen
 import com.bytedance.mynewdouyin.ui.note.NoteScreen
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
 import dagger.hilt.android.AndroidEntryPoint
-
-// 定义导航路由常量
-object NavRoutes {
-    const val MESSAGE_SCREEN = "message"
-    const val NOTE_SCREEN = "note"
-}
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
