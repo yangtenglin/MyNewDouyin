@@ -25,7 +25,11 @@ class ConversationListViewModel @Inject constructor(
 
     private fun loadInitialData() {
         viewModelScope.launch {
-            _conversations.value = repository.getConversationList()
+            repository
+                .observeConversationList()  // Flow<List<ConversationListItem>>
+                .collect { list ->
+                    _conversations.value = list
+                }
         }
     }
 

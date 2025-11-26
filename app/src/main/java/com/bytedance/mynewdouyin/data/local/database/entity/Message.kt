@@ -11,17 +11,12 @@ import java.util.Date
  */
 @Entity(tableName = "message")
 data class Message(
-    @PrimaryKey
-    val id : String,
-    val userId: String,
-    val nickname: String,
-    val userAvatar: String,
-    val contentText: String,
-    val contentImageUrl: String?,
-    val contentImageThumbnailUrl: String?,
-    val contentButtonText: String?,
-    val contentActionUrl: String?,
+    @PrimaryKey(autoGenerate = true)
+    val id : Long = 0L,
+    val conversationId: String,
+    val senderId: String,
     val contentType: String,
-    val timestamp: Date,
+    val content: String,
+    val timestamp: Long,
     var isRead: Boolean = false
 )

@@ -17,5 +17,6 @@ data class Conversation (
     val unreadCount: Int = 0,
     val isPinned: Boolean = false,
     val isMuted: Boolean = false,
+    val isOfficial: Boolean = false,
     val lastModified: Long = System.currentTimeMillis()
 )

@@ -15,5 +15,6 @@ data class User(
     val phone : String,
     val sex : Int,
     val nickname : String,
-    val avatarUrl : String
+    val avatarUrl : String,
+    val isStranger : Boolean
 )

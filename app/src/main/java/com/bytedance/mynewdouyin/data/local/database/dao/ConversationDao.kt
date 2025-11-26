@@ -6,13 +6,19 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
+import com.bytedance.mynewdouyin.data.local.database.entity.Friend
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 public interface ConversationDao {
     @Query("SELECT * FROM conversation")
-    fun getAllConversations(): List<Conversation?>
+    fun getAllConversations(): List<Conversation>
+
+    @Query("SELECT * FROM conversation ORDER BY isPinned DESC, lastMessageTimestamp DESC")
+    fun observeConversations(): Flow<List<Conversation>>
+
     @Insert
-    fun insertConversation(conversation: Conversation)
+    fun insert(conversation: Conversation)
 
     @Delete
     fun deleteConversation(conversation: Conversation)

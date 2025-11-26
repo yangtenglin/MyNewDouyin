@@ -6,11 +6,15 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.bytedance.mynewdouyin.data.local.database.entity.User
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 public interface UserDao {
     @Query("SELECT * FROM user")
     fun getAllUsers(): List<User?>
+
+    @Query("SELECT * FROM user")
+    fun observeUsers(): Flow<List<User>>
 
     @Insert
     fun insertUser(user: User)

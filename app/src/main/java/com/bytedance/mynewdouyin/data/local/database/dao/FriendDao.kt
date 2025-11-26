@@ -1,0 +1,24 @@
+package com.bytedance.mynewdouyin.data.local.database.dao
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import com.bytedance.mynewdouyin.data.local.database.entity.Friend
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface FriendDao {
+
+    @Query("SELECT * FROM friend WHERE ownerId = :ownerId")
+    fun getAllFriends(ownerId: String): Flow<List<Friend>>
+
+    @Query("SELECT * FROM friend WHERE ownerId = :ownerId")
+    fun observeFriends(ownerId: String): Flow<List<Friend>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(friend: Friend)
+
+    @Query("DELETE FROM friend WHERE ownerId = :ownerId")
+    suspend fun clearByOwner(ownerId: String)
+}
