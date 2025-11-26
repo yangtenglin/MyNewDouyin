@@ -12,6 +12,7 @@ import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
 @Composable
 fun MessageScreen(
     modifier: Modifier = Modifier,
+    onAvatarClick: (String) -> Unit,
     viewModel: ConversationListViewModel = hiltViewModel()
 ) {
     Column(modifier = modifier) {
@@ -25,6 +26,7 @@ fun MessageScreen(
             onItemClick = { id ->
                 viewModel.onItemClick(id)
             },
+            onAvatarClick = onAvatarClick,
             onLoadMore = {
                 viewModel.loadMore()
             }

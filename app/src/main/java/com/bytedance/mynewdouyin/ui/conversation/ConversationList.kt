@@ -50,6 +50,7 @@ fun ConversationList(
     items: List<ConversationModel>,
     isLoading: Boolean,
     onItemClick: (String) -> Unit,
+    onAvatarClick: (String) -> Unit,
     onLoadMore: () -> Unit
 ) {
     val listState = rememberLazyListState()
@@ -78,7 +79,11 @@ fun ConversationList(
             items = items,
             key = { it.conversationId }
         ) { item ->
-            ConversationRow(item = item, onClick = { onItemClick(item.conversationId) })
+            ConversationRow(
+                item = item, 
+                onClick = { onItemClick(item.conversationId) },
+                onAvatarClick = { onAvatarClick(item.otherUserId) }
+            )
             ConversationHorizontalDivider()
         }
         
@@ -99,7 +104,7 @@ fun ConversationList(
 }
 
 @Composable
-fun ConversationRow(item: ConversationModel, onClick: () -> Unit) {
+fun ConversationRow(item: ConversationModel, onClick: () -> Unit, onAvatarClick: () -> Unit) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -113,7 +118,8 @@ fun ConversationRow(item: ConversationModel, onClick: () -> Unit) {
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(CircleShape),
+                    .clip(CircleShape)
+                    .clickable { onAvatarClick() },
                 contentScale = ContentScale.Crop
             )
 

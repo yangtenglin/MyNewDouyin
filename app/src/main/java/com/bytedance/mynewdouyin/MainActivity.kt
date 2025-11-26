@@ -13,12 +13,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
 import com.bytedance.mynewdouyin.ui.message.MessageScreen
+import com.bytedance.mynewdouyin.ui.note.NoteScreen
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
 import dagger.hilt.android.AndroidEntryPoint
+
+// 定义导航路由常量
+object NavRoutes {
+    const val MESSAGE_SCREEN = "message"
+    const val NOTE_SCREEN = "note"
+}
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -39,14 +48,30 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyNewDouyinTheme {
+                val navController = rememberNavController()
+                
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
                 ) { // 安全内边距
                     innerPadding ->
-                    MessageScreen(
-                        modifier = Modifier
-                            .padding(innerPadding)
-                    )
+                    NavHost(
+                        navController = navController,
+                        startDestination = NavRoutes.MESSAGE_SCREEN,
+                        modifier = Modifier.padding(innerPadding)
+                    ) {
+                        composable(NavRoutes.MESSAGE_SCREEN) {
+                            MessageScreen(
+                                onAvatarClick = { userId ->
+                                    // 跳转到noteScreen
+                                    navController.navigate(NavRoutes.NOTE_SCREEN)
+                                },
+                                modifier = Modifier
+                            )
+                        }
+                        composable(NavRoutes.NOTE_SCREEN) {
+                            NoteScreen()
+                        }
+                    }
                 }
             }
         }
