@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bytedance.mynewdouyin.R
@@ -78,7 +79,7 @@ fun ConversationList(
             key = { it.conversationId }
         ) { item ->
             ConversationRow(item = item, onClick = { onItemClick(item.conversationId) })
-            HorizontalDivider()
+            ConversationHorizontalDivider()
         }
         
         // 底部加载指示器
@@ -162,4 +163,20 @@ fun ConversationRow(item: ConversationModel, onClick: () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+fun ConversationHorizontalDivider(
+    modifier: Modifier = Modifier,
+    thickness: Dp = 0.3.dp,
+    color: Color = MaterialTheme.colorScheme.surfaceVariant,
+    startIndent: Dp = 76.dp,
+    endIndent: Dp = 0.dp
+){
+    HorizontalDivider(
+        modifier = modifier
+            .padding(start = startIndent, end = endIndent),
+        thickness = thickness,
+        color = color
+    )
 }
