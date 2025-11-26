@@ -23,12 +23,14 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    // 日志标识
     companion object {
         private const val TAG = "MainActivity"
     }
 
     lateinit var database: AppDatabase
         private set
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //创建本地数据库
@@ -39,11 +41,11 @@ class MainActivity : ComponentActivity() {
             MyNewDouyinTheme {
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
-                ) { innerPadding ->
+                ) { // 安全内边距
+                    innerPadding ->
                     MessageScreen(
-                        // 如果 MessageScreen 里有根布局 Modifier，可以把 padding 继续传进去
                         modifier = Modifier
-                            .padding(innerPadding) // Scaffold 的 padding（含状态栏/导航栏）
+                            .padding(innerPadding)
                     )
                 }
             }

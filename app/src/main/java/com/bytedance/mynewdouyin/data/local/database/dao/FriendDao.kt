@@ -17,7 +17,7 @@ interface FriendDao {
     fun observeFriends(ownerId: String): Flow<List<Friend>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun upsert(friend: Friend)
+    suspend fun insert(friend: Friend)
 
     @Query("DELETE FROM friend WHERE ownerId = :ownerId")
     suspend fun clearByOwner(ownerId: String)

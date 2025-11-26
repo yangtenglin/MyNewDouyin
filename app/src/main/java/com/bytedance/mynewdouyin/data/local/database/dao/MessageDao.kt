@@ -3,6 +3,7 @@ package com.bytedance.mynewdouyin.data.local.database.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
@@ -12,7 +13,7 @@ public interface MessageDao {
     @Query("SELECT * FROM message")
     fun getAllMessages(): List<Message?>?
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertMessage(message: Message)
 
     @Delete

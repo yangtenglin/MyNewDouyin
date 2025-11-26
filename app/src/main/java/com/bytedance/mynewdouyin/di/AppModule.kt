@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
 import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
+import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
 import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
 import com.google.gson.Gson
 import dagger.Module
@@ -44,4 +45,8 @@ object AppModule {
     @Provides
     fun provideFriendDao(db: AppDatabase): FriendDao =
         db.friendDao()
+
+    @Provides
+    fun provideMessageDao(db: AppDatabase): MessageDao =
+        db.messageDao()
 }

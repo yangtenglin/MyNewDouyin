@@ -15,10 +15,13 @@ fun MessageScreen(
     viewModel: ConversationListViewModel = hiltViewModel()
 ) {
     Column(modifier = modifier) {
+        // 从ViewModel获取会话列表数据和加载状态
         val items by viewModel.conversations.collectAsState()
+        val isLoading by viewModel.isLoading.collectAsState()
 
         ConversationList(
             items = items,
+            isLoading = isLoading,
             onItemClick = { id ->
                 viewModel.onItemClick(id)
             },

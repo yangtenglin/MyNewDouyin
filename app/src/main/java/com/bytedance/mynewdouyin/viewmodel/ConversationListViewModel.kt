@@ -3,7 +3,7 @@ package com.bytedance.mynewdouyin.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bytedance.mynewdouyin.data.respository.ConversationRepository
-import com.bytedance.mynewdouyin.ui.components.ConversationListItem
+import com.bytedance.mynewdouyin.data.model.ConversationModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,23 +15,36 @@ class ConversationListViewModel @Inject constructor(
     private val repository: ConversationRepository
 ) : ViewModel() {
 
-    // 对外只读的会话列表
-    private val _conversations = MutableStateFlow<List<ConversationListItem>>(emptyList())
-    val conversations: StateFlow<List<ConversationListItem>> = _conversations
-    // 模拟加载数据
+    companion object {
+        private const val TAG = "ConversationListViewModel"
+    }
+
+    // 会话列表
+    private val _conversations = MutableStateFlow<List<ConversationModel>>(emptyList())
+    val conversations: StateFlow<List<ConversationModel>> = _conversations
+    
+    // 加载状态
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
+    // 加载数据
     init {
         loadInitialData()
     }
 
     private fun loadInitialData() {
-
+        // 初始化表数据
         viewModelScope.launch {
-            repository.initFromJson()
+            try {
+                _isLoading.value = true
+                repository.initAllTablesFromJson()
+            } finally {
+                _isLoading.value = false
+            }
         }
 
         viewModelScope.launch {
             repository
-                .observeConversationList()  // Flow<List<ConversationListItem>>
+                .observeConversationList()  // Flow<List<ConversationModel>>
                 .collect { list ->
                     _conversations.value = list
                 }
@@ -40,16 +53,31 @@ class ConversationListViewModel @Inject constructor(
 
     // 下拉到底部时加载更多
     fun loadMore() {
+
+        // 避免重复加载
+        if (_isLoading.value) return
+        
         viewModelScope.launch {
-            val current = _conversations.value
-            val nextId = (current.size + 1).toString()
-            _conversations.value = current + ConversationListItem(
-                id = nextId,
-                nickname = "新好友 $nextId",
-                lastMessage = "新消息",
-                timestamp = System.currentTimeMillis(),
-                unreadCount = 0
-            )
+            _isLoading.value = true
+            try {
+                val current = _conversations.value
+                val nextId = (current.size + 1).toString()
+                // 模拟网络延迟
+                kotlinx.coroutines.delay(500)
+                _conversations.value = current + ConversationModel(
+                    conversationId = nextId,
+                    otherUserId = nextId,
+                    nickname = "新好友 $nextId",
+                    note = null,
+                    lastMessage = "新消息",
+                    lastMessageTimestamp = System.currentTimeMillis(),
+                    unreadCount = 0,
+                    isPinned = false,
+                    isOfficial = false,
+                )
+            } finally {
+                _isLoading.value = false
+            }
         }
     }
 

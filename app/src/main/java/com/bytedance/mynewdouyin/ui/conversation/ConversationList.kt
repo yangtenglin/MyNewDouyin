@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -34,26 +35,34 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bytedance.mynewdouyin.R
-import com.bytedance.mynewdouyin.ui.components.ConversationListItem
+import com.bytedance.mynewdouyin.data.model.ConversationModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
 
 @Composable
 fun ConversationList(
-    items: List<ConversationListItem>,
+    items: List<ConversationModel>,
+    isLoading: Boolean,
     onItemClick: (String) -> Unit,
     onLoadMore: () -> Unit
 ) {
     val listState = rememberLazyListState()
-    val coroutineScope = rememberCoroutineScope()
+    val scope = rememberCoroutineScope()
 
     // 监听滚动到接近底部以触发加载更多
-    LaunchedEffect(listState) {
+    LaunchedEffect(listState, items) {
         snapshotFlow { listState.layoutInfo }
             .map { layout -> layout.visibleItemsInfo.lastOrNull()?.index ?: -1 }
             .distinctUntilChanged()
-            .filter { lastIndex -> lastIndex >= items.size - 1 && items.isNotEmpty() }
+            .filter { lastIndex -> 
+                // 当滚动到列表的80%位置或接近底部时触发加载更多
+                (lastIndex >= items.size * 0.8 && items.isNotEmpty()) ||
+                (lastIndex >= items.size - 1 && items.isNotEmpty())
+            }
             .collect {
                 onLoadMore()
             }
@@ -65,16 +74,30 @@ fun ConversationList(
     ) {
         items(
             items = items,
-            key = { it.id }
+            key = { it.conversationId }
         ) { item ->
-            ConversationRow(item = item, onClick = { onItemClick(item.id) })
+            ConversationRow(item = item, onClick = { onItemClick(item.conversationId) })
             Divider()
+        }
+        
+        // 底部加载指示器
+        if (isLoading) {
+            item {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
         }
     }
 }
 
 @Composable
-fun ConversationRow(item: ConversationListItem, onClick: () -> Unit) {
+fun ConversationRow(item: ConversationModel, onClick: () -> Unit) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -105,7 +128,7 @@ fun ConversationRow(item: ConversationListItem, onClick: () -> Unit) {
                     Spacer(modifier = Modifier.weight(1f))
                     // 时间
                     Text(
-                        text = formatTimeShort(item.timestamp),
+                        text = item.formattedTime,
                         fontSize = 12.sp,
                         color = Color.Gray
                     )
@@ -138,10 +161,4 @@ fun ConversationRow(item: ConversationListItem, onClick: () -> Unit) {
             }
         }
     }
-}
-
-// 简单时间
-fun formatTimeShort(ts: Long): String {
-    // TODO: 需具体实现
-    return "刚刚"
 }

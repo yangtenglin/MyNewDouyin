@@ -3,6 +3,7 @@ package com.bytedance.mynewdouyin.data.local.database.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
@@ -17,7 +18,7 @@ public interface ConversationDao {
     @Query("SELECT * FROM conversation ORDER BY isPinned DESC, lastMessageTimestamp DESC")
     fun observeConversations(): Flow<List<Conversation>>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(conversation: Conversation)
 
     @Delete
