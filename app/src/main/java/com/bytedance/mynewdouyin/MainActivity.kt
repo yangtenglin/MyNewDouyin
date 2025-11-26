@@ -18,7 +18,9 @@ import androidx.navigation.compose.rememberNavController
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
 import com.bytedance.mynewdouyin.ui.message.MessageScreen
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     companion object {

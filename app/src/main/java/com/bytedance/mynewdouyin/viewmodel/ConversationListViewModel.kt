@@ -2,17 +2,22 @@ package com.bytedance.mynewdouyin.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bytedance.mynewdouyin.data.respository.ConversationRepository
 import com.bytedance.mynewdouyin.ui.components.ConversationListItem
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class ConversationListViewModel : ViewModel() {
+@HiltViewModel
+class ConversationListViewModel @Inject constructor(
+    private val repository: ConversationRepository
+) : ViewModel() {
 
     // 对外只读的会话列表
     private val _conversations = MutableStateFlow<List<ConversationListItem>>(emptyList())
     val conversations: StateFlow<List<ConversationListItem>> = _conversations
-
     // 模拟加载数据
     init {
         loadInitialData()
@@ -20,22 +25,7 @@ class ConversationListViewModel : ViewModel() {
 
     private fun loadInitialData() {
         viewModelScope.launch {
-            _conversations.value = listOf(
-                ConversationListItem(
-                    id = "1",
-                    nickname = "好友 A",
-                    lastMessage = "最近怎么样？",
-                    timestamp = System.currentTimeMillis(),
-                    unreadCount = 2
-                ),
-                ConversationListItem(
-                    id = "2",
-                    nickname = "好友 B",
-                    lastMessage = "一起玩游戏吗？",
-                    timestamp = System.currentTimeMillis() - 60_000,
-                    unreadCount = 0
-                )
-            )
+            _conversations.value = repository.getConversationList()
         }
     }
 
