@@ -37,11 +37,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyNewDouyinTheme {
-//                val navController = rememberNavController()
-//                // 获取当前导航栈的顶层路由
-//                val currentBackStack by navController.currentBackStackEntryAsState()
-//                val currentRoute = currentBackStack?.destination?.route
-                MessageScreen()
+                Scaffold(
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    MessageScreen(
+                        // 如果 MessageScreen 里有根布局 Modifier，可以把 padding 继续传进去
+                        modifier = Modifier
+                            .padding(innerPadding) // Scaffold 的 padding（含状态栏/导航栏）
+                    )
+                }
             }
         }
     }
