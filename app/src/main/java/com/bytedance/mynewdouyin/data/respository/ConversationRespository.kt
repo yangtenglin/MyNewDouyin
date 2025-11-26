@@ -1,5 +1,6 @@
 package com.bytedance.mynewdouyin.data.respository
 
+import android.util.Log
 import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
 import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
@@ -24,13 +25,19 @@ class ConversationRepository @Inject constructor(
     //当前用户id
     private val currentUserId: String = "1"
 
+    companion object {
+        private const val TAG = "ConversationRepository"
+    }
+
     /**
      * 读取JSON数据存入数据库表
      */
     suspend fun initFromJson() = withContext(Dispatchers.IO) {
         val jsonList = jsonDataSource.loadConversationList()
+        Log.d(TAG,"成功读取到数据")
         val entities = jsonList.map { it.toEntity() }
         entities.forEach { conversationDao.insert(it) }
+        Log.d(TAG,"成功写入到数据库")
     }
 
     /**
