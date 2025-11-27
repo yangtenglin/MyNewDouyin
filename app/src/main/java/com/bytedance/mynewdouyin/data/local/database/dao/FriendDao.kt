@@ -24,4 +24,7 @@ interface FriendDao {
 
     @Query("DELETE FROM friend WHERE ownerId = :ownerId")
     suspend fun clearByOwner(ownerId: String)
+
+    @Query("UPDATE friend SET note = :note WHERE ownerId = :ownerId AND friendId = :friendId")
+    suspend fun updateNote(ownerId: String, friendId: String, note: String)
 }

@@ -38,4 +38,8 @@ class OtherUserRepository @Inject constructor(
             }
         }
     }
+
+    suspend fun updateNote(friendId: String, note: String) {
+        friendDao.updateNote(currentUserId, friendId, note)
+    }
 }

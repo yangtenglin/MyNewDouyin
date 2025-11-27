@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
@@ -17,7 +18,9 @@ class NoteViewModel @Inject constructor(
     private val otherUserRepository: OtherUserRepository
 ) : ViewModel() {
     private val _userId = MutableStateFlow("")
+    private val _noteText = MutableStateFlow("")
     val userId: StateFlow<String> = _userId
+    val noteText: StateFlow<String> = _noteText
     val otherUser: StateFlow<OtherUserModel?> = _userId
         .flatMapLatest { id ->
             otherUserRepository.observeOtherUser(id)
@@ -27,6 +30,18 @@ class NoteViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = null
         )
+
+    fun updateNoteText(text: String) {
+        _noteText.value = text
+    }
+
+    fun saveNote() {
+        viewModelScope.launch {
+            if (userId.value.isNotEmpty()) {
+                otherUserRepository.updateNote(userId.value, _noteText.value)
+            }
+        }
+    }
 
     fun setUserId(id: String) {
         _userId.value = id

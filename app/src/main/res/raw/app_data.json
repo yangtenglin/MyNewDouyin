@@ -59,6 +59,346 @@
       "nickname": "赵六",
       "avatarUrl": "https://example.com/avatar6.jpg",
       "isStranger": false
+    },
+    {
+      "id": "user_007",
+      "username": "user007",
+      "douyinNumber": "11111111",
+      "phone": "13400134000",
+      "sex": 1,
+      "nickname": "用户007",
+      "avatarUrl": "https://example.com/avatar7.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_008",
+      "username": "user008",
+      "douyinNumber": "22222222",
+      "phone": "13300133000",
+      "sex": 0,
+      "nickname": "用户008",
+      "avatarUrl": "https://example.com/avatar8.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_009",
+      "username": "user009",
+      "douyinNumber": "33333333",
+      "phone": "13200132000",
+      "sex": 1,
+      "nickname": "用户009",
+      "avatarUrl": "https://example.com/avatar9.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_010",
+      "username": "user010",
+      "douyinNumber": "44444444",
+      "phone": "13100131000",
+      "sex": 0,
+      "nickname": "用户010",
+      "avatarUrl": "https://example.com/avatar10.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_011",
+      "username": "user011",
+      "douyinNumber": "55555555",
+      "phone": "13000130000",
+      "sex": 1,
+      "nickname": "用户011",
+      "avatarUrl": "https://example.com/avatar11.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_012",
+      "username": "user012",
+      "douyinNumber": "66666666",
+      "phone": "15900159000",
+      "sex": 0,
+      "nickname": "用户012",
+      "avatarUrl": "https://example.com/avatar12.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_013",
+      "username": "user013",
+      "douyinNumber": "77777777",
+      "phone": "15800158000",
+      "sex": 1,
+      "nickname": "用户013",
+      "avatarUrl": "https://example.com/avatar13.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_014",
+      "username": "user014",
+      "douyinNumber": "99999999",
+      "phone": "15700157000",
+      "sex": 0,
+      "nickname": "用户014",
+      "avatarUrl": "https://example.com/avatar14.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_015",
+      "username": "user015",
+      "douyinNumber": "10101010",
+      "phone": "15600156000",
+      "sex": 1,
+      "nickname": "用户015",
+      "avatarUrl": "https://example.com/avatar15.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_016",
+      "username": "user016",
+      "douyinNumber": "12121212",
+      "phone": "15500155000",
+      "sex": 0,
+      "nickname": "用户016",
+      "avatarUrl": "https://example.com/avatar16.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_017",
+      "username": "user017",
+      "douyinNumber": "13131313",
+      "phone": "15400154000",
+      "sex": 1,
+      "nickname": "用户017",
+      "avatarUrl": "https://example.com/avatar17.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_018",
+      "username": "user018",
+      "douyinNumber": "14141414",
+      "phone": "15300153000",
+      "sex": 0,
+      "nickname": "用户018",
+      "avatarUrl": "https://example.com/avatar18.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_019",
+      "username": "user019",
+      "douyinNumber": "15151515",
+      "phone": "15200152000",
+      "sex": 1,
+      "nickname": "用户019",
+      "avatarUrl": "https://example.com/avatar19.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_020",
+      "username": "user020",
+      "douyinNumber": "16161616",
+      "phone": "15100151000",
+      "sex": 0,
+      "nickname": "用户020",
+      "avatarUrl": "https://example.com/avatar20.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_021",
+      "username": "user021",
+      "douyinNumber": "17171717",
+      "phone": "15000150000",
+      "sex": 1,
+      "nickname": "用户021",
+      "avatarUrl": "https://example.com/avatar21.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_022",
+      "username": "user022",
+      "douyinNumber": "18181818",
+      "phone": "18900189000",
+      "sex": 0,
+      "nickname": "用户022",
+      "avatarUrl": "https://example.com/avatar22.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_023",
+      "username": "user023",
+      "douyinNumber": "19191919",
+      "phone": "18800188000",
+      "sex": 1,
+      "nickname": "用户023",
+      "avatarUrl": "https://example.com/avatar23.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_024",
+      "username": "user024",
+      "douyinNumber": "20202020",
+      "phone": "18700187000",
+      "sex": 0,
+      "nickname": "用户024",
+      "avatarUrl": "https://example.com/avatar24.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_025",
+      "username": "user025",
+      "douyinNumber": "21212121",
+      "phone": "18600186000",
+      "sex": 1,
+      "nickname": "用户025",
+      "avatarUrl": "https://example.com/avatar25.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_026",
+      "username": "user026",
+      "douyinNumber": "22222222",
+      "phone": "18500185000",
+      "sex": 0,
+      "nickname": "用户026",
+      "avatarUrl": "https://example.com/avatar26.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_027",
+      "username": "user027",
+      "douyinNumber": "23232323",
+      "phone": "18400184000",
+      "sex": 1,
+      "nickname": "用户027",
+      "avatarUrl": "https://example.com/avatar27.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_028",
+      "username": "user028",
+      "douyinNumber": "24242424",
+      "phone": "18300183000",
+      "sex": 0,
+      "nickname": "用户028",
+      "avatarUrl": "https://example.com/avatar28.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_029",
+      "username": "user029",
+      "douyinNumber": "25252525",
+      "phone": "18200182000",
+      "sex": 1,
+      "nickname": "用户029",
+      "avatarUrl": "https://example.com/avatar29.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_030",
+      "username": "user030",
+      "douyinNumber": "26262626",
+      "phone": "18100181000",
+      "sex": 0,
+      "nickname": "用户030",
+      "avatarUrl": "https://example.com/avatar30.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_031",
+      "username": "user031",
+      "douyinNumber": "27272727",
+      "phone": "17900179000",
+      "sex": 1,
+      "nickname": "用户031",
+      "avatarUrl": "https://example.com/avatar31.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_032",
+      "username": "user032",
+      "douyinNumber": "28282828",
+      "phone": "17800178000",
+      "sex": 0,
+      "nickname": "用户032",
+      "avatarUrl": "https://example.com/avatar32.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_033",
+      "username": "user033",
+      "douyinNumber": "29292929",
+      "phone": "17700177000",
+      "sex": 1,
+      "nickname": "用户033",
+      "avatarUrl": "https://example.com/avatar33.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_034",
+      "username": "user034",
+      "douyinNumber": "30303030",
+      "phone": "17600176000",
+      "sex": 0,
+      "nickname": "用户034",
+      "avatarUrl": "https://example.com/avatar34.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_035",
+      "username": "user035",
+      "douyinNumber": "31313131",
+      "phone": "17500175000",
+      "sex": 1,
+      "nickname": "用户035",
+      "avatarUrl": "https://example.com/avatar35.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_036",
+      "username": "user036",
+      "douyinNumber": "32323232",
+      "phone": "17400174000",
+      "sex": 0,
+      "nickname": "用户036",
+      "avatarUrl": "https://example.com/avatar36.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_037",
+      "username": "user037",
+      "douyinNumber": "33333333",
+      "phone": "17300173000",
+      "sex": 1,
+      "nickname": "用户037",
+      "avatarUrl": "https://example.com/avatar37.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_038",
+      "username": "user038",
+      "douyinNumber": "34343434",
+      "phone": "17200172000",
+      "sex": 0,
+      "nickname": "用户038",
+      "avatarUrl": "https://example.com/avatar38.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_039",
+      "username": "user039",
+      "douyinNumber": "35353535",
+      "phone": "17100171000",
+      "sex": 1,
+      "nickname": "用户039",
+      "avatarUrl": "https://example.com/avatar39.jpg",
+      "isStranger": false
+    },
+    {
+      "id": "user_040",
+      "username": "user040",
+      "douyinNumber": "36363636",
+      "phone": "17000170000",
+      "sex": 0,
+      "nickname": "用户040",
+      "avatarUrl": "https://example.com/avatar40.jpg",
+      "isStranger": false
     }
   ],
   "friends": [
@@ -91,6 +431,210 @@
       "friendId": "user_006",
       "note": "羽毛球球友",
       "remark": "球友赵六"
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_007",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_008",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_009",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_010",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_011",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_012",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_013",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_014",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_015",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_016",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_017",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_018",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_019",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_020",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_021",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_022",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_023",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_024",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_025",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_026",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_027",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_028",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_029",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_030",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_031",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_032",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_033",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_034",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_035",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_036",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_037",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_038",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_039",
+      "note": "新好友",
+      "remark": null
+    },
+    {
+      "ownerId": "user_001",
+      "friendId": "user_040",
+      "note": "新好友",
+      "remark": null
     }
   ],
   "conversations": [
@@ -146,6 +690,391 @@
       "lastMessageTimestamp": 1732538400000,
       "unreadCount": 0,
       "isPinned": true,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_006",
+      "otherUserId": "user_007",
+      "lastMessageId": "msg_021",
+      "lastMessageContent": "你好，很高兴认识你",
+      "lastMessageTimestamp": 1732531200000,
+      "unreadCount": 2,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_007",
+      "otherUserId": "user_008",
+      "lastMessageId": "msg_022",
+      "lastMessageContent": "今天天气不错",
+      "lastMessageTimestamp": 1732524000000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_008",
+      "otherUserId": "user_009",
+      "lastMessageId": "msg_023",
+      "lastMessageContent": "在吗？有个问题想请教你",
+      "lastMessageTimestamp": 1732516800000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_009",
+      "otherUserId": "user_010",
+      "lastMessageId": "msg_024",
+      "lastMessageContent": "谢谢分享",
+      "lastMessageTimestamp": 1732509600000,
+      "unreadCount": 3,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_010",
+      "otherUserId": "user_011",
+      "lastMessageId": "msg_025",
+      "lastMessageContent": "明天见",
+      "lastMessageTimestamp": 1732502400000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_011",
+      "otherUserId": "user_012",
+      "lastMessageId": "msg_026",
+      "lastMessageContent": "好的，我知道了",
+      "lastMessageTimestamp": 1732495200000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_012",
+      "otherUserId": "user_013",
+      "lastMessageId": "msg_027",
+      "lastMessageContent": "这个想法不错",
+      "lastMessageTimestamp": 1732488000000,
+      "unreadCount": 2,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_013",
+      "otherUserId": "user_014",
+      "lastMessageId": "msg_028",
+      "lastMessageContent": "收到，谢谢",
+      "lastMessageTimestamp": 1732480800000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_014",
+      "otherUserId": "user_015",
+      "lastMessageId": "msg_029",
+      "lastMessageContent": "没问题，我会处理的",
+      "lastMessageTimestamp": 1732473600000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_015",
+      "otherUserId": "user_016",
+      "lastMessageId": "msg_030",
+      "lastMessageContent": "期待你的回复",
+      "lastMessageTimestamp": 1732466400000,
+      "unreadCount": 4,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_016",
+      "otherUserId": "user_017",
+      "lastMessageId": "msg_031",
+      "lastMessageContent": "好的，没问题",
+      "lastMessageTimestamp": 1732459200000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_017",
+      "otherUserId": "user_018",
+      "lastMessageId": "msg_032",
+      "lastMessageContent": "谢谢",
+      "lastMessageTimestamp": 1732452000000,
+      "unreadCount": 2,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_018",
+      "otherUserId": "user_019",
+      "lastMessageId": "msg_033",
+      "lastMessageContent": "我明白了",
+      "lastMessageTimestamp": 1732444800000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_019",
+      "otherUserId": "user_020",
+      "lastMessageId": "msg_034",
+      "lastMessageContent": "好的，我会尽快回复你",
+      "lastMessageTimestamp": 1732437600000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_020",
+      "otherUserId": "user_021",
+      "lastMessageId": "msg_035",
+      "lastMessageContent": "这个项目很有趣",
+      "lastMessageTimestamp": 1732430400000,
+      "unreadCount": 3,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_021",
+      "otherUserId": "user_022",
+      "lastMessageId": "msg_036",
+      "lastMessageContent": "是的，我同意",
+      "lastMessageTimestamp": 1732423200000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_022",
+      "otherUserId": "user_023",
+      "lastMessageId": "msg_037",
+      "lastMessageContent": "好的，谢谢",
+      "lastMessageTimestamp": 1732416000000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_023",
+      "otherUserId": "user_024",
+      "lastMessageId": "msg_038",
+      "lastMessageContent": "没问题",
+      "lastMessageTimestamp": 1732408800000,
+      "unreadCount": 2,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_024",
+      "otherUserId": "user_025",
+      "lastMessageId": "msg_039",
+      "lastMessageContent": "我会考虑的",
+      "lastMessageTimestamp": 1732401600000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_025",
+      "otherUserId": "user_026",
+      "lastMessageId": "msg_040",
+      "lastMessageContent": "好的，明天见",
+      "lastMessageTimestamp": 1732394400000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_026",
+      "otherUserId": "user_027",
+      "lastMessageId": "msg_041",
+      "lastMessageContent": "谢谢分享",
+      "lastMessageTimestamp": 1732387200000,
+      "unreadCount": 4,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_027",
+      "otherUserId": "user_028",
+      "lastMessageId": "msg_042",
+      "lastMessageContent": "没问题，我会处理的",
+      "lastMessageTimestamp": 1732380000000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_028",
+      "otherUserId": "user_029",
+      "lastMessageId": "msg_043",
+      "lastMessageContent": "好的，我知道了",
+      "lastMessageTimestamp": 1732372800000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_029",
+      "otherUserId": "user_030",
+      "lastMessageId": "msg_044",
+      "lastMessageContent": "期待你的回复",
+      "lastMessageTimestamp": 1732365600000,
+      "unreadCount": 2,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_030",
+      "otherUserId": "user_031",
+      "lastMessageId": "msg_045",
+      "lastMessageContent": "好的，没问题",
+      "lastMessageTimestamp": 1732358400000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_031",
+      "otherUserId": "user_032",
+      "lastMessageId": "msg_046",
+      "lastMessageContent": "谢谢",
+      "lastMessageTimestamp": 1732351200000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_032",
+      "otherUserId": "user_033",
+      "lastMessageId": "msg_047",
+      "lastMessageContent": "我明白了",
+      "lastMessageTimestamp": 1732344000000,
+      "unreadCount": 3,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_033",
+      "otherUserId": "user_034",
+      "lastMessageId": "msg_048",
+      "lastMessageContent": "好的，我会尽快回复你",
+      "lastMessageTimestamp": 1732336800000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_034",
+      "otherUserId": "user_035",
+      "lastMessageId": "msg_049",
+      "lastMessageContent": "这个项目很有趣",
+      "lastMessageTimestamp": 1732329600000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_035",
+      "otherUserId": "user_036",
+      "lastMessageId": "msg_050",
+      "lastMessageContent": "是的，我同意",
+      "lastMessageTimestamp": 1732322400000,
+      "unreadCount": 2,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_036",
+      "otherUserId": "user_037",
+      "lastMessageId": "msg_051",
+      "lastMessageContent": "好的，谢谢",
+      "lastMessageTimestamp": 1732315200000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_037",
+      "otherUserId": "user_038",
+      "lastMessageId": "msg_052",
+      "lastMessageContent": "没问题",
+      "lastMessageTimestamp": 1732308000000,
+      "unreadCount": 0,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_038",
+      "otherUserId": "user_039",
+      "lastMessageId": "msg_053",
+      "lastMessageContent": "我会考虑的",
+      "lastMessageTimestamp": 1732300800000,
+      "unreadCount": 4,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_039",
+      "otherUserId": "user_040",
+      "lastMessageId": "msg_054",
+      "lastMessageContent": "好的，明天见",
+      "lastMessageTimestamp": 1732293600000,
+      "unreadCount": 1,
+      "isPinned": false,
+      "isMuted": false,
+      "isOfficial": false
+    },
+    {
+      "conversationId": "conv_040",
+      "otherUserId": "user_001",
+      "lastMessageId": "msg_055",
+      "lastMessageContent": "这是一条测试消息",
+      "lastMessageTimestamp": 1732286400000,
+      "unreadCount": 0,
+      "isPinned": false,
       "isMuted": false,
       "isOfficial": false
     }

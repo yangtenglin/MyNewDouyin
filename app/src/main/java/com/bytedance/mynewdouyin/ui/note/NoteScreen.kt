@@ -5,6 +5,7 @@ import android.view.Surface
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bytedance.mynewdouyin.R
 import com.bytedance.mynewdouyin.constants.SystemText
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
@@ -63,14 +65,14 @@ fun NoteScreen(
     val otherUser by viewModel.otherUser.collectAsState()
 
     Column(modifier = modifier) {
-        Top()
+        Top(viewModel)
         TitleText()
         otherUser?.let {
             NoteText(otherUser = it)
         }
         Avatar()
         SystemText(SystemText.SET_NOTE)
-        TextField()
+        TextField(viewModel)
         SystemText(SystemText.LABEL)
 
     }
@@ -78,7 +80,8 @@ fun NoteScreen(
 
 @Composable
 fun NoteText(otherUser: OtherUserModel){
-    Text(text = otherUser.nickname, color = Color.Blue)
+    Text(text = otherUser.note?.takeIf { it.isNotEmpty() } ?: otherUser.nickname,
+        color = Color.Blue)
 }
 
 @Composable
@@ -98,15 +101,20 @@ fun TitleText(){
 
 @Composable
 fun TextField(
-
+    viewModel: NoteViewModel
 ){
-    var text by remember { mutableStateOf("") } // 状态管理
+    val noteText by viewModel.noteText.collectAsState()
+    val otherUser by viewModel.otherUser.collectAsState()
 
     OutlinedTextField(
-        value = text,
-        onValueChange = { text = it },
+        value = noteText,
+        onValueChange = { viewModel.updateNoteText(it) },
         label = { Text("请输入备注名称") },
-        placeholder = { Text("新的备注名称") },
+        placeholder = { 
+            Text(
+                text = otherUser?.note?.takeIf { it.isNotEmpty() } ?: "新的备注名称"
+            ) 
+        },
         modifier = Modifier.fillMaxWidth().padding(16.dp)
     )
 }
@@ -117,14 +125,17 @@ fun SystemText(systemText: String){
 }
 
 @Composable
-fun Top(){
+fun Top(viewModel: NoteViewModel){
     val context = LocalContext.current
-    Row() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
         TextButton(onClick = { onCancel(context) }) {
             Text(text = "取消", fontSize = 16.sp)
         }
         Button(
-            onClick = { onComplete(context) },
+            onClick = { onComplete(context, viewModel) },
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFF00C853)
             )
@@ -138,8 +149,9 @@ fun onCancel(context: Context){
     Toast.makeText(context, "用户点击了取消", Toast.LENGTH_SHORT).show()
 }
 
-fun onComplete(context: Context){
-    Toast.makeText(context, "用户点击了完成", Toast.LENGTH_SHORT).show()
+fun onComplete(context: Context, viewModel: NoteViewModel){
+    viewModel.saveNote()
+    Toast.makeText(context, "备注已保存", Toast.LENGTH_SHORT).show()
 }
 
 @Composable
