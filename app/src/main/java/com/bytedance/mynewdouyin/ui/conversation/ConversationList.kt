@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Badge
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
 import androidx.compose.material3.HorizontalDivider
@@ -144,27 +145,27 @@ fun ConversationRow(item: ConversationModel, onClick: () -> Unit, onAvatarClick:
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                Text(
-                    text = item.lastMessage ?: "",
-                    fontSize = 14.sp,
-                    color = Color.Gray,
-                    maxLines = 1
-                )
-            }
-
-            if (item.unreadCount > 0) {
-                Spacer(modifier = Modifier.width(8.dp))
-                Box(
-                    modifier = Modifier
-                        .size(24.dp)
-                        .padding(2.dp),
-                    contentAlignment = Alignment.Center
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically){
                     Text(
-                        text = if (item.unreadCount > 99) "99+" else item.unreadCount.toString(),
-                        fontSize = 12.sp,
-                        color = Color.Black
+                        text = item.lastMessage ?: "",
+                        fontSize = 14.sp,
+                        color = Color.Gray,
+                        maxLines = 1
                     )
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (item.unreadCount > 0) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Badge(
+                            containerColor = Color.Red,
+                            contentColor = Color.White,
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Text(
+                                text = if (item.unreadCount > 99) "99+" else item.unreadCount.toString(),
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
                 }
             }
         }
