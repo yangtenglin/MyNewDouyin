@@ -5,16 +5,12 @@ import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
 import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
 import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
-import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
-import com.bytedance.mynewdouyin.data.local.database.entity.User
 import com.bytedance.mynewdouyin.data.local.datasource.AppJsonDataSource
 import com.bytedance.mynewdouyin.data.local.datasource.JsonConversationDataSource
 import com.bytedance.mynewdouyin.data.model.ConversationModel
-import com.bytedance.mynewdouyin.ui.components.ConversationListItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 

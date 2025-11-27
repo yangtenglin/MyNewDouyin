@@ -58,13 +58,14 @@ class MainActivity : ComponentActivity() {
                             MessageScreen(
                                 onAvatarClick = { userId ->
                                     // 跳转到noteScreen
-                                    navController.navigate(NavRoutes.NOTE_SCREEN)
+                                    navController.navigate("${NavRoutes.NOTE_SCREEN}/$userId")
                                 },
                                 modifier = Modifier
                             )
                         }
-                        composable(NavRoutes.NOTE_SCREEN) {
-                            NoteScreen()
+                        composable("${NavRoutes.NOTE_SCREEN}/{userId}") { backStackEntry ->
+                            val userId = backStackEntry.arguments?.getString("userId") ?: ""
+                            NoteScreen(userId = userId)
                         }
                     }
                 }

@@ -16,6 +16,9 @@ interface FriendDao {
     @Query("SELECT * FROM friend WHERE ownerId = :ownerId")
     fun observeFriends(ownerId: String): Flow<List<Friend>>
 
+    @Query("SELECT * FROM friend WHERE ownerId = :ownerId AND friendId = :friendId")
+    fun observeFriendByFriendId(ownerId: String, friendId: String): Flow<Friend?>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(friend: Friend)
 

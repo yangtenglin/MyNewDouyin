@@ -17,6 +17,9 @@ public interface UserDao {
     @Query("SELECT * FROM user")
     fun observeUsers(): Flow<List<User>>
 
+    @Query("SELECT * FROM user WHERE id = :userId")
+    fun observeUserById(userId: String): Flow<User?>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertUser(user: User)
 
