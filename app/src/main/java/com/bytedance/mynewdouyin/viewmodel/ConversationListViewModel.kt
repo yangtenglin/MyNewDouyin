@@ -26,6 +26,11 @@ class ConversationListViewModel @Inject constructor(
     // 加载状态
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading
+    
+    // 刷新状态
+    private val _isRefreshing = MutableStateFlow(false)
+    val isRefreshing: StateFlow<Boolean> = _isRefreshing
+    
     // 加载数据
     init {
         loadInitialData()
@@ -84,5 +89,23 @@ class ConversationListViewModel @Inject constructor(
     // TODO：点击会话，跳转到进入备注页
     fun onItemClick(id: String) {
 
+    }
+    
+    // 下拉刷新
+    fun onRefresh() {
+        // 避免重复刷新
+        if (_isRefreshing.value) return
+        
+        viewModelScope.launch {
+            _isRefreshing.value = true
+            try {
+                // 模拟网络延迟
+                kotlinx.coroutines.delay(1000)
+                // 重新加载数据
+                loadInitialData()
+            } finally {
+                _isRefreshing.value = false
+            }
+        }
     }
 }

@@ -18,11 +18,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Divider
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -45,6 +46,35 @@ import kotlinx.coroutines.flow.map
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
+
+/**
+ * 实现会话列表的下拉刷新功能
+ */
+@Composable
+fun ConversationPullToRefresh(
+    items: List<ConversationModel>,
+    isLoading: Boolean,
+    isRefreshing: Boolean,
+    onItemClick: (String) -> Unit,
+    onAvatarClick: (String) -> Unit,
+    onLoadMore: () -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    PullToRefreshBox(
+        isRefreshing = isRefreshing,
+        onRefresh = onRefresh,
+        modifier = modifier
+    ) {
+        ConversationList(
+            items = items,
+            isLoading = isLoading,
+            onItemClick = onItemClick,
+            onAvatarClick = onAvatarClick,
+            onLoadMore = onLoadMore
+        )
+    }
+}
 
 @Composable
 fun ConversationList(
@@ -71,6 +101,8 @@ fun ConversationList(
                 onLoadMore()
             }
     }
+
+
 
     LazyColumn(
         state = listState,
@@ -187,3 +219,4 @@ fun ConversationHorizontalDivider(
         color = color
     )
 }
+
