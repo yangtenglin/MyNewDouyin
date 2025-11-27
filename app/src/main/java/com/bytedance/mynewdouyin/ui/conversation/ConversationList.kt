@@ -161,7 +161,7 @@ fun ConversationRow(item: ConversationModel, onClick: () -> Unit, onAvatarClick:
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = item.nickname,
+                        text = item.note?.takeIf { it.isNotEmpty() } ?: item.nickname,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface
