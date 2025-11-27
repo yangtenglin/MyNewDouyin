@@ -53,8 +53,8 @@ fun ConversationList(
     onAvatarClick: (String) -> Unit,
     onLoadMore: () -> Unit
 ) {
-    val listState = rememberLazyListState()
-    val scope = rememberCoroutineScope()
+    val listState = rememberLazyListState() //跟踪列表滚动位置和状态
+    val scope = rememberCoroutineScope() //创建协程作用域，用于处理异步操作
 
     // 监听滚动到接近底部以触发加载更多
     LaunchedEffect(listState, items) {
@@ -163,7 +163,7 @@ fun ConversationRow(item: ConversationModel, onClick: () -> Unit, onAvatarClick:
                     Text(
                         text = if (item.unreadCount > 99) "99+" else item.unreadCount.toString(),
                         fontSize = 12.sp,
-                        color = Color.White
+                        color = Color.Black
                     )
                 }
             }
