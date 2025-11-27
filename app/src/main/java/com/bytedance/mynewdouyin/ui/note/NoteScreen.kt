@@ -7,9 +7,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
@@ -42,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import com.bytedance.mynewdouyin.R
 import com.bytedance.mynewdouyin.constants.SystemText
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
@@ -53,6 +56,7 @@ import org.w3c.dom.Text
 @Composable
 fun NoteScreen(
     userId: String,
+    navController: NavController,
     modifier: Modifier = Modifier,
     viewModel: NoteViewModel = hiltViewModel()
 ) {
@@ -64,13 +68,16 @@ fun NoteScreen(
     // 获取用户信息
     val otherUser by viewModel.otherUser.collectAsState()
 
-    Column(modifier = modifier) {
-        Top(viewModel)
+    Column(modifier =  Modifier
+        .fillMaxWidth()
+        .padding(vertical = 12.dp, horizontal = 16.dp)
+    ) {
+        Top(viewModel, navController)
         TitleText()
         otherUser?.let {
             NoteText(otherUser = it)
         }
-        Avatar()
+        //Avatar()
         SystemText(SystemText.SET_NOTE)
         TextField(viewModel)
         SystemText(SystemText.LABEL)
@@ -125,33 +132,42 @@ fun SystemText(systemText: String){
 }
 
 @Composable
-fun Top(viewModel: NoteViewModel){
+fun Top(viewModel: NoteViewModel, navController: NavController){
     val context = LocalContext.current
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        TextButton(onClick = { onCancel(context) }) {
-            Text(text = "取消", fontSize = 16.sp)
+        TextButton(
+            onClick = { onCancel(context, navController) },
+            contentPadding = PaddingValues(0.dp),
+        ) {
+            Text(text = "退出", fontSize = 16.sp)
         }
         Button(
-            onClick = { onComplete(context, viewModel) },
+            modifier = Modifier.size(width = 60.dp, height = 36.dp),
+            onClick = { onComplete(context, viewModel, navController) },
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF00C853)
-            )
+                containerColor = Color(0xFF00C853),
+            ),
+            contentPadding = PaddingValues(0.dp)
         ) {
-            Text(text = "完成", color = Color.White, fontSize = 16.sp)
+            Text(text = "保存", color = Color.White, fontSize = 12.sp)
         }
     }
 }
 
-fun onCancel(context: Context){
-    Toast.makeText(context, "用户点击了取消", Toast.LENGTH_SHORT).show()
+fun onCancel(context: Context, navController: NavController){
+    Toast.makeText(context, "用户点击了返回", Toast.LENGTH_SHORT).show()
+    navController.popBackStack()
 }
 
-fun onComplete(context: Context, viewModel: NoteViewModel){
+fun onComplete(context: Context, viewModel: NoteViewModel, navController: NavController){
     viewModel.saveNote()
     Toast.makeText(context, "备注已保存", Toast.LENGTH_SHORT).show()
+    navController.popBackStack()
 }
 
 @Composable
@@ -163,7 +179,7 @@ fun Avatar() {
         Image(
             painter = painterResource(id = R.drawable.test),
             contentDescription = null,
-            modifier = Modifier.size(350.dp),
+            modifier = Modifier.size(60.dp),
             contentScale = ContentScale.Crop
         )
     }

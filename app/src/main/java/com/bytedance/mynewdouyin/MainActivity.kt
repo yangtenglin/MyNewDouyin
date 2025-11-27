@@ -27,6 +27,7 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    //TODO：刷新机制有问题，修改备注之后刷新会显示修改前的备注
     // 日志标识
     companion object {
         private const val TAG = "MainActivity"
@@ -65,7 +66,7 @@ class MainActivity : ComponentActivity() {
                         }
                         composable("${NavRoutes.NOTE_SCREEN}/{userId}") { backStackEntry ->
                             val userId = backStackEntry.arguments?.getString("userId") ?: ""
-                            NoteScreen(userId = userId)
+                            NoteScreen(userId = userId, navController = navController)
                         }
                     }
                 }

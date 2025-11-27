@@ -142,7 +142,7 @@ fun ConversationRow(item: ConversationModel, onClick: () -> Unit, onAvatarClick:
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(vertical = 8.dp, horizontal = 16.dp)
+            .padding(vertical = 12.dp, horizontal = 16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // 头像

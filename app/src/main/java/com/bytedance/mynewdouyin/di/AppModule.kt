@@ -28,7 +28,9 @@ object AppModule {
             context,
             AppDatabase::class.java,
             "app_database.db"
-        ).build()
+        )
+            .fallbackToDestructiveMigration() //TODO：临时迁移
+            .build()
 
     @Provides
     @Singleton
