@@ -27,4 +27,7 @@ public interface ConversationDao {
     @Update
     fun updateConversation(conversation: Conversation)
 
+    @Query("SELECT COUNT(*) FROM conversation")
+    fun countConversations(): Int
+
 }

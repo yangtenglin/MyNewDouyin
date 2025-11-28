@@ -31,6 +31,13 @@ class ConversationRepository @Inject constructor(
     }
 
     /**
+     * 检查数据库是否已经有数据
+     */
+    suspend fun isDatabaseEmpty(): Boolean = withContext(Dispatchers.IO) {
+        return@withContext conversationDao.countConversations() == 0
+    }
+
+    /**
      * 从app_data.json读取数据并存入数据库
      */
     suspend fun initAllTablesFromJson() = withContext(Dispatchers.IO) {

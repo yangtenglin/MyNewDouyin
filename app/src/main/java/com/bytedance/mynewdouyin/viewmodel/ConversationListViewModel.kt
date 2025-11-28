@@ -37,16 +37,20 @@ class ConversationListViewModel @Inject constructor(
     }
 
     private fun loadInitialData() {
-        // 初始化表数据
+        // 初始化表数据 - 只在数据库为空时执行一次
         viewModelScope.launch {
             try {
                 _isLoading.value = true
-                repository.initAllTablesFromJson()
+                // 检查数据库是否已经有数据，如果没有则初始化
+                if (repository.isDatabaseEmpty()) {
+                    repository.initAllTablesFromJson()
+                }
             } finally {
                 _isLoading.value = false
             }
         }
 
+        // 持续监听数据库中的会话列表变化
         viewModelScope.launch {
             repository
                 .observeConversationList()  // Flow<List<ConversationModel>>
@@ -101,8 +105,6 @@ class ConversationListViewModel @Inject constructor(
             try {
                 // 模拟网络延迟
                 kotlinx.coroutines.delay(1000)
-                // 重新加载数据
-                loadInitialData()
             } finally {
                 _isRefreshing.value = false
             }

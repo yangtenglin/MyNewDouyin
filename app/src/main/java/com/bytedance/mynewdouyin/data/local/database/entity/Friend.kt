@@ -6,10 +6,8 @@ import androidx.room.PrimaryKey
 /**
  * 好友关系
  */
-@Entity(tableName = "friend")
+@Entity(tableName = "friend", primaryKeys = ["ownerId", "friendId"])
 data class Friend(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0L,
     val ownerId: String,
     val friendId: String,
     val note: String,
