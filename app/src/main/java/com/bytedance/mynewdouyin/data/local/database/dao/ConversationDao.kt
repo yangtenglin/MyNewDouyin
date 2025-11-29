@@ -15,8 +15,14 @@ public interface ConversationDao {
     @Query("SELECT * FROM conversation")
     fun getAllConversations(): List<Conversation>
 
-    @Query("SELECT * FROM conversation ORDER BY isPinned DESC, lastMessageTimestamp DESC")
+    @Query("SELECT * FROM conversation ORDER BY isPinned DESC, lastMessageTimestamp DESC LIMIT 20")
     fun observeConversations(): Flow<List<Conversation>>
+
+    @Query("SELECT * FROM conversation ORDER BY isPinned DESC, lastMessageTimestamp DESC LIMIT :limit OFFSET :offset")
+    fun getConversationsByPage(offset: Int, limit: Int): List<Conversation>
+
+    @Query("SELECT COUNT(*) FROM conversation")
+    fun countConversations(): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(conversation: Conversation)
@@ -26,8 +32,5 @@ public interface ConversationDao {
 
     @Update
     fun updateConversation(conversation: Conversation)
-
-    @Query("SELECT COUNT(*) FROM conversation")
-    fun countConversations(): Int
 
 }

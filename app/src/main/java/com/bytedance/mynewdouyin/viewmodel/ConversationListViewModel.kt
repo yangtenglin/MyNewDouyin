@@ -17,11 +17,16 @@ class ConversationListViewModel @Inject constructor(
 
     companion object {
         private const val TAG = "ConversationListViewModel"
+        private const val PAGE_SIZE = 20
     }
 
-    // 会话列表
+    // 上滑刷新Toast
     private val _conversations = MutableStateFlow<List<ConversationModel>>(emptyList())
     val conversations: StateFlow<List<ConversationModel>> = _conversations
+
+    // 会话列表
+    private val _showToast = MutableStateFlow(false)
+    val showToast: StateFlow<Boolean> = _showToast
     
     // 加载状态
     private val _isLoading = MutableStateFlow(false)
@@ -30,6 +35,10 @@ class ConversationListViewModel @Inject constructor(
     // 刷新状态
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing
+    
+    // 分页
+    private val _currentPage = MutableStateFlow(0)
+    private val _hasMore = MutableStateFlow(true)
     
     // 加载数据
     init {
@@ -56,34 +65,32 @@ class ConversationListViewModel @Inject constructor(
                 .observeConversationList()  // Flow<List<ConversationModel>>
                 .collect { list ->
                     _conversations.value = list
+                    _currentPage.value = 1 // 重置当前页码
+                    _hasMore.value = list.size >= PAGE_SIZE // 检查是否有更多数据
                 }
+            }
         }
-    }
 
     // 下拉到底部时加载更多
     fun loadMore() {
-
         // 避免重复加载
-        if (_isLoading.value) return
+        if (_isLoading.value || !_hasMore.value) return
         
         viewModelScope.launch {
             _isLoading.value = true
             try {
-                val current = _conversations.value
-                val nextId = (current.size + 1).toString()
-                // 模拟网络延迟
-                kotlinx.coroutines.delay(500)
-                _conversations.value = current + ConversationModel(
-                    conversationId = nextId,
-                    otherUserId = nextId,
-                    nickname = "新好友 $nextId",
-                    note = null,
-                    lastMessage = "新消息",
-                    lastMessageTimestamp = System.currentTimeMillis(),
-                    unreadCount = 0,
-                    isPinned = false,
-                    isOfficial = false,
-                )
+                val nextPage = _currentPage.value + 1
+                val offset = (nextPage - 1) * PAGE_SIZE
+                val moreConversations = repository.getConversationsByPage(offset, PAGE_SIZE)
+                
+                if (moreConversations.isNotEmpty()) {
+                    _conversations.value += moreConversations
+                    _currentPage.value = nextPage
+                    _hasMore.value = moreConversations.size >= PAGE_SIZE
+                    _showToast.value = true
+                } else {
+                    _hasMore.value = false
+                }
             } finally {
                 _isLoading.value = false
             }
@@ -103,11 +110,22 @@ class ConversationListViewModel @Inject constructor(
         viewModelScope.launch {
             _isRefreshing.value = true
             try {
-                // 模拟网络延迟
-                kotlinx.coroutines.delay(1000)
+                // 重置分页状态
+                _currentPage.value = 0
+                _hasMore.value = true
+                
+                // 重新加载初始数据
+                val initialConversations = repository.getConversationsByPage(0, PAGE_SIZE)
+                _conversations.value = initialConversations
+                _currentPage.value = 1
+                _hasMore.value = initialConversations.size >= PAGE_SIZE
             } finally {
                 _isRefreshing.value = false
             }
         }
+    }
+
+    fun resetToastState() {
+        _showToast.value = false
     }
 }

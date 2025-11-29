@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 public interface UserDao {
     @Query("SELECT * FROM user")
-    fun getAllUsers(): List<User?>
+    fun getAllUsers(): List<User>
 
     @Query("SELECT * FROM user")
     fun observeUsers(): Flow<List<User>>

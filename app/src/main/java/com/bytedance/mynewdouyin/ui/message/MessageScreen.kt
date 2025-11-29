@@ -1,10 +1,13 @@
 package com.bytedance.mynewdouyin.ui.message
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bytedance.mynewdouyin.ui.conversation.ConversationPullToRefresh
 import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
@@ -15,6 +18,16 @@ fun MessageScreen(
     onAvatarClick: (String) -> Unit,
     viewModel: ConversationListViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
+    val showToast by viewModel.showToast.collectAsState()
+
+    LaunchedEffect(showToast) {
+        if (showToast) {
+            Toast.makeText(context, "加载更多", Toast.LENGTH_SHORT).show()
+            // 重置状态，确保Toast只显示一次
+            viewModel.resetToastState()
+        }
+    }
     Column(modifier = modifier) {
         // 从ViewModel获取会话列表数据和加载状态
         val items by viewModel.conversations.collectAsState()

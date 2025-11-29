@@ -6,7 +6,6 @@ import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
 import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
 import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
 import com.bytedance.mynewdouyin.data.local.datasource.AppJsonDataSource
-import com.bytedance.mynewdouyin.data.local.datasource.JsonConversationDataSource
 import com.bytedance.mynewdouyin.data.model.ConversationModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -15,7 +14,6 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class ConversationRepository @Inject constructor(
-    private val jsonDataSource: JsonConversationDataSource,
     private val appJsonDataSource: AppJsonDataSource,
     private val conversationDao: ConversationDao,
     private val userDao: UserDao,
@@ -91,6 +89,24 @@ class ConversationRepository @Inject constructor(
                 val friendNote = friendMap[conv.otherUserId]?.note
                 ConversationModel.fromEntity(conv, user, friendNote)
             }
+        }
+    }
+
+    /**
+     * 分页获取会话列表
+     */
+    suspend fun getConversationsByPage(offset: Int, limit: Int): List<ConversationModel> = withContext(Dispatchers.IO) {
+        val conversations = conversationDao.getConversationsByPage(offset, limit)
+        val users = userDao.getAllUsers()
+        val friends = friendDao.getFriendsList(currentUserId)
+        
+        val userMap = users.associateBy { it?.id }
+        val friendMap = friends.associateBy { it.friendId }
+        
+        return@withContext conversations.map { conv ->
+            val user = userMap[conv.otherUserId]
+            val friendNote = friendMap[conv.otherUserId]?.note
+            ConversationModel.fromEntity(conv, user, friendNote)
         }
     }
 }
