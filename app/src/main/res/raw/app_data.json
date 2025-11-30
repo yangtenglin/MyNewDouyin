@@ -7,7 +7,7 @@
       "phone": "13800138000",
       "sex": 1,
       "nickname": "我的抖音",
-      "avatarUrl": "https://example.com/avatar1.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_2.jpg",
       "isStranger": false
     },
     {
@@ -17,7 +17,7 @@
       "phone": "10086000001",
       "sex": 0,
       "nickname": "字节跳动官方",
-      "avatarUrl": "https://example.com/avatar2.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_1.jpg",
       "isStranger": false
     },
     {
@@ -27,7 +27,7 @@
       "phone": "13900139000",
       "sex": 1,
       "nickname": "张三",
-      "avatarUrl": "https://example.com/avatar3.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_3.jpg",
       "isStranger": false
     },
     {
@@ -37,7 +37,7 @@
       "phone": "13700137000",
       "sex": 1,
       "nickname": "李四",
-      "avatarUrl": "https://example.com/avatar4.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_4.jpg",
       "isStranger": false
     },
     {
@@ -47,7 +47,7 @@
       "phone": "13600136000",
       "sex": 1,
       "nickname": "王五",
-      "avatarUrl": "https://example.com/avatar5.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_5.jpg",
       "isStranger": false
     },
     {
@@ -57,7 +57,7 @@
       "phone": "13500135000",
       "sex": 0,
       "nickname": "赵六",
-      "avatarUrl": "https://example.com/avatar6.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_6.jpg",
       "isStranger": false
     },
     {
@@ -67,7 +67,7 @@
       "phone": "13400134000",
       "sex": 1,
       "nickname": "用户007",
-      "avatarUrl": "https://example.com/avatar7.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_7.jpg",
       "isStranger": false
     },
     {
@@ -77,7 +77,7 @@
       "phone": "13300133000",
       "sex": 0,
       "nickname": "用户008",
-      "avatarUrl": "https://example.com/avatar8.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_8.jpg",
       "isStranger": false
     },
     {
@@ -87,7 +87,7 @@
       "phone": "13200132000",
       "sex": 1,
       "nickname": "用户009",
-      "avatarUrl": "https://example.com/avatar9.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_9.jpg",
       "isStranger": false
     },
     {
@@ -97,7 +97,7 @@
       "phone": "13100131000",
       "sex": 0,
       "nickname": "用户010",
-      "avatarUrl": "https://example.com/avatar10.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_10.jpg",
       "isStranger": false
     },
     {
@@ -107,7 +107,7 @@
       "phone": "13000130000",
       "sex": 1,
       "nickname": "用户011",
-      "avatarUrl": "https://example.com/avatar11.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_11.jpg",
       "isStranger": false
     },
     {
@@ -117,7 +117,7 @@
       "phone": "15900159000",
       "sex": 0,
       "nickname": "用户012",
-      "avatarUrl": "https://example.com/avatar12.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_12.jpg",
       "isStranger": false
     },
     {
@@ -127,7 +127,7 @@
       "phone": "15800158000",
       "sex": 1,
       "nickname": "用户013",
-      "avatarUrl": "https://example.com/avatar13.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_13.jpg",
       "isStranger": false
     },
     {
@@ -137,7 +137,7 @@
       "phone": "15700157000",
       "sex": 0,
       "nickname": "用户014",
-      "avatarUrl": "https://example.com/avatar14.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_14.jpg",
       "isStranger": false
     },
     {
@@ -147,7 +147,7 @@
       "phone": "15600156000",
       "sex": 1,
       "nickname": "用户015",
-      "avatarUrl": "https://example.com/avatar15.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_15.jpg",
       "isStranger": false
     },
     {
@@ -157,7 +157,7 @@
       "phone": "15500155000",
       "sex": 0,
       "nickname": "用户016",
-      "avatarUrl": "https://example.com/avatar16.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_16.jpg",
       "isStranger": false
     },
     {
@@ -167,7 +167,7 @@
       "phone": "15400154000",
       "sex": 1,
       "nickname": "用户017",
-      "avatarUrl": "https://example.com/avatar17.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_17.jpg",
       "isStranger": false
     },
     {
@@ -177,7 +177,7 @@
       "phone": "15300153000",
       "sex": 0,
       "nickname": "用户018",
-      "avatarUrl": "https://example.com/avatar18.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_18.jpg",
       "isStranger": false
     },
     {
@@ -187,7 +187,7 @@
       "phone": "15200152000",
       "sex": 1,
       "nickname": "用户019",
-      "avatarUrl": "https://example.com/avatar19.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_19.jpg",
       "isStranger": false
     },
     {
@@ -197,7 +197,7 @@
       "phone": "15100151000",
       "sex": 0,
       "nickname": "用户020",
-      "avatarUrl": "https://example.com/avatar20.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_20.jpg",
       "isStranger": false
     },
     {
@@ -207,7 +207,7 @@
       "phone": "15000150000",
       "sex": 1,
       "nickname": "用户021",
-      "avatarUrl": "https://example.com/avatar21.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_21.jpg",
       "isStranger": false
     },
     {
@@ -217,7 +217,7 @@
       "phone": "18900189000",
       "sex": 0,
       "nickname": "用户022",
-      "avatarUrl": "https://example.com/avatar22.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_22.jpg",
       "isStranger": false
     },
     {
@@ -227,7 +227,7 @@
       "phone": "18800188000",
       "sex": 1,
       "nickname": "用户023",
-      "avatarUrl": "https://example.com/avatar23.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_23.jpg",
       "isStranger": false
     },
     {
@@ -237,7 +237,7 @@
       "phone": "18700187000",
       "sex": 0,
       "nickname": "用户024",
-      "avatarUrl": "https://example.com/avatar24.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_24.jpg",
       "isStranger": false
     },
     {
@@ -247,7 +247,7 @@
       "phone": "18600186000",
       "sex": 1,
       "nickname": "用户025",
-      "avatarUrl": "https://example.com/avatar25.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_25.jpg",
       "isStranger": false
     },
     {
@@ -257,7 +257,7 @@
       "phone": "18500185000",
       "sex": 0,
       "nickname": "用户026",
-      "avatarUrl": "https://example.com/avatar26.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_26.jpg",
       "isStranger": false
     },
     {
@@ -267,7 +267,7 @@
       "phone": "18400184000",
       "sex": 1,
       "nickname": "用户027",
-      "avatarUrl": "https://example.com/avatar27.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_27.jpg",
       "isStranger": false
     },
     {
@@ -277,7 +277,7 @@
       "phone": "18300183000",
       "sex": 0,
       "nickname": "用户028",
-      "avatarUrl": "https://example.com/avatar28.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_28.jpg",
       "isStranger": false
     },
     {
@@ -287,7 +287,7 @@
       "phone": "18200182000",
       "sex": 1,
       "nickname": "用户029",
-      "avatarUrl": "https://example.com/avatar29.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_29.jpg",
       "isStranger": false
     },
     {
@@ -297,7 +297,7 @@
       "phone": "18100181000",
       "sex": 0,
       "nickname": "用户030",
-      "avatarUrl": "https://example.com/avatar30.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_30.jpg",
       "isStranger": false
     },
     {
@@ -307,7 +307,7 @@
       "phone": "17900179000",
       "sex": 1,
       "nickname": "用户031",
-      "avatarUrl": "https://example.com/avatar31.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_31.jpg",
       "isStranger": false
     },
     {
@@ -317,7 +317,7 @@
       "phone": "17800178000",
       "sex": 0,
       "nickname": "用户032",
-      "avatarUrl": "https://example.com/avatar32.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_32.jpg",
       "isStranger": false
     },
     {
@@ -327,7 +327,7 @@
       "phone": "17700177000",
       "sex": 1,
       "nickname": "用户033",
-      "avatarUrl": "https://example.com/avatar33.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_33.jpg",
       "isStranger": false
     },
     {
@@ -337,7 +337,7 @@
       "phone": "17600176000",
       "sex": 0,
       "nickname": "用户034",
-      "avatarUrl": "https://example.com/avatar34.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_34.jpg",
       "isStranger": false
     },
     {
@@ -347,7 +347,7 @@
       "phone": "17500175000",
       "sex": 1,
       "nickname": "用户035",
-      "avatarUrl": "https://example.com/avatar35.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_35.jpg",
       "isStranger": false
     },
     {
@@ -357,7 +357,7 @@
       "phone": "17400174000",
       "sex": 0,
       "nickname": "用户036",
-      "avatarUrl": "https://example.com/avatar36.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_36.jpg",
       "isStranger": false
     },
     {
@@ -367,7 +367,7 @@
       "phone": "17300173000",
       "sex": 1,
       "nickname": "用户037",
-      "avatarUrl": "https://example.com/avatar37.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_37.jpg",
       "isStranger": false
     },
     {
@@ -377,7 +377,7 @@
       "phone": "17200172000",
       "sex": 0,
       "nickname": "用户038",
-      "avatarUrl": "https://example.com/avatar38.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_38.jpg",
       "isStranger": false
     },
     {
@@ -387,7 +387,7 @@
       "phone": "17100171000",
       "sex": 1,
       "nickname": "用户039",
-      "avatarUrl": "https://example.com/avatar39.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_39.jpg",
       "isStranger": false
     },
     {
@@ -397,7 +397,7 @@
       "phone": "17000170000",
       "sex": 0,
       "nickname": "用户040",
-      "avatarUrl": "https://example.com/avatar40.jpg",
+      "avatarUrl": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_40.jpg",
       "isStranger": false
     }
   ],

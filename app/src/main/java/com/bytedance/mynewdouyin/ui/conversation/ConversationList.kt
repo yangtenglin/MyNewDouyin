@@ -1,6 +1,5 @@
 package com.bytedance.mynewdouyin.ui.conversation
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.bytedance.mynewdouyin.R
 import com.bytedance.mynewdouyin.data.model.ConversationModel
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -146,14 +146,16 @@ fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarCl
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // 头像
-            Image(
-                painter = painterResource(id = R.drawable.test),
+            AsyncImage(
+                model = item.avatarUrl,
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
                     .clickable { onAvatarClick() },
-                contentScale = ContentScale.Crop
+                contentScale = ContentScale.Crop,
+                placeholder = painterResource(id = R.drawable.test),
+                error = painterResource(id = R.drawable.test)
             )
 
             Spacer(modifier = Modifier.width(12.dp))

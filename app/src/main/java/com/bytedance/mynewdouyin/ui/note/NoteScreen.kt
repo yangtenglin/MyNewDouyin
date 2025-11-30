@@ -169,19 +169,3 @@ fun onComplete(context: Context, viewModel: NoteViewModel, navController: NavCon
     Toast.makeText(context, "备注已保存", Toast.LENGTH_SHORT).show()
     navController.popBackStack()
 }
-
-@Composable
-fun Avatar() {
-
-    Surface(
-        shape = CircleShape
-    ) {
-        Image(
-            painter = painterResource(id = R.drawable.test),
-            contentDescription = null,
-            modifier = Modifier.size(60.dp),
-            contentScale = ContentScale.Crop
-        )
-    }
-
-}
