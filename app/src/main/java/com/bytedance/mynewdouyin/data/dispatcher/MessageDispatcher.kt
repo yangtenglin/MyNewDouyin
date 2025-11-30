@@ -1,0 +1,109 @@
+package com.bytedance.mynewdouyin.data.dispatcher
+
+import android.R.attr.tag
+import android.util.Log
+import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
+import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
+import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
+import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
+import com.bytedance.mynewdouyin.data.local.database.entity.Message
+import jakarta.inject.Inject
+import java.util.Timer
+import java.util.TimerTask
+import kotlin.random.Random
+
+
+class MessageDispatcher @Inject constructor(
+    private val messageDao: MessageDao,
+    private val conversationDao: ConversationDao,
+    private val userDao: UserDao
+) {
+    // 定时器
+    private val timer = Timer()
+
+    // 消息模板列表
+    private val messageTemplates = listOf(
+        "分发消息测试1",
+        "分发消息测试2",
+        "分发消息测试3",
+        "分发消息测试4？",
+        "分发消息测试5"
+    )
+
+    // 启动消息分发器
+    fun start() {
+        timer.schedule(object : TimerTask() {
+            override fun run() {
+                generateAndDispatchMessage()
+            }
+        }, 0, 10000)
+    }
+
+    // 停止消息分发器
+    fun stop() {
+        timer.cancel()
+    }
+
+    // 生成并分发消息
+    private fun generateAndDispatchMessage() {
+
+        try {
+            val conversations = conversationDao.getAllConversations()
+            if (conversations.isEmpty()) {
+                Log.d(tag.toString(), "没有可用的会话")
+                return
+            }
+
+            val randomConversation = conversations[Random.nextInt(4)]
+            Log.d(tag.toString(), "随机选择会话: ${randomConversation.conversationId}")
+
+            val message = generateMockMessage(randomConversation)
+            Log.d(tag.toString(), "生成模拟消息: ${message.content}")
+
+            messageDao.insertMessage(message)
+            Log.d(tag.toString(), "消息插入数据库成功")
+
+            updateConversation(randomConversation, message)
+            Log.d(tag.toString(), "会话更新成功")
+
+        } catch (e: Exception) {
+            Log.e(tag.toString(), "生成并分发消息失败: ${e.message}", e)
+        }
+    }
+
+    // 生成模拟消息
+    private fun generateMockMessage(conversation: Conversation): Message {
+        val content = messageTemplates[Random.nextInt(messageTemplates.size)]
+        val isIncoming = true
+
+        val senderId = if (isIncoming) {
+            conversation.otherUserId
+        } else {
+            "user_001"
+        }
+
+        return Message(
+            id = 0L,
+            conversationId = conversation.conversationId,
+            senderId = senderId,
+            contentType = "text",
+            content = content,
+            timestamp = System.currentTimeMillis(),
+            isRead = false
+        )
+    }
+
+    private fun updateConversation(conversation: Conversation, message: Message) {
+        //查询当前会话
+        val updatedConversation = conversation.copy(
+            lastMessageId = message.id.toString(),
+            lastMessageContent = message.content,
+            lastMessageTimestamp = message.timestamp,
+            unreadCount = conversation.unreadCount + 1,
+            lastModified = System.currentTimeMillis()
+        )
+
+        // 更新数据库
+        conversationDao.updateConversation(updatedConversation)
+    }
+}
