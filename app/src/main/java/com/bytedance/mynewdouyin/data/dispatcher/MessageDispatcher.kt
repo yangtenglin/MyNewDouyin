@@ -30,6 +30,10 @@ class MessageDispatcher @Inject constructor(
         "分发消息测试5"
     )
 
+    companion object{
+        private const val TAG = "MessageDispatcher"
+    }
+
     // 启动消息分发器
     fun start() {
         timer.schedule(object : TimerTask() {
@@ -50,24 +54,24 @@ class MessageDispatcher @Inject constructor(
         try {
             val conversations = conversationDao.getAllConversations()
             if (conversations.isEmpty()) {
-                Log.d(tag.toString(), "没有可用的会话")
+                Log.d(TAG, "没有可用的会话")
                 return
             }
 
             val randomConversation = conversations[Random.nextInt(4)]
-            Log.d(tag.toString(), "随机选择会话: ${randomConversation.conversationId}")
+            Log.d(TAG, "随机选择会话: ${randomConversation.conversationId}")
 
             val message = generateMockMessage(randomConversation)
-            Log.d(tag.toString(), "生成模拟消息: ${message.content}")
+            Log.d(TAG, "生成模拟消息: ${message.content}")
 
             messageDao.insertMessage(message)
-            Log.d(tag.toString(), "消息插入数据库成功")
+            Log.d(TAG, "消息插入数据库成功")
 
             updateConversation(randomConversation, message)
-            Log.d(tag.toString(), "会话更新成功")
+            Log.d(TAG, "会话更新成功")
 
         } catch (e: Exception) {
-            Log.e(tag.toString(), "生成并分发消息失败: ${e.message}", e)
+            Log.e(TAG, "生成并分发消息失败: ${e.message}", e)
         }
     }
 

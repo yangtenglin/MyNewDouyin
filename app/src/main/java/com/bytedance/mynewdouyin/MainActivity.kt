@@ -19,6 +19,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.bytedance.mynewdouyin.constants.NavRoutes
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
+import com.bytedance.mynewdouyin.ui.ConversationDetailScreen
 import com.bytedance.mynewdouyin.ui.message.MessageScreen
 import com.bytedance.mynewdouyin.ui.note.NoteScreen
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
@@ -61,12 +62,19 @@ class MainActivity : ComponentActivity() {
                                     // 跳转到noteScreen
                                     navController.navigate("${NavRoutes.NOTE_SCREEN}/$userId")
                                 },
+                                onItemClick = { userId ->
+                                    navController.navigate("${NavRoutes.CONSERVATION_DETAIL_SCREEN}/$userId")
+                                },
                                 modifier = Modifier
                             )
                         }
                         composable("${NavRoutes.NOTE_SCREEN}/{userId}") { backStackEntry ->
                             val userId = backStackEntry.arguments?.getString("userId") ?: ""
                             NoteScreen(userId = userId, navController = navController)
+                        }
+                        composable("${NavRoutes.CONSERVATION_DETAIL_SCREEN}/{userId}") { backStackEntry ->
+                            val userId = backStackEntry.arguments?.getString("userId") ?: ""
+                            ConversationDetailScreen(userId = userId, navController = navController)
                         }
                     }
                 }

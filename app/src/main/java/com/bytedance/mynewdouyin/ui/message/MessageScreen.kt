@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.bytedance.mynewdouyin.ui.TopBar
 import com.bytedance.mynewdouyin.ui.conversation.ConversationPullToRefresh
 import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
 
@@ -16,6 +17,7 @@ import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
 fun MessageScreen(
     modifier: Modifier = Modifier,
     onAvatarClick: (String) -> Unit,
+    onItemClick: (String) -> Unit,
     viewModel: ConversationListViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -34,14 +36,14 @@ fun MessageScreen(
         val isLoading by viewModel.isLoading.collectAsState()
         val isRefreshing by viewModel.isRefreshing.collectAsState()
 
+        TopBar()
+
         ConversationPullToRefresh(
             items = items,
             isLoading = isLoading,
             isRefreshing = isRefreshing,
-            onItemClick = { id ->
-                viewModel.onItemClick(id)
-            },
             onAvatarClick = onAvatarClick,
+            onItemClick = onItemClick,
             onLoadMore = {
                 viewModel.loadMore()
             },

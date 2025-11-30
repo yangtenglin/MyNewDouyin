@@ -114,7 +114,7 @@ fun ConversationList(
         ) { item ->
             ConversationRow(
                 item = item, 
-                onClick = { onItemClick(item.conversationId) },
+                onItemClick = { onItemClick(item.otherUserId) },
                 onAvatarClick = { onAvatarClick(item.otherUserId) }
             )
             ConversationHorizontalDivider()
@@ -137,11 +137,11 @@ fun ConversationList(
 }
 
 @Composable
-fun ConversationRow(item: ConversationModel, onClick: () -> Unit, onAvatarClick: () -> Unit) {
+fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarClick: () -> Unit) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onClick() }
+            .clickable { onItemClick() }
             .padding(vertical = 12.dp, horizontal = 16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -158,7 +158,10 @@ fun ConversationRow(item: ConversationModel, onClick: () -> Unit, onAvatarClick:
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier
+                .weight(1f)
+                .clickable{ onItemClick() }
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = item.note?.takeIf { it.isNotEmpty() } ?: item.nickname,
