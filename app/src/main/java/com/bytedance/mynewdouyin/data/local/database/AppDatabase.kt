@@ -19,7 +19,7 @@ import kotlin.concurrent.Volatile
 
 @Database(
     entities = [Message::class, User::class, Conversation::class, Friend::class],
-    version =  5,
+    version =  6,
     exportSchema = false
 )
 

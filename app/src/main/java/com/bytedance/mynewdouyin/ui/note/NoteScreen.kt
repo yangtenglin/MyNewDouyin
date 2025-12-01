@@ -81,7 +81,7 @@ fun NoteScreen(
         SystemText(SystemText.SET_NOTE)
         TextField(viewModel)
         SystemText(SystemText.LABEL)
-
+        SystemText(SystemText.NOTE_PHOTO)
     }
 }
 
@@ -93,7 +93,7 @@ fun NoteText(otherUser: OtherUserModel){
 
 @Composable
 fun TitleText(){
-    Text(text="设置备注和标签",
+    Text(text="设置备注",
         style = TextStyle(
             fontWeight = FontWeight.W900,
             fontSize = 20.sp,

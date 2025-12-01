@@ -56,8 +56,6 @@ class ConversationRepository @Inject constructor(
                     "会话${allData.conversations.size}个, " +
                     "消息${allData.messages.size}条")
 
-            val ossUtil = OssUtil(context)
-
             val avatarDir = File(context.filesDir, "avatar")
             if (!avatarDir.exists()) {
                 avatarDir.mkdirs()
@@ -66,9 +64,6 @@ class ConversationRepository @Inject constructor(
             
             // 写入用户数据
             allData.users.forEach { user ->
-                val localAvatarPath = downloadAvatar(ossUtil, user, avatarDir)
-                val user = user.copy(avatarUrl = localAvatarPath)
-                // 写入数据库
                 userDao.insertUser(user)
             }
 
@@ -87,6 +82,13 @@ class ConversationRepository @Inject constructor(
             Log.d(TAG, "消息数据写入完成")
             
             Log.d(TAG, "所有表数据写入数据库成功")
+            
+//            // 异步下载所有头像
+//            val ossUtil = OssUtil(context)
+//            allData.users.forEach {
+//                downloadAvatarAsync(ossUtil, it, avatarDir)
+//            }
+            
         } catch (e: Exception) {
             Log.e(TAG, "数据初始化失败: ${e.message}", e)
             throw e
@@ -94,28 +96,29 @@ class ConversationRepository @Inject constructor(
     }
     
     /**
-     * 下载用户头像到本地
+     * 异步下载用户头像到本地，并更新数据库
      */
-    private fun downloadAvatar(ossUtil: OssUtil, user: User, avatarDir: File): String {
+    private suspend fun downloadAvatarAsync(ossUtil: OssUtil, user: User, avatarDir: File) = withContext(Dispatchers.IO) {
         try {
             // 从avatarUrl中提取文件名
             val fileName = user.avatarUrl.substringAfterLast("/")
             val localFilePath = File(avatarDir, fileName).absolutePath
             
-            Log.d(TAG, "开始下载头像: ${user.avatarUrl} -> $localFilePath")
+            Log.d(TAG, "开始异步下载头像: ${user.avatarUrl} -> $localFilePath")
+
+            // 先检查文件是否已经存在且有效
+            val finalFile = File(localFilePath)
+            if (finalFile.exists() && finalFile.length() > 0) {
+                Log.d(TAG, "头像文件已存在，直接更新数据库: $localFilePath")
+                userDao.updateUserAvatar(user.id, localFilePath)
+                return@withContext
+            }
 
             val urlParts = user.avatarUrl.split(".")
             val objectKey = user.avatarUrl.substringAfter(".aliyuncs.com/")
             
-            // 先检查文件是否已经存在且有效
-            val finalFile = File(localFilePath)
-            if (finalFile.exists() && finalFile.length() > 0) {
-                Log.d(TAG, "头像文件已存在，直接返回: $localFilePath")
-                return localFilePath
-            }
-
             val latch = java.util.concurrent.CountDownLatch(1)
-            var fileValid = false
+            var downloadSuccess = false
 
             ossUtil.downloadFile(
                 objectKey = objectKey,
@@ -131,10 +134,10 @@ class ConversationRepository @Inject constructor(
                         val downloadedFile = File(localFilePath)
                         if (downloadedFile.exists() && downloadedFile.length() > 0) {
                             Log.d(TAG, "文件实际写入成功: ${downloadedFile.length()} bytes")
-                            fileValid = true
+                            downloadSuccess = true
                         } else {
                             Log.e(TAG, "文件写入失败，文件不存在或大小为0")
-                            fileValid = false
+                            downloadSuccess = false
                         }
                         latch.countDown()
                     }
@@ -146,7 +149,7 @@ class ConversationRepository @Inject constructor(
                             else -> "未知错误"
                         }
                         Log.e(TAG, "头像下载失败: ${user.avatarUrl}, 错误: $errorMsg", clientException ?: serviceException)
-                        fileValid = false
+                        downloadSuccess = false
                         latch.countDown()
                     }
                 }
@@ -156,17 +159,14 @@ class ConversationRepository @Inject constructor(
 
             val finalCheckFile = File(localFilePath)
             if (finalCheckFile.exists() && finalCheckFile.length() > 0) {
-                Log.d(TAG, "最终检查通过，返回本地路径: $localFilePath")
-                return localFilePath
+                Log.d(TAG, "最终检查通过，更新数据库: $localFilePath")
+                userDao.updateUserAvatar(user.id, localFilePath)
             } else {
                 Log.e(TAG, "最终检查失败，文件不存在或大小为0: $localFilePath")
-                return user.avatarUrl
             }
         } catch (e: Exception) {
             Log.e(TAG, "头像下载失败: ${user.avatarUrl}, 错误: ${e.message}", e)
-            return user.avatarUrl
         }
-        
     }
 
 

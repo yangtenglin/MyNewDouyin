@@ -11,7 +11,7 @@ import com.bytedance.mynewdouyin.data.local.database.entity.Message
 @Dao
 public interface MessageDao {
     @Query("SELECT * FROM message")
-    fun getAllMessages(): List<Message?>?
+    fun getAllMessages(): List<Message>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertMessage(message: Message)

@@ -28,7 +28,7 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    //TODO：刷新机制有问题，修改备注之后刷新会显示修改前的备注
+    //TODO：图像下载刷新需要很长时间
     // 日志标识
     companion object {
         private const val TAG = "MainActivity"

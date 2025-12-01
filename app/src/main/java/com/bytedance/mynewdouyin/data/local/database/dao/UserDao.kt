@@ -29,4 +29,7 @@ public interface UserDao {
     @Update
     fun updateUser(user: User)
 
+    @Query("UPDATE user SET avatarUrl = :avatarUrl WHERE id = :userId")
+    fun updateUserAvatar(userId: String, avatarUrl: String)
+
 }

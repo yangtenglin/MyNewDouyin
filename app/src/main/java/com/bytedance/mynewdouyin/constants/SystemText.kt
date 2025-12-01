@@ -1,8 +1,10 @@
 package com.bytedance.mynewdouyin.constants
 
 object SystemText {
-    const val SET_NOTE = "备注"
+    const val SET_NOTE = "备注名"
 
     const val LABEL = "标签"
+
+    const val NOTE_PHOTO = "照片"
 
 }
