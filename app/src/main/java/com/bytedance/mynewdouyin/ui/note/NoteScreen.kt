@@ -3,17 +3,21 @@ package com.bytedance.mynewdouyin.ui.note
 import android.content.Context
 import android.view.Surface
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
@@ -138,13 +142,22 @@ fun Top(viewModel: NoteViewModel, navController: NavController){
         modifier = Modifier
             .fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TextButton(
             onClick = { onCancel(context, navController) },
             contentPadding = PaddingValues(0.dp),
+            modifier = Modifier
+                .width(60.dp) // 固定宽度
+                .height(36.dp) // 固定高度
+
         ) {
-            Text(text = "退出", fontSize = 16.sp)
+            Text(
+                text = "退出",
+                fontSize = 16.sp,
+                textAlign = TextAlign.Start,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
         Button(
             modifier = Modifier.size(width = 60.dp, height = 36.dp),
