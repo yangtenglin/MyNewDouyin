@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -31,14 +32,22 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import com.bytedance.mynewdouyin.constants.NavRoutes
 import com.bytedance.mynewdouyin.ui.note.TextField
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBar (
-
+    navController: NavController
 ) {
-    Text("顶部区域")
+    Button(
+        onClick = {
+            navController.navigate(NavRoutes.SEARCH_SCREEN)
+        }
+    ) {
+        Text(text = "搜索")
+    }
 
 }
 

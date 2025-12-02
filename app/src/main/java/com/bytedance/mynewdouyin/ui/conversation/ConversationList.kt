@@ -155,8 +155,8 @@ fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarCl
                     .clip(CircleShape)
                     .clickable { onAvatarClick() },
                 contentScale = ContentScale.Crop,
-                placeholder = painterResource(id = R.drawable.test),
-                error = painterResource(id = R.drawable.test)
+                //placeholder = painterResource(id = R.drawable.default_avatar),  TODO: 未加载出照片的时候不显示头像还是展示默认头像
+                error = painterResource(id = R.drawable.error_avatar)
             )
 
             Spacer(modifier = Modifier.width(12.dp))

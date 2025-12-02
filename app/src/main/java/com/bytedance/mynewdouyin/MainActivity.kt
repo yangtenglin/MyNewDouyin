@@ -20,6 +20,7 @@ import androidx.navigation.compose.rememberNavController
 import com.bytedance.mynewdouyin.constants.NavRoutes
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
 import com.bytedance.mynewdouyin.ui.ConversationDetailScreen
+import com.bytedance.mynewdouyin.ui.SearchView
 import com.bytedance.mynewdouyin.ui.message.MessageScreen
 import com.bytedance.mynewdouyin.ui.note.NoteScreen
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
@@ -65,6 +66,7 @@ class MainActivity : ComponentActivity() {
                                 onItemClick = { userId ->
                                     navController.navigate("${NavRoutes.CONSERVATION_DETAIL_SCREEN}/$userId")
                                 },
+                                navController = navController,
                                 modifier = Modifier
                             )
                         }
@@ -75,6 +77,9 @@ class MainActivity : ComponentActivity() {
                         composable("${NavRoutes.CONSERVATION_DETAIL_SCREEN}/{userId}") { backStackEntry ->
                             val userId = backStackEntry.arguments?.getString("userId") ?: ""
                             ConversationDetailScreen(userId = userId, navController = navController)
+                        }
+                        composable(NavRoutes.SEARCH_SCREEN) {
+                            SearchView(navController = navController)
                         }
                     }
                 }

@@ -4,6 +4,6 @@ package com.bytedance.mynewdouyin.constants
 object NavRoutes {
     const val MESSAGE_SCREEN = "message"
     const val NOTE_SCREEN = "note"
-
     const val CONSERVATION_DETAIL_SCREEN = "conservation_detail"
+    const val SEARCH_SCREEN = "search"
 }
