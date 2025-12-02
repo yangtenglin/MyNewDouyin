@@ -78,11 +78,12 @@ fun NoteScreen(
     ) {
         Top(viewModel, navController)
         TitleText()
-        otherUser?.let {
-            NoteText(otherUser = it)
-        }
-        //Avatar()
+        SystemText(SystemText.NICKNAME)
+        UserText(otherUser = otherUser, displayProperty = { it.nickname })
         SystemText(SystemText.SET_NOTE)
+        UserText(otherUser = otherUser, displayProperty = { it.note })
+
+        //Avatar()
         TextField(viewModel)
         SystemText(SystemText.LABEL)
         SystemText(SystemText.NOTE_PHOTO)
@@ -90,9 +91,16 @@ fun NoteScreen(
 }
 
 @Composable
-fun NoteText(otherUser: OtherUserModel){
-    Text(text = otherUser.note?.takeIf { it.isNotEmpty() } ?: otherUser.nickname,
-        color = Color.Blue)
+fun UserText(
+    otherUser: OtherUserModel?,
+    displayProperty: (OtherUserModel) -> String?,
+    fallbackText: String = "未知"
+    ){
+    val text = otherUser?.let { user ->
+        displayProperty(user)?.takeIf { it.isNotEmpty() }
+    } ?: fallbackText
+
+    Text(text = text, color = Color.Blue)
 }
 
 @Composable
@@ -132,7 +140,10 @@ fun TextField(
 
 @Composable
 fun SystemText(systemText: String){
-    Text(text = systemText)
+    Text(
+        text = systemText,
+        modifier = Modifier.padding(start = 10.dp)
+    )
 }
 
 @Composable

@@ -7,4 +7,6 @@ object SystemText {
 
     const val NOTE_PHOTO = "照片"
 
+    const val NICKNAME = "昵称"
+
 }

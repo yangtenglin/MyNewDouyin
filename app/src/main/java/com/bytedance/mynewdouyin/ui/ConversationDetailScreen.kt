@@ -34,7 +34,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
-import com.bytedance.mynewdouyin.ui.note.NoteText
 import com.bytedance.mynewdouyin.viewmodel.ConversationDetailViewModel
 import com.bytedance.mynewdouyin.viewmodel.NoteViewModel
 
