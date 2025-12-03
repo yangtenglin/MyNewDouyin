@@ -7,6 +7,7 @@ import androidx.room.Room.databaseBuilder
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.bytedance.mynewdouyin.data.local.database.converters.DateConverters
+import com.bytedance.mynewdouyin.data.local.database.converters.MessageTypeConverters
 import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
 import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
@@ -19,11 +20,11 @@ import kotlin.concurrent.Volatile
 
 @Database(
     entities = [Message::class, User::class, Conversation::class, Friend::class],
-    version =  6,
+    version =  8,
     exportSchema = false
 )
 
-@TypeConverters(DateConverters::class)
+@TypeConverters(DateConverters::class, MessageTypeConverters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun userDao(): UserDao
     abstract fun messageDao(): MessageDao

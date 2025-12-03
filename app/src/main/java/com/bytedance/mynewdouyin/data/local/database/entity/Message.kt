@@ -1,22 +1,37 @@
 package com.bytedance.mynewdouyin.data.local.database.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
+import com.bytedance.mynewdouyin.data.enums.MsgContentType
+import com.bytedance.mynewdouyin.data.enums.MsgStatus
+import com.bytedance.mynewdouyin.data.enums.SystemMsgType
 import java.util.Date
+import java.util.UUID
 
 /**
  * 消息实体
  */
-@Entity(tableName = "message")
+@Entity(
+    tableName = "message",
+    indices = [
+        Index(value = ["ownerId"]),
+        Index(value = ["conversationId"]),
+        Index(value = ["timestamp"]),
+        Index(value = ["status"])
+    ],
+)
 data class Message(
-    @PrimaryKey(autoGenerate = true)
-    val id : Long = 0L,
+    @PrimaryKey()
+    val id: String = UUID.randomUUID().toString(),
     val conversationId: String,
-    val senderId: String,
-    val contentType: String,
+    val senderId: String = "system",
+    val ownerId: String,
+    val contentType: MsgContentType,
+    val systemMessageType: SystemMsgType? = null,
     val content: String,
     val timestamp: Long,
-    var isRead: Boolean = false
+    val status: MsgStatus = MsgStatus.UNREAD,
 )

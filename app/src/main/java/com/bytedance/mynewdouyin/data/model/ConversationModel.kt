@@ -52,7 +52,6 @@ data class ConversationModel (
                 lastMessageTimestamp = conversation.lastMessageTimestamp,
                 unreadCount = conversation.unreadCount,
                 isPinned = conversation.isPinned,
-                isOfficial = conversation.isOfficial
             )
         }
     }

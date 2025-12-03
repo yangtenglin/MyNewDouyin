@@ -28,7 +28,7 @@ class AppJsonDataSource @Inject constructor(
             .use { it.readText() }
         
         // 解析为AppData对象
-        return gson.fromJson(jsonString, AppData::class.java)
+        return gson.fromJson(jsonString, AppData::class.java)?: AppData()
     }
 }
 
@@ -36,8 +36,8 @@ class AppJsonDataSource @Inject constructor(
  * 数据模型
  */
 data class AppData(
-    val users: List<User>,
-    val friends: List<Friend>,
-    val conversations: List<Conversation>,
-    val messages: List<Message>
+    val users: List<User> = emptyList(),
+    val friends: List<Friend> = emptyList(),
+    val conversations: List<Conversation> = emptyList(),
+    val messages: List<Message> = emptyList()
 )

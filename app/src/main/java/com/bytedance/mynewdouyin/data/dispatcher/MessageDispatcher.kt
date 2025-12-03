@@ -2,6 +2,8 @@ package com.bytedance.mynewdouyin.data.dispatcher
 
 import android.R.attr.tag
 import android.util.Log
+import com.bytedance.mynewdouyin.data.enums.MsgContentType
+import com.bytedance.mynewdouyin.data.enums.MsgStatus
 import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
 import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
@@ -10,6 +12,7 @@ import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import jakarta.inject.Inject
 import java.util.Timer
 import java.util.TimerTask
+import java.util.UUID
 import kotlin.random.Random
 
 
@@ -87,13 +90,14 @@ class MessageDispatcher @Inject constructor(
         }
 
         return Message(
-            id = 0L,
+            id = UUID.randomUUID().toString(),
+            ownerId = "user_001",
             conversationId = conversation.conversationId,
             senderId = senderId,
-            contentType = "text",
+            contentType = MsgContentType.TEXT,
             content = content,
             timestamp = System.currentTimeMillis(),
-            isRead = false
+            status = MsgStatus.UNREAD
         )
     }
 
