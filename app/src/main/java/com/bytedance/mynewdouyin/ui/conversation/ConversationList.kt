@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import android.content.Context
+import androidx.compose.foundation.background
 import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -146,18 +147,33 @@ fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarCl
             .padding(vertical = 12.dp, horizontal = 16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            // 头像
-            AsyncImage(
-                model = item.avatarUrl,
-                contentDescription = null,
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .clickable { onAvatarClick() },
-                contentScale = ContentScale.Crop,
-                //placeholder = painterResource(id = R.drawable.default_avatar),  TODO: 未加载出照片的时候不显示头像还是展示默认头像
-                error = painterResource(id = R.drawable.error_avatar)
-            )
+            if (item.conversationType == "system") {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "系统消息",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            } else {
+                AsyncImage(
+                    model = item.avatarUrl,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .clickable { onAvatarClick() },
+                    contentScale = ContentScale.Crop,
+                    error = painterResource(id = R.drawable.error_avatar)
+                )
+            }
 
             Spacer(modifier = Modifier.width(12.dp))
 

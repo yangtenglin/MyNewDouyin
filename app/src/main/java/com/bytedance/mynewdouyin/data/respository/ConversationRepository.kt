@@ -56,17 +56,11 @@ class ConversationRepository @Inject constructor(
                     "会话${allData.conversations.size}个, " +
                     "消息${allData.messages.size}条")
 
-            val avatarDir = File(context.filesDir, "avatar")
-            if (!avatarDir.exists()) {
-                avatarDir.mkdirs()
-                Log.d(TAG, "创建avatar目录成功: ${avatarDir.absolutePath}")
-            }
             
             // 写入用户数据
             allData.users.forEach { user ->
                 userDao.insertUser(user)
             }
-
             Log.d(TAG, "用户数据写入完成")
             
             // 写入好友数据
@@ -82,12 +76,7 @@ class ConversationRepository @Inject constructor(
             Log.d(TAG, "消息数据写入完成")
             
             Log.d(TAG, "所有表数据写入数据库成功")
-            
-//            // 异步下载所有头像
-//            val ossUtil = OssUtil(context)
-//            allData.users.forEach {
-//                downloadAvatarAsync(ossUtil, it, avatarDir)
-//            }
+
             
         } catch (e: Exception) {
             Log.e(TAG, "数据初始化失败: ${e.message}", e)

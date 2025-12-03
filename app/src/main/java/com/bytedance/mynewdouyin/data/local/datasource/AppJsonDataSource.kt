@@ -8,6 +8,8 @@ import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.local.database.entity.User
 import com.google.gson.Gson
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
@@ -21,14 +23,12 @@ class AppJsonDataSource @Inject constructor(
     /**
      * 加载所有表的JSON数据
      */
-    fun loadAllData(): AppData {
-        // 读取JSON文件
+    suspend fun loadAllData(): AppData = withContext(Dispatchers.IO) {
         val jsonString = context.resources.openRawResource(R.raw.app_data)
             .bufferedReader()
             .use { it.readText() }
-        
-        // 解析为AppData对象
-        return gson.fromJson(jsonString, AppData::class.java)?: AppData()
+
+        gson.fromJson(jsonString, AppData::class.java)?: AppData()
     }
 }
 

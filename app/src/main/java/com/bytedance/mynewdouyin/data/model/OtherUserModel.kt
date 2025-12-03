@@ -7,13 +7,15 @@ import com.bytedance.mynewdouyin.data.local.database.entity.User
  * User的Model层实现
  */
 data class OtherUserModel(
+    val id: String,
     val username: String,
-    val douyinNumber: String,
+    val douyinNumber: String = "",
     val phoneNumber: String? = null,
-    val sex: String,
+    val sex: String = "未知",
     val nickname: String,
-    val avatar: String,
-    val note: String? = null
+    val avatar: String? = null,
+    val note: String? = null,
+    val isOfficial: Boolean = false
 ){
     companion object {
         fun fromEntity(
@@ -26,12 +28,14 @@ data class OtherUserModel(
                 else -> "未知"
             }
             return OtherUserModel(
-                nickname = user.nickname,
+                id = user.id,
                 username = user.username,
+                nickname = user.nickname,
                 note = friend?.note,
                 douyinNumber = user.douyinNumber,
                 avatar = user.avatarUrl,
-                sex = sexStr
+                sex = sexStr,
+                isOfficial = user.isStranger.not()
             )
         }
     }

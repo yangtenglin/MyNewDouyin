@@ -1,5 +1,6 @@
 package com.bytedance.mynewdouyin.data.model
 
+import com.bytedance.mynewdouyin.data.enums.ConversationType
 import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
 import com.bytedance.mynewdouyin.data.local.database.entity.User
 import com.bytedance.mynewdouyin.utils.toMessageTime
@@ -17,7 +18,8 @@ data class ConversationModel (
     val lastMessageTimestamp: Long,
     val unreadCount: Int = 0,
     val isPinned: Boolean = false,
-    val isOfficial: Boolean = false
+    val isOfficial: Boolean = false,
+    val conversationType: String = "private"
 ) {
     
     /**
@@ -42,16 +44,19 @@ data class ConversationModel (
             user: User?,
             friendNote: String?
         ): ConversationModel {
+            val isSystemConversation = conversation.conversationType == ConversationType.SYSTEM || conversation.otherUserId == "system"
+            
             return ConversationModel(
                 conversationId = conversation.conversationId,
                 otherUserId = conversation.otherUserId,
-                nickname = user?.nickname ?: conversation.otherUserId,
-                avatarUrl = user?.avatarUrl,
+                nickname = if (isSystemConversation) "系统消息" else (user?.nickname ?: conversation.otherUserId),
+                avatarUrl = if (isSystemConversation) null else user?.avatarUrl,
                 note = friendNote,
                 lastMessage = conversation.lastMessageContent,
                 lastMessageTimestamp = conversation.lastMessageTimestamp,
                 unreadCount = conversation.unreadCount,
                 isPinned = conversation.isPinned,
+                conversationType = if (isSystemConversation) "system" else conversation.conversationType.value
             )
         }
     }

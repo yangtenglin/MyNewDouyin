@@ -27,6 +27,7 @@ class OtherUserRepository @Inject constructor(
                     else -> "未知"
                 }
                 OtherUserModel(
+                    id = it.id,
                     username = it.username,
                     douyinNumber = it.douyinNumber,
                     phoneNumber = it.phone,
