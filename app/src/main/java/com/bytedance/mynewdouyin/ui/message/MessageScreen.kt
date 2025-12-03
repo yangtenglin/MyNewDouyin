@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.bytedance.mynewdouyin.ui.TopBar
+import com.bytedance.mynewdouyin.ui.MainTopBar
 import com.bytedance.mynewdouyin.ui.conversation.ConversationPullToRefresh
 import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
 
@@ -38,7 +38,7 @@ fun MessageScreen(
         val isLoading by viewModel.isLoading.collectAsState()
         val isRefreshing by viewModel.isRefreshing.collectAsState()
 
-        TopBar(navController = navController)
+        MainTopBar(navController = navController)
 
         ConversationPullToRefresh(
             items = items,

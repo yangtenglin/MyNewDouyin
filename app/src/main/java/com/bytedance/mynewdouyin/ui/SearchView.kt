@@ -33,6 +33,7 @@ import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
 import com.bytedance.mynewdouyin.constants.NavRoutes
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.compose.runtime.collectAsState
+import com.bytedance.mynewdouyin.ui.conversation.ConversationList
 
 @Composable
 fun SearchView(navController: NavController, viewModel: ConversationListViewModel = hiltViewModel()) {
@@ -73,6 +74,10 @@ fun Search(
     trailingIcon: @Composable (() -> Unit)? = null,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
+    
+    // 当有搜索结果且query不为空时，自动展开搜索结果列表
+    val shouldShowResults = query.isNotBlank() && searchResults.isNotEmpty()
+    val displayExpanded = expanded || shouldShowResults
 
     Box(
         modifier
@@ -83,40 +88,42 @@ fun Search(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .semantics { traversalIndex = 0f },
+            colors = SearchBarDefaults.colors(
+                containerColor = Color.Transparent
+            ),
             inputField = {
                 SearchBarDefaults.InputField(
                     query = query,
                     onQueryChange = onQueryChange,
                     onSearch = {
                         onSearch(query)
-                        expanded = false
+                        expanded = true
                     },
-                    expanded = expanded,
+                    expanded = displayExpanded,
                     onExpandedChange = { expanded = it },
                     placeholder = placeholder,
                     leadingIcon = leadingIcon,
                     trailingIcon = trailingIcon
                 )
             },
-            expanded = expanded,
+            expanded = displayExpanded,
             onExpandedChange = { expanded = it },
+
         ) {
-            LazyColumn {
-                items(searchResults) {
-                    ListItem(
-                        headlineContent = { Text(it.displayName) },
-                        supportingContent = { Text(it.lastMessage ?: "") },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier
-                            .clickable {
-                                onResultClick(it)
-                                expanded = false
-                            }
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 4.dp)
-                    )
-                }
-            }
+            ConversationList(
+                items = searchResults,
+                isLoading = false,
+                onItemClick = { otherUserId ->
+                    val conversation = searchResults.find { it.otherUserId == otherUserId }
+                    if (conversation != null) {
+                        onResultClick(conversation)
+                    }
+                    expanded = false
+                },
+                onAvatarClick = { otherUserId ->
+                },
+                onLoadMore = {}
+            )
         }
     }
 }
