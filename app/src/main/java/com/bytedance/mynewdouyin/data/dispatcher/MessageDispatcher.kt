@@ -21,8 +21,7 @@ class MessageDispatcher @Inject constructor(
     private val conversationDao: ConversationDao,
     private val userDao: UserDao
 ) {
-    // 定时器
-    private val timer = Timer()
+    private var timer = Timer()
 
     // 消息模板列表
     private val messageTemplates = listOf(
@@ -40,6 +39,7 @@ class MessageDispatcher @Inject constructor(
 
     // 启动消息分发器
     fun start() {
+        timer = Timer()
         timer.schedule(object : TimerTask() {
             override fun run() {
                 generateAndDispatchMessage()
