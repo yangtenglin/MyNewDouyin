@@ -2,20 +2,25 @@ package com.bytedance.mynewdouyin.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bytedance.mynewdouyin.data.enums.MsgStatus
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
+import com.bytedance.mynewdouyin.data.respository.ConversationRepository
 import com.bytedance.mynewdouyin.data.respository.OtherUserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel 
 class ConversationDetailViewModel @Inject constructor( 
-    private val otherUserRepository: OtherUserRepository 
+    private val otherUserRepository: OtherUserRepository,
+    private val conversationRepository: ConversationRepository
 ) : ViewModel(){ 
     private val _userId = MutableStateFlow("") 
     val userId: StateFlow<String> = _userId 
@@ -44,5 +49,9 @@ class ConversationDetailViewModel @Inject constructor(
     
     fun setUserId(id: String) { 
         _userId.value = id 
+        // 进入会话详情页时，将该会话的所有未读消息标记为已读
+        viewModelScope.launch(Dispatchers.IO) {
+            conversationRepository.markConversationMessagesAsRead(id)
+        }
     } 
  }

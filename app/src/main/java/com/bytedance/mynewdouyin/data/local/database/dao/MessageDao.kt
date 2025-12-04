@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.bytedance.mynewdouyin.data.enums.MsgStatus
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
 
 @Dao
@@ -22,4 +23,6 @@ public interface MessageDao {
     @Update
     fun updateMessage(message: Message)
 
+    @Query("UPDATE message SET status = :status WHERE conversationId = :conversationId AND status = :oldStatus")
+    fun updateMessagesStatus(conversationId: String, oldStatus: MsgStatus, status: MsgStatus)
 }

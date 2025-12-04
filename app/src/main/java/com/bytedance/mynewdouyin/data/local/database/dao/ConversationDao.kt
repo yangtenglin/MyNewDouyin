@@ -33,4 +33,10 @@ public interface ConversationDao {
     @Update
     fun updateConversation(conversation: Conversation)
 
+    @Query("SELECT conversationId FROM conversation WHERE ownerId = :ownerId AND otherUserId = :otherUserId")
+    fun getConversationIdByOwnerIdAndOtherUserId(ownerId: String, otherUserId: String): String?
+
+    @Query("UPDATE conversation SET unreadCount = 0 WHERE conversationId = :conversationId")
+    fun resetUnreadCount(conversationId: String)
+
 }

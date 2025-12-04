@@ -5,6 +5,7 @@ import android.util.Log
 import com.alibaba.sdk.android.oss.callback.OSSCompletedCallback
 import com.alibaba.sdk.android.oss.model.GetObjectRequest
 import com.alibaba.sdk.android.oss.model.GetObjectResult
+import com.bytedance.mynewdouyin.data.enums.MsgStatus
 import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
 import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
@@ -194,6 +195,22 @@ class ConversationRepository @Inject constructor(
             val user = userMap[conv.otherUserId]
             val friendNote = friendMap[conv.otherUserId]?.note
             ConversationModel.fromEntity(conv, user, friendNote)
+        }
+    }
+
+    /**
+     * 将指定会话的所有未读消息标记为已读
+     */
+    suspend fun markConversationMessagesAsRead(otherUserId: String) = withContext(Dispatchers.IO) {
+        try {
+            val conversationId = conversationDao.getConversationIdByOwnerIdAndOtherUserId(currentUserId, otherUserId)
+            if (conversationId != null) {
+                messageDao.updateMessagesStatus(conversationId, MsgStatus.UNREAD, MsgStatus.READ)
+                conversationDao.resetUnreadCount(conversationId)
+                Log.d(TAG, "会话 $conversationId 的所有未读消息已标记为已读并重置未读计数")
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "将未读消息标记为已读失败: ${e.message}", e)
         }
     }
 }
