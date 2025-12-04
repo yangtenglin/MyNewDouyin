@@ -113,6 +113,7 @@ fun Search(
             ConversationList(
                 items = searchResults,
                 isLoading = false,
+                searchKeyword = query,
                 onItemClick = { otherUserId ->
                     val conversation = searchResults.find { it.otherUserId == otherUserId }
                     if (conversation != null) {

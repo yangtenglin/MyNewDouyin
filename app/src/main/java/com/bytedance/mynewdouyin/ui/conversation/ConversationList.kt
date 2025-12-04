@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,6 +27,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -42,18 +43,53 @@ import com.bytedance.mynewdouyin.data.model.ConversationModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
-import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
+
+
+@Composable
+fun highlightText(text: String, keyword: String): AnnotatedString {
+    if (keyword.isBlank() || !text.contains(keyword, ignoreCase = true)) {
+        return AnnotatedString(text)
+    }
+    
+    val lowercaseText = text.lowercase()
+    val lowercaseKeyword = keyword.lowercase()
+    
+    return buildAnnotatedString {
+        var index = 0
+        while (index < text.length) {
+            val keywordIndex = lowercaseText.indexOf(lowercaseKeyword, index)
+            if (keywordIndex == -1) {
+                append(text.substring(index))
+                break
+            }
+
+            if (keywordIndex > index) {
+                append(text.substring(index, keywordIndex))
+            }
+
+            val keywordEndIndex = keywordIndex + keyword.length
+            val keywordText = text.substring(keywordIndex, keywordEndIndex)
+            
+            val start = length
+            append(keywordText)
+            
+            val spanStyle = SpanStyle(color = Color.Red)
+            addStyle(spanStyle, start, start + keywordText.length)
+            
+            index = keywordEndIndex
+        }
+    }
+}
+
+
 
 /**
  * 实现会话列表的下拉刷新功能
@@ -67,6 +103,7 @@ fun ConversationPullToRefresh(
     onAvatarClick: (String) -> Unit,
     onLoadMore: () -> Unit,
     onRefresh: () -> Unit,
+    searchKeyword: String = "",
     modifier: Modifier = Modifier
 ) {
     val refreshKey = remember { mutableStateOf(0) }
@@ -81,6 +118,7 @@ fun ConversationPullToRefresh(
         ConversationList(
             items = items,
             isLoading = isLoading,
+            searchKeyword = searchKeyword,
             onItemClick = onItemClick,
             onAvatarClick = onAvatarClick,
             onLoadMore = onLoadMore,
@@ -93,21 +131,21 @@ fun ConversationPullToRefresh(
 fun ConversationList(
     items: List<ConversationModel>,
     isLoading: Boolean,
+    searchKeyword: String = "",
     onItemClick: (String) -> Unit,
     onAvatarClick: (String) -> Unit,
     onLoadMore: () -> Unit,
     refreshKey: Int = 0
 ) {
-    val listState = rememberLazyListState() //跟踪列表滚动位置和状态
-    val scope = rememberCoroutineScope() //创建协程作用域，用于处理异步操作
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
 
     // 监听滚动到接近底部以触发加载更多
     LaunchedEffect(listState, items) {
         snapshotFlow { listState.layoutInfo }
             .map { layout -> layout.visibleItemsInfo.lastOrNull()?.index ?: -1 }
             .distinctUntilChanged()
-            .filter { lastIndex -> 
-                // 当滚动到列表的80%位置或接近底部时触发加载更多
+            .filter { lastIndex ->
                 (lastIndex >= items.size * 0.8 && items.isNotEmpty()) ||
                 (lastIndex >= items.size - 1 && items.isNotEmpty())
             }
@@ -128,6 +166,7 @@ fun ConversationList(
         ) { item ->
             ConversationRow(
                 item = item, 
+                searchKeyword = searchKeyword,
                 onItemClick = { onItemClick(item.otherUserId) },
                 onAvatarClick = { onAvatarClick(item.otherUserId) }
             )
@@ -151,7 +190,7 @@ fun ConversationList(
 }
 
 @Composable
-fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarClick: () -> Unit) {
+fun ConversationRow(item: ConversationModel, searchKeyword: String = "", onItemClick: () -> Unit, onAvatarClick: () -> Unit) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -195,7 +234,7 @@ fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarCl
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = item.note?.takeIf { it.isNotEmpty() } ?: item.nickname,
+                        text = highlightText(item.note?.takeIf { it.isNotEmpty() } ?: item.nickname, searchKeyword),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -215,7 +254,7 @@ fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarCl
 
                 Row(verticalAlignment = Alignment.CenterVertically){
                     Text(
-                        text = item.lastMessage ?: "",
+                        text = highlightText(item.lastMessage ?: "", searchKeyword),
                         fontSize = 14.sp,
                         color = Color.Gray,
                         overflow = TextOverflow.Ellipsis,
