@@ -36,6 +36,9 @@ public interface ConversationDao {
     @Query("SELECT conversationId FROM conversation WHERE ownerId = :ownerId AND otherUserId = :otherUserId")
     fun getConversationIdByOwnerIdAndOtherUserId(ownerId: String, otherUserId: String): String?
 
+    @Query("SELECT conversationId FROM conversation WHERE ownerId = :ownerId AND otherUserId = :otherUserId")
+    fun observeConversationIdByOwnerIdAndOtherUserId(ownerId: String, otherUserId: String): Flow<String?>
+
     @Query("UPDATE conversation SET unreadCount = 0 WHERE conversationId = :conversationId")
     fun resetUnreadCount(conversationId: String)
 

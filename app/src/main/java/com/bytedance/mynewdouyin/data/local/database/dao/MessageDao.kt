@@ -8,6 +8,7 @@ import androidx.room.Query
 import androidx.room.Update
 import com.bytedance.mynewdouyin.data.enums.MsgStatus
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 public interface MessageDao {
@@ -25,4 +26,10 @@ public interface MessageDao {
 
     @Query("UPDATE message SET status = :status WHERE conversationId = :conversationId AND status = :oldStatus")
     fun updateMessagesStatus(conversationId: String, oldStatus: MsgStatus, status: MsgStatus)
+
+    @Query("SELECT * FROM message WHERE conversationId = :conversationId ORDER BY timestamp ASC")
+    fun getMessagesByConversationId(conversationId: String): List<Message>
+
+    @Query("SELECT * FROM message WHERE conversationId = :conversationId ORDER BY timestamp ASC")
+    fun observeMessagesByConversationId(conversationId: String): Flow<List<Message>>
 }

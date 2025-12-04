@@ -17,6 +17,8 @@ import com.bytedance.mynewdouyin.utils.OssUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
@@ -31,7 +33,7 @@ class ConversationRepository @Inject constructor(
 ) {
 
     //当前用户id
-    private val currentUserId: String = "user_001"
+    val currentUserId: String = "user_001"
 
     companion object {
         private const val TAG = "ConversationRepository"
@@ -212,5 +214,25 @@ class ConversationRepository @Inject constructor(
         } catch (e: Exception) {
             Log.e(TAG, "将未读消息标记为已读失败: ${e.message}", e)
         }
+    }
+
+    /**
+     * 获取指定用户的聊天消息
+     */
+    fun observeMessagesByUserId(otherUserId: String) = conversationDao
+        .observeConversationIdByOwnerIdAndOtherUserId(currentUserId, otherUserId)
+        .flatMapLatest { conversationId ->
+            if (conversationId != null) {
+                messageDao.observeMessagesByConversationId(conversationId)
+            } else {
+                flowOf(emptyList())
+            }
+        }
+
+    /**
+     * 获取指定会话的聊天消息
+     */
+    suspend fun getMessagesByConversationId(conversationId: String) = withContext(Dispatchers.IO) {
+        messageDao.getMessagesByConversationId(conversationId)
     }
 }

@@ -3,11 +3,13 @@ package com.bytedance.mynewdouyin.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bytedance.mynewdouyin.data.enums.MsgStatus
+import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
 import com.bytedance.mynewdouyin.data.respository.ConversationRepository
 import com.bytedance.mynewdouyin.data.respository.OtherUserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -23,7 +25,14 @@ class ConversationDetailViewModel @Inject constructor(
     private val conversationRepository: ConversationRepository
 ) : ViewModel(){ 
     private val _userId = MutableStateFlow("") 
-    val userId: StateFlow<String> = _userId 
+    val userId: StateFlow<String> = _userId
+    
+    // 当前登录用户ID
+    val currentUserId: StateFlow<String> = MutableStateFlow(conversationRepository.currentUserId).stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = conversationRepository.currentUserId
+    ) 
     val otherUser: StateFlow<OtherUserModel?> = _userId 
         .flatMapLatest { id -> 
             if (id == "system") {
@@ -54,4 +63,17 @@ class ConversationDetailViewModel @Inject constructor(
             conversationRepository.markConversationMessagesAsRead(id)
         }
     } 
+
+    /**
+     * 获取当前用户与指定用户的聊天消息
+     */
+    fun observeMessages(): Flow<List<Message>> {
+        return userId.flatMapLatest { targetUserId ->
+            if (targetUserId.isNotEmpty()) {
+                conversationRepository.observeMessagesByUserId(targetUserId)
+            } else {
+                flowOf(emptyList())
+            }
+        }
+    }
  }
