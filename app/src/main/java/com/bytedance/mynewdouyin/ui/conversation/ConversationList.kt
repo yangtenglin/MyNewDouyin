@@ -44,6 +44,9 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -186,9 +189,11 @@ fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarCl
                         text = item.note?.takeIf { it.isNotEmpty() } ?: item.nickname,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onSurface,
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f)
                     )
-                    Spacer(modifier = Modifier.weight(1f))
                     // 时间
                     Text(
                         text = item.formattedTime,
@@ -204,19 +209,24 @@ fun ConversationRow(item: ConversationModel, onItemClick: () -> Unit, onAvatarCl
                         text = item.lastMessage ?: "",
                         fontSize = 14.sp,
                         color = Color.Gray,
-                        maxLines = 1
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f)
                     )
-                    Spacer(modifier = Modifier.weight(1f))
                     if (item.unreadCount > 0) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Badge(
                             containerColor = Color.Red,
                             contentColor = Color.White,
-                            modifier = Modifier.size(24.dp)
+                            modifier = Modifier.size(18.dp)
                         ) {
                             Text(
                                 text = if (item.unreadCount > 99) "99+" else item.unreadCount.toString(),
-                                fontSize = 12.sp
+                                fontSize = 10.sp,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .wrapContentSize(align = Alignment.Center)
                             )
                         }
                     }

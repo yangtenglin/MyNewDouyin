@@ -27,10 +27,11 @@ class MessageDispatcher @Inject constructor(
     // 消息模板列表
     private val messageTemplates = listOf(
         "分发消息测试1",
-        "分发消息测试2",
+        "你好，关于合作方案已更新，请查收，是不是有很多需要展示的内容，展示不完全需要怎么处理",
         "分发消息测试3",
         "分发消息测试4？",
-        "分发消息测试5"
+        "分发消息测试5",
+        "你好，关于合作方案已更新，请查收，是不是有很多需要展示的内容，展示不完全需要怎么处理"
     )
 
     companion object{
