@@ -9,4 +9,6 @@ object SystemText {
 
     const val NICKNAME = "昵称"
 
+    const val PHONE = "电话"
+
 }

@@ -6,7 +6,9 @@ import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -20,13 +22,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -37,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Color.Companion.LightGray
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -71,20 +79,46 @@ fun NoteScreen(
 
     // 获取用户信息
     val otherUser by viewModel.otherUser.collectAsState()
+    val noteText by viewModel.noteText.collectAsState()
+    val phoneText by viewModel.phoneText.collectAsState()
 
-    Column(modifier =  Modifier
-        .fillMaxWidth()
-        .padding(vertical = 12.dp, horizontal = 16.dp)
+    // 当otherUser变化时，初始化noteText为当前备注名和phoneText为当前电话
+    LaunchedEffect(otherUser) {
+        otherUser?.let {
+            viewModel.updateNoteText(it.note ?: "")
+            viewModel.updatePhoneText(it.phoneNumber ?: "")
+        }
+    }
+
+    Column(
+        modifier =  Modifier
+            .fillMaxWidth()
+            .padding(vertical = 12.dp, horizontal = 16.dp),
+//        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Top(viewModel, navController)
         TitleText()
         SystemText(SystemText.NICKNAME)
-        UserText(otherUser = otherUser, displayProperty = { it.nickname })
+        otherUser?.let { user ->
+            NoteTextField(
+                noteText = user.nickname ?: "未知",
+                onValueChange = {},
+                placeholderText = "未知",
+                enabled = false
+            )
+        }
         SystemText(SystemText.SET_NOTE)
-        UserText(otherUser = otherUser, displayProperty = { it.note })
-
-        //Avatar()
-        TextField(viewModel)
+        NoteTextField(
+            noteText = noteText,
+            onValueChange = { viewModel.updateNoteText(it) },
+            placeholderText = otherUser?.nickname ?: "新的备注名称"
+        )
+        SystemText(SystemText.PHONE)
+        NoteTextField(
+            noteText = phoneText,
+            onValueChange = { viewModel.updatePhoneText(it) },
+            placeholderText = "请输入电话号码"
+        )
         SystemText(SystemText.LABEL)
         SystemText(SystemText.NOTE_PHOTO)
     }
@@ -100,7 +134,12 @@ fun UserText(
         displayProperty(user)?.takeIf { it.isNotEmpty() }
     } ?: fallbackText
 
-    Text(text = text, color = Color.Blue)
+    Text(
+        text = text,
+        color = Color.Blue,
+        modifier = Modifier
+            .padding(top = 2.dp)
+    )
 }
 
 @Composable
@@ -114,27 +153,57 @@ fun TitleText(){
         textAlign = TextAlign.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(top = 16.dp, bottom = 28.dp)
     )
 }
 
 @Composable
-fun TextField(
-    viewModel: NoteViewModel
+fun NoteTextField(
+    noteText: String,
+    onValueChange: (String) -> Unit,
+    placeholderText: String,
+    enabled: Boolean = true
 ){
-    val noteText by viewModel.noteText.collectAsState()
-    val otherUser by viewModel.otherUser.collectAsState()
-
-    OutlinedTextField(
+    TextField(
         value = noteText,
-        onValueChange = { viewModel.updateNoteText(it) },
-        label = { Text("请输入备注名称") },
-        placeholder = { 
+        onValueChange = onValueChange,
+        placeholder = {
             Text(
-                text = otherUser?.note?.takeIf { it.isNotEmpty() } ?: "新的备注名称"
-            ) 
+                text = placeholderText
+            )
         },
-        modifier = Modifier.fillMaxWidth().padding(16.dp)
+        enabled = enabled,
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = Color.Transparent,
+            unfocusedContainerColor = Color.Transparent,
+            disabledContainerColor = Color.Transparent,
+            cursorColor = Color(0xFF2196F3),
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+            disabledIndicatorColor = Color.Transparent,
+            focusedPlaceholderColor = Color.Gray,
+            unfocusedPlaceholderColor = Color.Gray,
+            disabledPlaceholderColor = Color.Gray,
+            focusedTextColor = Color.Black,
+            unfocusedTextColor = Color.Black,
+            disabledTextColor = Color.Black
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp)
+            .background(
+                color = Color(0xFFF8F8F8),
+                shape = RoundedCornerShape(12.dp)
+            ),
+        trailingIcon = if (enabled) {
+            @Composable {
+                Image(
+                    imageVector = Icons.Filled.Clear,
+                    contentDescription = "Clear",
+                    modifier = Modifier.clickable{ onValueChange("") }
+                )
+            }
+        } else null
     )
 }
 
@@ -184,7 +253,6 @@ fun Top(viewModel: NoteViewModel, navController: NavController){
 }
 
 fun onCancel(context: Context, navController: NavController){
-    Toast.makeText(context, "用户点击了返回", Toast.LENGTH_SHORT).show()
     navController.popBackStack()
 }
 

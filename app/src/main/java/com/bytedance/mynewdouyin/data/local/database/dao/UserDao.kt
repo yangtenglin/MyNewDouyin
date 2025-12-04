@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 public interface UserDao {
     @Query("SELECT * FROM user")
-    fun getAllUsers(): List<User>
+    suspend fun getAllUsers(): List<User>
 
     @Query("SELECT * FROM user")
     fun observeUsers(): Flow<List<User>>
@@ -21,15 +21,18 @@ public interface UserDao {
     fun observeUserById(userId: String): Flow<User?>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertUser(user: User)
+    suspend fun insertUser(user: User)
 
     @Delete
-    fun deleteUser(user: User)
+    suspend fun deleteUser(user: User)
 
     @Update
-    fun updateUser(user: User)
+    suspend fun updateUser(user: User)
 
     @Query("UPDATE user SET avatarUrl = :avatarUrl WHERE id = :userId")
-    fun updateUserAvatar(userId: String, avatarUrl: String)
+    suspend fun updateUserAvatar(userId: String, avatarUrl: String)
+
+    @Query("UPDATE user SET phone = :phone WHERE id = :userId")
+    suspend fun updateUserPhone(userId: String, phone: String)
 
 }

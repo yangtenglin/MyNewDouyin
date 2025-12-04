@@ -43,7 +43,7 @@ class ConversationListViewModel @Inject constructor(
     private val _hasMore = MutableStateFlow(true)
     
     // 消息分发器状态
-    private val _isDispatcherRunning = MutableStateFlow(true) // 默认开启
+    private val _isDispatcherRunning = MutableStateFlow(false) // 默认关闭
     val isDispatcherRunning: StateFlow<Boolean> = _isDispatcherRunning
     
     // 加载数据

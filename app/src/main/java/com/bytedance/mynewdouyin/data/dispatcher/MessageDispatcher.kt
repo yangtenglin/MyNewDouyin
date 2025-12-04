@@ -103,12 +103,15 @@ class MessageDispatcher @Inject constructor(
     }
 
     private fun updateConversation(conversation: Conversation, message: Message) {
-        //查询当前会话
-        val updatedConversation = conversation.copy(
+        // 查询当前会话的最新状态
+        val latestConversations = conversationDao.getAllConversations()
+        val latestConversation = latestConversations.find { it.conversationId == conversation.conversationId } ?: conversation
+        
+        val updatedConversation = latestConversation.copy(
             lastMessageId = message.id.toString(),
             lastMessageContent = message.content,
             lastMessageTimestamp = message.timestamp,
-            unreadCount = conversation.unreadCount + 1,
+            unreadCount = latestConversation.unreadCount + 1,
             lastModified = System.currentTimeMillis()
         )
 

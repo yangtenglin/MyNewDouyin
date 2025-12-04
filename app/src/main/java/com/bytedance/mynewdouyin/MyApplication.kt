@@ -32,7 +32,7 @@ class MyApplication : Application(), SingletonImageLoader.Factory{
     override fun onCreate() {
         super.onCreate()
         // 启动消息分发器
-        messageDispatcher.start()
+        // messageDispatcher.start() 默认不启动
     }
 
     override fun onTerminate() {

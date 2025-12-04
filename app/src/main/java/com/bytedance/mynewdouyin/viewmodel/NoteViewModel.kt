@@ -19,8 +19,10 @@ class NoteViewModel @Inject constructor(
 ) : ViewModel() {
     private val _userId = MutableStateFlow("")
     private val _noteText = MutableStateFlow("")
+    private val _phoneText = MutableStateFlow("")
     val userId: StateFlow<String> = _userId
     val noteText: StateFlow<String> = _noteText
+    val phoneText: StateFlow<String> = _phoneText
     val otherUser: StateFlow<OtherUserModel?> = _userId
         .flatMapLatest { id ->
             otherUserRepository.observeOtherUser(id)
@@ -31,14 +33,21 @@ class NoteViewModel @Inject constructor(
             initialValue = null
         )
 
+
+
     fun updateNoteText(text: String) {
         _noteText.value = text
+    }
+
+    fun updatePhoneText(text: String) {
+        _phoneText.value = text
     }
 
     fun saveNote() {
         viewModelScope.launch {
             if (userId.value.isNotEmpty()) {
                 otherUserRepository.updateNote(userId.value, _noteText.value)
+                otherUserRepository.updatePhone(userId.value, _phoneText.value)
             }
         }
     }
