@@ -46,6 +46,8 @@ import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
@@ -67,9 +69,13 @@ fun ConversationPullToRefresh(
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val refreshKey = remember { mutableStateOf(0) }
     PullToRefreshBox(
         isRefreshing = isRefreshing,
-        onRefresh = onRefresh,
+        onRefresh = {
+            refreshKey.value++
+            onRefresh()
+        },
         modifier = modifier
     ) {
         ConversationList(
@@ -77,7 +83,8 @@ fun ConversationPullToRefresh(
             isLoading = isLoading,
             onItemClick = onItemClick,
             onAvatarClick = onAvatarClick,
-            onLoadMore = onLoadMore
+            onLoadMore = onLoadMore,
+            refreshKey = refreshKey.value
         )
     }
 }
@@ -88,7 +95,8 @@ fun ConversationList(
     isLoading: Boolean,
     onItemClick: (String) -> Unit,
     onAvatarClick: (String) -> Unit,
-    onLoadMore: () -> Unit
+    onLoadMore: () -> Unit,
+    refreshKey: Int = 0
 ) {
     val listState = rememberLazyListState() //跟踪列表滚动位置和状态
     val scope = rememberCoroutineScope() //创建协程作用域，用于处理异步操作
@@ -116,7 +124,7 @@ fun ConversationList(
     ) {
         items(
             items = items,
-            key = { it.conversationId }
+            key = { "${it.conversationId}_$refreshKey" }
         ) { item ->
             ConversationRow(
                 item = item, 
