@@ -2,6 +2,7 @@ package com.bytedance.mynewdouyin.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bytedance.mynewdouyin.data.dispatcher.MessageDispatcher
 import com.bytedance.mynewdouyin.data.respository.ConversationRepository
 import com.bytedance.mynewdouyin.data.model.ConversationModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -12,7 +13,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ConversationListViewModel @Inject constructor(
-    private val repository: ConversationRepository
+    private val repository: ConversationRepository,
+    private val messageDispatcher: MessageDispatcher
 ) : ViewModel() {
 
     companion object {
@@ -39,6 +41,10 @@ class ConversationListViewModel @Inject constructor(
     // 分页
     private val _currentPage = MutableStateFlow(0)
     private val _hasMore = MutableStateFlow(true)
+    
+    // 消息分发器状态
+    private val _isDispatcherRunning = MutableStateFlow(true) // 默认开启
+    val isDispatcherRunning: StateFlow<Boolean> = _isDispatcherRunning
     
     // 加载数据
     init {
@@ -119,6 +125,9 @@ class ConversationListViewModel @Inject constructor(
                 _conversations.value = initialConversations
                 _currentPage.value = 1
                 _hasMore.value = initialConversations.size >= PAGE_SIZE
+                
+                // 延迟500ms再结束刷新状态，优化动画效果
+                kotlinx.coroutines.delay(500)
             } finally {
                 _isRefreshing.value = false
             }
@@ -127,5 +136,15 @@ class ConversationListViewModel @Inject constructor(
 
     fun resetToastState() {
         _showToast.value = false
+    }
+    
+    // 切换消息分发器开关状态
+    fun toggleMessageDispatcher() {
+        _isDispatcherRunning.value = !_isDispatcherRunning.value
+        if (_isDispatcherRunning.value) {
+            messageDispatcher.start()
+        } else {
+            messageDispatcher.stop()
+        }
     }
 }
