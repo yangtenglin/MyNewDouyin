@@ -1,6 +1,7 @@
 package com.bytedance.mynewdouyin.ui
 
 import android.R.attr.navigationIcon
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -10,6 +11,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,6 +39,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,17 +53,24 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
+import coil3.compose.rememberAsyncImagePainter
 import com.bytedance.mynewdouyin.R
 import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
 import com.bytedance.mynewdouyin.viewmodel.ConversationDetailViewModel
 import com.bytedance.mynewdouyin.viewmodel.NoteViewModel
-import com.jvziyaoyao.scale.image.viewer.ImageViewer
+import com.jvziyaoyao.scale.image.previewer.ImagePreviewer
+import com.jvziyaoyao.scale.image.previewer.TransformImageView
+import com.jvziyaoyao.scale.zoomable.pager.PagerGestureScope
+import com.jvziyaoyao.scale.zoomable.previewer.PreviewerState
+import com.jvziyaoyao.scale.zoomable.previewer.rememberPreviewerState
 import com.jvziyaoyao.scale.zoomable.zoomable.ZoomableGestureScope
 import com.jvziyaoyao.scale.zoomable.zoomable.ZoomableView
 import com.jvziyaoyao.scale.zoomable.zoomable.rememberZoomableState
 import kotlinx.coroutines.launch
+import kotlin.text.compareTo
+import kotlin.text.get
 
 @Composable
 fun ConversationDetailScreen(
@@ -91,6 +103,14 @@ fun ConversationDetailScreen(
         val messages by viewModel.observeMessages().collectAsState(emptyList())
         val currentUserId by viewModel.currentUserId.collectAsState()
         
+        // 收集所有图片消息
+        val imageMessages = messages.filter { it.contentType == MsgContentType.IMAGE }
+        val imageUrls = imageMessages.map { it.content }
+        val previewerState = rememberPreviewerState(
+            pageCount = { imageUrls.size }
+        ) { if (it < imageUrls.size) imageUrls[it] else "" }
+        val scope = rememberCoroutineScope()
+        
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -100,8 +120,33 @@ fun ConversationDetailScreen(
                 messages = messages, 
                 currentUserId = currentUserId ?: "", 
                 otherUserId = userId,
-                otherUserAvatar = otherUser?.avatar
+                otherUserAvatar = otherUser?.avatar,
+                previewerState = previewerState,
+                imageMessages = imageMessages
             )
+        }
+
+        if (imageUrls.isNotEmpty()) {
+            ImagePreviewer(
+                state = previewerState,
+                imageLoader = { page ->
+                    val painter = rememberAsyncImagePainter(model = if (page < imageUrls.size) imageUrls[page] else "")
+                    Pair(painter, painter.intrinsicSize)
+                },
+                detectGesture = PagerGestureScope(
+                    onTap = {
+                        scope.launch {
+                            previewerState.exitTransform()
+                        }
+                    }
+                )
+            )
+
+            BackHandler(enabled = previewerState.visible) {
+                scope.launch {
+                    previewerState.exitTransform()
+                }
+            }
         }
     }
 }
@@ -149,7 +194,14 @@ fun ConservationTopBar(
 }
 
 @Composable
-fun ChatMessageList(messages: List<Message>, currentUserId: String, otherUserId: String, otherUserAvatar: String?) {
+fun ChatMessageList(
+    messages: List<Message>, 
+    currentUserId: String, 
+    otherUserId: String, 
+    otherUserAvatar: String?,
+    previewerState: PreviewerState,
+    imageMessages: List<Message>
+) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -159,7 +211,9 @@ fun ChatMessageList(messages: List<Message>, currentUserId: String, otherUserId:
             ChatMessageItem(
                 message = it,
                 isCurrentUser = it.senderId == currentUserId,
-                otherUserAvatar = otherUserAvatar
+                otherUserAvatar = otherUserAvatar,
+                previewerState = previewerState,
+                imageMessages = imageMessages
             )
         }
     }
@@ -186,68 +240,95 @@ fun ChatAvatar(
 }
 
 @Composable
-fun ChatMessageItem(message: Message, isCurrentUser: Boolean, otherUserAvatar: String?) {
+fun ChatMessageItem(
+    message: Message,
+    isCurrentUser: Boolean,
+    otherUserAvatar: String?,
+    previewerState: PreviewerState,
+    imageMessages: List<Message>
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = if (isCurrentUser) Arrangement.End else Arrangement.Start,
         verticalAlignment = Alignment.Bottom
     ) {
         if (!isCurrentUser) {
-            // 显示对方头像
             ChatAvatar(
                 avatarUrl = otherUserAvatar,
                 modifier = Modifier.padding(end = 8.dp)
             )
         }
 
-        Card(
-            modifier = Modifier
-                .widthIn(max = 280.dp)
-                .padding(8.dp),
-            shape = RoundedCornerShape(
-                topStart = 16.dp,
-                topEnd = 16.dp,
-                bottomStart = if (isCurrentUser) 16.dp else 4.dp,
-                bottomEnd = if (isCurrentUser) 4.dp else 16.dp
-            ),
-            colors = CardDefaults.cardColors(
-                containerColor = if (isCurrentUser) Color(0xFF4CAF50) else Color(0xFFFFFFFF)
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                when (message.contentType) {
-                    MsgContentType.IMAGE -> {
-                        val scope = rememberCoroutineScope()
-                        val state = rememberZoomableState()
-                        ImageViewer(
-                            state = state,
-                            model = painterResource(id = R.drawable.default_avatar),
-                            modifier = Modifier.fillMaxSize(),
-                            detectGesture = ZoomableGestureScope(onDoubleTap = {
-                                // 双击放大缩小
-                                scope.launch {
-                                    state.toggleScale(it)
+        if (message.contentType == MsgContentType.IMAGE) {
+            Column(
+                modifier = Modifier
+                    .widthIn(max = 280.dp)
+                    .padding(8.dp)
+            ) {
+                val scope = rememberCoroutineScope()
+                
+                // 找到当前图片在图片列表中的索引
+                val imageIndex = imageMessages.indexOfFirst { it.id == message.id }
+                
+                TransformImageView(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(1f)
+                        .clickable {
+                            scope.launch {
+                                if (imageIndex != -1 && imageMessages.isNotEmpty()) {
+                                    previewerState.enterTransform(imageIndex)
                                 }
-                            })
-                        )
-                    }
-                    else -> {
-                        // 显示文本消息
-                        Text(
-                            text = message.content,
-                            color = if (isCurrentUser) Color.White else Color.Black,
-                            fontSize = 16.sp
-                        )
-                    }
-                }
+                            }
+                        },
+                    imageLoader = {
+                        val painter = rememberAsyncImagePainter(model = message.content)
+                        Triple(message.content, painter, painter.intrinsicSize)
+                    },
+                    transformState = previewerState,
+
+                )
+
+
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = formatTimestamp(message.timestamp),
-                    color = if (isCurrentUser) Color.White.copy(alpha = 0.8f) else Color.Black.copy(alpha = 0.6f),
+                    color = Color.Black.copy(alpha = 0.6f),
                     fontSize = 12.sp,
                     modifier = Modifier.align(Alignment.End)
                 )
+            }
+        } else {
+            Card(
+                modifier = Modifier
+                    .widthIn(max = 280.dp)
+                    .padding(8.dp),
+                shape = RoundedCornerShape(
+                    topStart = 16.dp,
+                    topEnd = 16.dp,
+                    bottomStart = if (isCurrentUser) 16.dp else 4.dp,
+                    bottomEnd = if (isCurrentUser) 4.dp else 16.dp
+                ),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (isCurrentUser) Color(0xFF4CAF50) else Color(0xFFFFFFFF)
+                ),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    // 显示文本消息
+                    Text(
+                        text = message.content,
+                        color = if (isCurrentUser) Color.White else Color.Black,
+                        fontSize = 16.sp
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = formatTimestamp(message.timestamp),
+                        color = if (isCurrentUser) Color.White.copy(alpha = 0.8f) else Color.Black.copy(alpha = 0.6f),
+                        fontSize = 12.sp,
+                        modifier = Modifier.align(Alignment.End)
+                    )
+                }
             }
         }
 
