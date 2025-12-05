@@ -7,7 +7,14 @@ import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
 import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
 import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
+import com.bytedance.mynewdouyin.data.enums.ConversationType
+import com.bytedance.mynewdouyin.data.enums.ConversationTypeAdapter
+import com.bytedance.mynewdouyin.data.enums.MsgContentType
+import com.bytedance.mynewdouyin.data.enums.MsgContentTypeAdapter
+import com.bytedance.mynewdouyin.data.enums.UserType
+import com.bytedance.mynewdouyin.data.enums.UserTypeAdapter
 import com.google.gson.Gson
+import com.google.gson.GsonBuilder
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -34,7 +41,13 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideGson(): Gson = Gson()
+    fun provideGson(): Gson {
+        return GsonBuilder()
+            .registerTypeAdapter(MsgContentType::class.java, MsgContentTypeAdapter())
+            .registerTypeAdapter(UserType::class.java, UserTypeAdapter())
+            .registerTypeAdapter(ConversationType::class.java, ConversationTypeAdapter())
+            .create()
+    }
 
     @Provides
     fun provideConversationDao(db: AppDatabase): ConversationDao =

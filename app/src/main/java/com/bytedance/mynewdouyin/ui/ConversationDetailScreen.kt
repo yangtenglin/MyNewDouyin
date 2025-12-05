@@ -1,6 +1,7 @@
 package com.bytedance.mynewdouyin.ui
 
 import android.R.attr.navigationIcon
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,20 +36,29 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
+import com.bytedance.mynewdouyin.R
+import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
 import com.bytedance.mynewdouyin.viewmodel.ConversationDetailViewModel
 import com.bytedance.mynewdouyin.viewmodel.NoteViewModel
+import com.jvziyaoyao.scale.image.viewer.ImageViewer
+import com.jvziyaoyao.scale.zoomable.zoomable.ZoomableGestureScope
+import com.jvziyaoyao.scale.zoomable.zoomable.ZoomableView
+import com.jvziyaoyao.scale.zoomable.zoomable.rememberZoomableState
+import kotlinx.coroutines.launch
 
 @Composable
 fun ConversationDetailScreen(
@@ -189,7 +199,7 @@ fun ChatMessageItem(message: Message, isCurrentUser: Boolean, otherUserAvatar: S
                 modifier = Modifier.padding(end = 8.dp)
             )
         }
-        
+
         Card(
             modifier = Modifier
                 .widthIn(max = 280.dp)
@@ -206,11 +216,31 @@ fun ChatMessageItem(message: Message, isCurrentUser: Boolean, otherUserAvatar: S
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
             Column(modifier = Modifier.padding(12.dp)) {
-                Text(
-                    text = message.content ?: "",
-                    color = if (isCurrentUser) Color.White else Color.Black,
-                    fontSize = 16.sp
-                )
+                when (message.contentType) {
+                    MsgContentType.IMAGE -> {
+                        val scope = rememberCoroutineScope()
+                        val state = rememberZoomableState()
+                        ImageViewer(
+                            state = state,
+                            model = painterResource(id = R.drawable.default_avatar),
+                            modifier = Modifier.fillMaxSize(),
+                            detectGesture = ZoomableGestureScope(onDoubleTap = {
+                                // 双击放大缩小
+                                scope.launch {
+                                    state.toggleScale(it)
+                                }
+                            })
+                        )
+                    }
+                    else -> {
+                        // 显示文本消息
+                        Text(
+                            text = message.content,
+                            color = if (isCurrentUser) Color.White else Color.Black,
+                            fontSize = 16.sp
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = formatTimestamp(message.timestamp),
@@ -220,7 +250,7 @@ fun ChatMessageItem(message: Message, isCurrentUser: Boolean, otherUserAvatar: S
                 )
             }
         }
-        
+
         if (isCurrentUser) {
             ChatAvatar(
                 avatarUrl = "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_65.jpg",

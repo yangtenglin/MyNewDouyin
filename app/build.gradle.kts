@@ -69,6 +69,7 @@ dependencies {
     implementation(libs.ads.mobile.sdk)
     implementation(libs.androidx.compose.ui.text)
     implementation(libs.androidx.compose.foundation.layout)
+    implementation(libs.androidx.compose.foundation)
     ksp("com.google.dagger:hilt-android-compiler:2.57.1")
     implementation("androidx.hilt:hilt-navigation-compose:1.3.0")
     implementation("androidx.room:room-runtime:2.8.4")
@@ -85,6 +86,7 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
     implementation("androidx.constraintlayout:constraintlayout-compose:1.1.1")
+    implementation("com.github.0xZhangKe:ImageViewer:1.0.3")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -92,4 +94,9 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    val version = "1.1.1-beta.3"
+// 图片浏览库
+    implementation("com.jvziyaoyao.scale:image-viewer:$version")
+// 大型图片支持（可选）
+    implementation("com.jvziyaoyao.scale:sampling-decoder:$version")
 }
