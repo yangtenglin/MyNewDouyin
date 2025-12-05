@@ -1,6 +1,7 @@
 package com.bytedance.mynewdouyin.ui
 
 import android.R.attr.navigationIcon
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -85,7 +86,12 @@ fun ConversationDetailScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            ChatMessageList(messages = messages, currentUserId = currentUserId ?: "", otherUserId = userId)
+            ChatMessageList(
+                messages = messages, 
+                currentUserId = currentUserId ?: "", 
+                otherUserId = userId,
+                otherUserAvatar = otherUser?.avatar
+            )
         }
     }
 }
@@ -133,29 +139,55 @@ fun ConservationTopBar(
 }
 
 @Composable
-fun ChatMessageList(messages: List<Message>, currentUserId: String, otherUserId: String) {
+fun ChatMessageList(messages: List<Message>, currentUserId: String, otherUserId: String, otherUserAvatar: String?) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(messages) { message ->
+        items(messages) {
             ChatMessageItem(
-                message = message,
-                isCurrentUser = message.senderId == currentUserId
+                message = it,
+                isCurrentUser = it.senderId == currentUserId,
+                otherUserAvatar = otherUserAvatar
             )
         }
     }
 }
 
 @Composable
-fun ChatMessageItem(message: Message, isCurrentUser: Boolean) {
+fun ChatAvatar(
+    avatarUrl: String?,
+    modifier: Modifier = Modifier
+){
+    Box(
+        modifier = modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .background(Color.Gray)
+    ) {
+        AsyncImage(
+            model = avatarUrl,
+            contentDescription = "聊天头像",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+    }
+}
+
+@Composable
+fun ChatMessageItem(message: Message, isCurrentUser: Boolean, otherUserAvatar: String?) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = if (isCurrentUser) Arrangement.End else Arrangement.Start
+        horizontalArrangement = if (isCurrentUser) Arrangement.End else Arrangement.Start,
+        verticalAlignment = Alignment.Bottom
     ) {
         if (!isCurrentUser) {
-            Spacer(modifier = Modifier.width(16.dp))
+            // 显示对方头像
+            ChatAvatar(
+                avatarUrl = otherUserAvatar,
+                modifier = Modifier.padding(end = 8.dp)
+            )
         }
         
         Card(
@@ -181,7 +213,7 @@ fun ChatMessageItem(message: Message, isCurrentUser: Boolean) {
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = formatTimestamp(message.timestamp ?: 0),
+                    text = formatTimestamp(message.timestamp),
                     color = if (isCurrentUser) Color.White.copy(alpha = 0.8f) else Color.Black.copy(alpha = 0.6f),
                     fontSize = 12.sp,
                     modifier = Modifier.align(Alignment.End)
@@ -190,7 +222,10 @@ fun ChatMessageItem(message: Message, isCurrentUser: Boolean) {
         }
         
         if (isCurrentUser) {
-            Spacer(modifier = Modifier.width(16.dp))
+            ChatAvatar(
+                avatarUrl = "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_65.jpg",
+                modifier = Modifier.padding(start = 8.dp)
+            )
         }
     }
 }
