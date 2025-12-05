@@ -5,6 +5,7 @@ import android.util.Log
 import com.alibaba.sdk.android.oss.callback.OSSCompletedCallback
 import com.alibaba.sdk.android.oss.model.GetObjectRequest
 import com.alibaba.sdk.android.oss.model.GetObjectResult
+import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import com.bytedance.mynewdouyin.data.enums.MsgStatus
 import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Calendar
 import javax.inject.Inject
 
 class ConversationRepository @Inject constructor(

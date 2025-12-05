@@ -2123,6 +2123,16 @@
       "status": "unread"
     },
     {
+      "id": "msg_088",
+      "conversationId": "conv_004",
+      "ownerId": "user_001",
+      "senderId": "user_005",
+      "contentType": "image",
+      "content": "https://mydouyin-lin.oss-cn-hangzhou.aliyuncs.com/avatar/avatar_2.jpg",
+      "timestamp": 1732545600001,
+      "status": "unread"
+    },
+    {
       "id": "msg_016",
       "conversationId": "conv_004",
       "ownerId": "user_001",

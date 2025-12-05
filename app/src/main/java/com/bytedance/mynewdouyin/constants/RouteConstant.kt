@@ -6,4 +6,5 @@ object NavRoutes {
     const val NOTE_SCREEN = "note"
     const val CONSERVATION_DETAIL_SCREEN = "conservation_detail"
     const val SEARCH_SCREEN = "search"
+    const val PROFILE_SCREEN = "profile"
 }

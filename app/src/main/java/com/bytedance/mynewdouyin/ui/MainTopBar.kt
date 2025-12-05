@@ -97,9 +97,9 @@ fun MainTopBar (
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Option 2") },
+                        text = { Text("我的") },
                         onClick = {
-                            // 处理Option 2点击事件
+                            navController.navigate(NavRoutes.PROFILE_SCREEN)
                             expanded = false
                         }
                     )

@@ -99,4 +99,9 @@ dependencies {
     implementation("com.jvziyaoyao.scale:image-viewer:$version")
 // 大型图片支持（可选）
     implementation("com.jvziyaoyao.scale:sampling-decoder:$version")
+    implementation("io.github.flyjingfish:openimage-full:2.4.8") {
+        exclude(module = "OpenImageGlideLib")
+    }
+//OpenImageCoilLib 引入Coil（2.4.0）图片引擎
+    implementation ("io.github.flyjingfish:openimage-coil:2.4.8")
 }

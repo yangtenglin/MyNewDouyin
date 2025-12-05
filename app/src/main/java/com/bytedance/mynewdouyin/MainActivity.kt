@@ -23,6 +23,7 @@ import com.bytedance.mynewdouyin.ui.ConversationDetailScreen
 import com.bytedance.mynewdouyin.ui.SearchView
 import com.bytedance.mynewdouyin.ui.message.MessageScreen
 import com.bytedance.mynewdouyin.ui.note.NoteScreen
+import com.bytedance.mynewdouyin.ui.profile.ProfileScreen
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -80,6 +81,9 @@ class MainActivity : ComponentActivity() {
                         }
                         composable(NavRoutes.SEARCH_SCREEN) {
                             SearchView(navController = navController)
+                        }
+                        composable(NavRoutes.PROFILE_SCREEN) {
+                            ProfileScreen(navController = navController)
                         }
                     }
                 }

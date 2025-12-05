@@ -58,6 +58,7 @@ import com.bytedance.mynewdouyin.R
 import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
+import com.bytedance.mynewdouyin.ui.components.BackButton
 import com.bytedance.mynewdouyin.viewmodel.ConversationDetailViewModel
 import com.bytedance.mynewdouyin.viewmodel.NoteViewModel
 import com.jvziyaoyao.scale.image.previewer.ImagePreviewer
@@ -181,14 +182,7 @@ fun ConservationTopBar(
         },
         modifier = Modifier,
         navigationIcon = {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "返回上一页",
-                    modifier = Modifier,
-                    tint = Color.Black
-                )
-            }
+            BackButton(onClick = onBackClick)
         },
     )
 }
