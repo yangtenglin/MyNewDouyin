@@ -43,9 +43,15 @@ class NoteViewModel @Inject constructor(
         _phoneText.value = text
     }
 
+    // 验证电话号码是否有效（1开头且11位）
+    fun isValidPhone(): Boolean {
+        val phone = _phoneText.value
+        return phone.matches(Regex("^1\\d{10}$"))
+    }
+
     fun saveNote() {
         viewModelScope.launch {
-            if (userId.value.isNotEmpty()) {
+            if (userId.value.isNotEmpty() && isValidPhone()) {
                 otherUserRepository.updateNote(userId.value, _noteText.value)
                 otherUserRepository.updatePhone(userId.value, _phoneText.value)
             }

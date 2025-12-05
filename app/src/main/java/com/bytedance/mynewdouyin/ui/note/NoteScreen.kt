@@ -37,6 +37,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -81,6 +82,9 @@ fun NoteScreen(
     val otherUser by viewModel.otherUser.collectAsState()
     val noteText by viewModel.noteText.collectAsState()
     val phoneText by viewModel.phoneText.collectAsState()
+    
+    // 电话号码校验状态
+    val isPhoneValid by remember { derivedStateOf { viewModel.isValidPhone() } }
 
     // 当otherUser变化时，初始化noteText为当前备注名和phoneText为当前电话
     LaunchedEffect(otherUser) {
@@ -119,6 +123,15 @@ fun NoteScreen(
             onValueChange = { viewModel.updatePhoneText(it) },
             placeholderText = "请输入电话号码"
         )
+        // 电话号码错误提示
+        if (phoneText.isNotEmpty() && !isPhoneValid) {
+            Text(
+                text = "电话号码必须是1开头且11位",
+                color = Color.Red,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(start = 10.dp, top = 4.dp)
+            )
+        }
         SystemText(SystemText.LABEL)
         SystemText(SystemText.NOTE_PHOTO)
     }
@@ -218,6 +231,8 @@ fun SystemText(systemText: String){
 @Composable
 fun Top(viewModel: NoteViewModel, navController: NavController){
     val context = LocalContext.current
+    // 从viewModel收集phoneText状态
+    val phoneText by viewModel.phoneText.collectAsState()
     Row(
         modifier = Modifier
             .fillMaxWidth(),
@@ -242,8 +257,10 @@ fun Top(viewModel: NoteViewModel, navController: NavController){
         Button(
             modifier = Modifier.size(width = 60.dp, height = 36.dp),
             onClick = { onComplete(context, viewModel, navController) },
+            enabled = (viewModel.isValidPhone() || phoneText.isEmpty()),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFF00C853),
+                disabledContainerColor = Color(0xFFA5D6A7),
             ),
             contentPadding = PaddingValues(0.dp)
         ) {
@@ -257,7 +274,11 @@ fun onCancel(context: Context, navController: NavController){
 }
 
 fun onComplete(context: Context, viewModel: NoteViewModel, navController: NavController){
-    viewModel.saveNote()
-    Toast.makeText(context, "备注已保存", Toast.LENGTH_SHORT).show()
-    navController.popBackStack()
+    if (viewModel.isValidPhone() || viewModel.phoneText.value.isEmpty()) {
+        viewModel.saveNote()
+        Toast.makeText(context, "备注已保存", Toast.LENGTH_SHORT).show()
+        navController.popBackStack()
+    } else {
+        Toast.makeText(context, "电话号码格式不正确", Toast.LENGTH_SHORT).show()
+    }
 }
