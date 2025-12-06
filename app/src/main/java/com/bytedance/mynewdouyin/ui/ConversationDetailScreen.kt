@@ -94,7 +94,6 @@ fun ConversationDetailScreen(
         },
         bottomBar = {
             MessageInputBar(
-                onSendMessage = { },
                 onVoiceClick = {  },
                 onEmojiClick = {  },
                 onMoreClick = {  }
