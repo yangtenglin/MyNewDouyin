@@ -1,6 +1,5 @@
 package com.bytedance.mynewdouyin.data.dispatcher
 
-import android.R.attr.tag
 import android.util.Log
 import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import com.bytedance.mynewdouyin.data.enums.MsgStatus

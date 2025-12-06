@@ -3,12 +3,9 @@ package com.bytedance.mynewdouyin.data.local.database.entity
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import androidx.room.TypeConverter
-import androidx.room.TypeConverters
 import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import com.bytedance.mynewdouyin.data.enums.MsgStatus
 import com.bytedance.mynewdouyin.data.enums.SystemMsgType
-import java.util.Date
 import java.util.UUID
 
 /**

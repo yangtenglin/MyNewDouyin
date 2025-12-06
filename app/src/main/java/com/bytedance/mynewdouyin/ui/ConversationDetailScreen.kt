@@ -1,8 +1,6 @@
 package com.bytedance.mynewdouyin.ui
 
-import android.R.attr.navigationIcon
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,8 +23,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -40,22 +36,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import coil3.compose.rememberAsyncImagePainter
-import com.bytedance.mynewdouyin.R
 import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import android.widget.Toast
 import androidx.compose.material.icons.filled.Add
@@ -67,18 +59,12 @@ import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
 import com.bytedance.mynewdouyin.ui.components.BackButton
 import com.bytedance.mynewdouyin.viewmodel.ConversationDetailViewModel
-import com.bytedance.mynewdouyin.viewmodel.NoteViewModel
 import com.jvziyaoyao.scale.image.previewer.ImagePreviewer
 import com.jvziyaoyao.scale.image.previewer.TransformImageView
 import com.jvziyaoyao.scale.zoomable.pager.PagerGestureScope
 import com.jvziyaoyao.scale.zoomable.previewer.PreviewerState
 import com.jvziyaoyao.scale.zoomable.previewer.rememberPreviewerState
-import com.jvziyaoyao.scale.zoomable.zoomable.ZoomableGestureScope
-import com.jvziyaoyao.scale.zoomable.zoomable.ZoomableView
-import com.jvziyaoyao.scale.zoomable.zoomable.rememberZoomableState
 import kotlinx.coroutines.launch
-import kotlin.text.compareTo
-import kotlin.text.get
 
 @Composable
 fun ConversationDetailScreen(
@@ -191,7 +177,6 @@ fun ChatContentArea(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MessageInputBar(
-    onSendMessage: (String) -> Unit,
     onVoiceClick: () -> Unit,
     onEmojiClick: () -> Unit,
     onMoreClick: () -> Unit
@@ -282,7 +267,7 @@ fun ConservationTopBar(
                             .size(36.dp)
                             .clip(CircleShape)
                             .clickable {
-                                navController.navigate("${com.bytedance.mynewdouyin.constants.NavRoutes.NOTE_SCREEN}/${otherUser.id}")
+                                navController.navigate("${NavRoutes.NOTE_SCREEN}/${otherUser.id}")
                             },
                         contentScale = ContentScale.Crop
                     )

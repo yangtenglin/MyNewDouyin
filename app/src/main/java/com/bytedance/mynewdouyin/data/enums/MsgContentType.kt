@@ -12,7 +12,7 @@ enum class MsgContentType(val value: String) {
 
         fun fromValue(value: String): MsgContentType {
 
-            return values().find { it.value == value } ?: TEXT
+            return entries.find { it.value == value } ?: TEXT
         }
     }
 }

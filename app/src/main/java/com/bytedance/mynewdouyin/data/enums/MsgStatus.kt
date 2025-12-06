@@ -15,7 +15,7 @@ enum class MsgStatus(val value: String) {
 
         fun fromValue(value: String): MsgStatus {
 
-            return MsgStatus.values().find { it.value == value } ?: UNREAD
+            return MsgStatus.entries.find { it.value == value } ?: UNREAD
         }
     }
 }

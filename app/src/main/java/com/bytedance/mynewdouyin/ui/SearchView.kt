@@ -83,13 +83,13 @@ fun SearchView(navController: NavController, viewModel: ConversationListViewMode
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Search(
+    modifier: Modifier = Modifier,
     query: String,
     onQueryChange: (String) -> Unit,
     onSearch: (String) -> Unit,
     searchResults: List<ConversationModel>,
     onResultClick: (ConversationModel) -> Unit,
     onBackPress: () -> Unit = {},
-    modifier: Modifier = Modifier,
     navController: NavController,
     placeholder: @Composable () -> Unit = { Text("搜索联系人或聊天记录") },
     leadingIcon: @Composable (() -> Unit)? = null,
