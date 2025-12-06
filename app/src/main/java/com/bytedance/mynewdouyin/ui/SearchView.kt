@@ -28,11 +28,21 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.LaunchedEffect
 import com.bytedance.mynewdouyin.data.model.ConversationModel
 import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
 import com.bytedance.mynewdouyin.constants.NavRoutes
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import com.bytedance.mynewdouyin.ui.conversation.ConversationList
 
 @Composable
@@ -43,6 +53,11 @@ fun SearchView(navController: NavController, viewModel: ConversationListViewMode
     
     // 获取所有会话数据
     val allConversations by viewModel.conversations.collectAsState()
+
+    
+    // 处理返回键逻辑
+    val handleBackPress: () -> Unit = { navController.navigateUp() }
+    BackHandler(onBack = handleBackPress)
 
     Search(
         query = query,
@@ -56,7 +71,9 @@ fun SearchView(navController: NavController, viewModel: ConversationListViewMode
         searchResults = searchResults,
         onResultClick = { selectedConversation ->
             navController.navigate("${NavRoutes.CONSERVATION_DETAIL_SCREEN}/${selectedConversation.otherUserId}")
-        }
+        },
+        onBackPress = handleBackPress,
+        navController = navController
     )
 }
 
@@ -68,13 +85,21 @@ fun Search(
     onSearch: (String) -> Unit,
     searchResults: List<ConversationModel>,
     onResultClick: (ConversationModel) -> Unit,
+    onBackPress: () -> Unit = {},
     modifier: Modifier = Modifier,
-    placeholder: @Composable () -> Unit = { Text("搜索消息") },
+    navController: NavController,
+    placeholder: @Composable () -> Unit = { Text("搜索联系人或聊天记录") },
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    
+    val focusRequester = remember { FocusRequester() }
+
+    LaunchedEffect(Unit) {
+        expanded = true
+        focusRequester.requestFocus()
+    }
+
     // 当有搜索结果且query不为空时，自动展开搜索结果列表
     val shouldShowResults = query.isNotBlank() && searchResults.isNotEmpty()
     val displayExpanded = expanded || shouldShowResults
@@ -85,14 +110,19 @@ fun Search(
             .semantics { isTraversalGroup = true }
     ) {
         SearchBar(
+            windowInsets = WindowInsets(0, 1, 0, 0),
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .semantics { traversalIndex = 0f },
             colors = SearchBarDefaults.colors(
-                containerColor = Color.Transparent
+                containerColor = Color.Transparent,
             ),
+
             inputField = {
                 SearchBarDefaults.InputField(
+                    modifier = Modifier
+                        .focusRequester(focusRequester)
+                        .padding(start = 12.dp, end = 12.dp),
                     query = query,
                     onQueryChange = onQueryChange,
                     onSearch = {
@@ -103,13 +133,26 @@ fun Search(
                     onExpandedChange = { expanded = it },
                     placeholder = placeholder,
                     leadingIcon = leadingIcon,
-                    trailingIcon = trailingIcon
+                    trailingIcon = trailingIcon ?: {
+                        IconButton(onClick = {
+                            onQueryChange("")
+                        }) {
+                            Icon(Icons.Filled.Close, contentDescription = "退出")
+                        }
+                    },
+                    colors = TextFieldDefaults.colors(
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent,
+                        disabledIndicatorColor = Color.Transparent
+                    )
                 )
             },
             expanded = displayExpanded,
             onExpandedChange = { expanded = it },
 
         ) {
+            BackHandler(onBack = onBackPress)
+
             ConversationList(
                 items = searchResults,
                 isLoading = false,
@@ -121,7 +164,8 @@ fun Search(
                     }
                     expanded = false
                 },
-                onAvatarClick = { otherUserId ->
+                onAvatarClick = { userId ->
+                    navController.navigate("${NavRoutes.NOTE_SCREEN}/$userId")
                 },
                 onLoadMore = {}
             )
@@ -129,7 +173,6 @@ fun Search(
     }
 }
 
-//TODO(在输入进行搜索之后系统级返回事件失效)
 fun performSearch(query: String, allConversations: List<ConversationModel>): List<ConversationModel> {
     if (query.isBlank()) {
         return emptyList()
