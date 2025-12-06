@@ -29,8 +29,10 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,6 +45,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.ColorFilter
 import com.bytedance.mynewdouyin.ui.conversation.ConversationList
 
 @Composable
@@ -134,11 +137,14 @@ fun Search(
                     placeholder = placeholder,
                     leadingIcon = leadingIcon,
                     trailingIcon = trailingIcon ?: {
-                        IconButton(onClick = {
-                            onQueryChange("")
-                        }) {
-                            Icon(Icons.Filled.Close, contentDescription = "退出")
-                        }
+                        Image(
+                            imageVector = Icons.Filled.Clear,
+                            contentDescription = "Clear",
+                            colorFilter = ColorFilter.tint(Color(0x66000000)),
+                            modifier = Modifier
+                                .clickable{ onQueryChange("") }
+                                .size(26.dp)
+                        )
                     },
                     colors = TextFieldDefaults.colors(
                         focusedIndicatorColor = Color.Transparent,

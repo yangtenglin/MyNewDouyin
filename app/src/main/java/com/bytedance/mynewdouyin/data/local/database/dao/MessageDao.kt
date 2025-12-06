@@ -35,21 +35,24 @@ public interface MessageDao {
     fun observeMessagesByConversationId(conversationId: String): Flow<List<Message>>
 
     // 统计查询方法
-    @Query("SELECT COUNT(*) FROM message WHERE ownerId = :ownerId AND status = :status")
-    fun getMessageCountByStatus(ownerId: String, status: MsgStatus): Flow<Int>
+    @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId AND status = :status")
+    fun getMessageCountByStatus(userId: String, status: MsgStatus): Flow<Int>
 
-    @Query("SELECT COUNT(*) FROM message WHERE ownerId = :ownerId AND timestamp BETWEEN :startTime AND :endTime")
-    fun getMessageCountByTimeRange(ownerId: String, startTime: Long, endTime: Long): Flow<Int>
+    @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId AND timestamp BETWEEN :startTime AND :endTime")
+    fun getMessageCountByTimeRange(userId: String, startTime: Long, endTime: Long): Flow<Int>
 
-    @Query("SELECT COUNT(*) FROM message WHERE ownerId = :ownerId AND contentType = :contentType")
-    fun getMessageCountByContentType(ownerId: String, contentType: MsgContentType): Flow<Int>
+    @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId AND contentType = :contentType")
+    fun getMessageCountByContentType(userId: String, contentType: MsgContentType): Flow<Int>
 
-    @Query("SELECT COUNT(*) FROM message WHERE ownerId = :ownerId AND contentType = :contentType AND status = :status")
-    fun getMessageCountByContentTypeAndStatus(ownerId: String, contentType: MsgContentType, status: MsgStatus): Flow<Int>
+    @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId AND contentType = :contentType AND status = :status")
+    fun getMessageCountByContentTypeAndStatus(userId: String, contentType: MsgContentType, status: MsgStatus): Flow<Int>
 
-    @Query("SELECT COUNT(*) FROM message WHERE ownerId = :ownerId")
-    fun getTotalMessageCount(ownerId: String): Flow<Int>
+    @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId")
+    fun getTotalMessageCount(userId: String): Flow<Int>
 
-    @Query("SELECT COUNT(DISTINCT conversationId) FROM message WHERE ownerId = :ownerId AND status = :status")
-    fun getUniqueConversationsWithStatus(ownerId: String, status: MsgStatus): Flow<Int>
+    @Query("SELECT COUNT(DISTINCT conversationId) FROM message WHERE recipientId = :userId AND status = :status")
+    fun getUniqueConversationsWithStatus(userId: String, status: MsgStatus): Flow<Int>
+    
+    @Query("SELECT COUNT(*) FROM message WHERE conversationId = :conversationId AND recipientId = :userId AND status = :status")
+    fun getUnreadMessageCountByConversationIdAndUserId(conversationId: String, userId: String, status: MsgStatus = MsgStatus.UNREAD): Int
 }

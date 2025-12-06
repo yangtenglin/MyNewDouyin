@@ -7,10 +7,14 @@ import com.alibaba.sdk.android.oss.model.GetObjectRequest
 import com.alibaba.sdk.android.oss.model.GetObjectResult
 import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import com.bytedance.mynewdouyin.data.enums.MsgStatus
+import com.bytedance.mynewdouyin.data.enums.ConversationType
+import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.local.database.dao.ConversationDao
 import com.bytedance.mynewdouyin.data.local.database.dao.FriendDao
 import com.bytedance.mynewdouyin.data.local.database.dao.MessageDao
 import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
+import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
+import com.bytedance.mynewdouyin.data.local.database.entity.Friend
 import com.bytedance.mynewdouyin.data.local.database.entity.User
 import com.bytedance.mynewdouyin.data.local.datasource.AppJsonDataSource
 import com.bytedance.mynewdouyin.data.model.ConversationModel
@@ -58,27 +62,29 @@ class ConversationRepository @Inject constructor(
             
             Log.d(TAG, "成功读取到所有表数据: 用户${allData.users.size}个, " +
                     "好友${allData.friends.size}个, " +
-                    "会话${allData.conversations.size}个, " +
                     "消息${allData.messages.size}条")
 
-            
-            // 写入用户数据
             allData.users.forEach { user ->
                 userDao.insertUser(user)
             }
             Log.d(TAG, "用户数据写入完成")
             
-            // 写入好友数据
             allData.friends.forEach { friendDao.insert(it) }
             Log.d(TAG, "好友数据写入完成")
             
-            // 写入会话数据
-            allData.conversations.forEach { conversationDao.insert(it) }
-            Log.d(TAG, "会话数据写入完成")
+            createConversationsFromFriends(allData.friends)
+            Log.d(TAG, "从好友关系创建会话完成")
             
-            // 写入消息数据
-            allData.messages.forEach { messageDao.insertMessage(it) }
+            val processedMessages = allData.messages.map { message ->
+                val conversationId = generateConversationId(message.recipientId, message.senderId)
+                message.copy(conversationId = conversationId)
+            }
+
+            processedMessages.forEach { messageDao.insertMessage(it) }
             Log.d(TAG, "消息数据写入完成")
+            
+            updateConversationsFromMessages(processedMessages)
+            Log.d(TAG, "根据消息更新会话完成")
             
             Log.d(TAG, "所有表数据写入数据库成功")
 
@@ -88,81 +94,91 @@ class ConversationRepository @Inject constructor(
             throw e
         }
     }
-    
+
     /**
-     * 异步下载用户头像到本地，并更新数据库
+     * 从好友关系创建单一会话
      */
-    private suspend fun downloadAvatarAsync(ossUtil: OssUtil, user: User, avatarDir: File) = withContext(Dispatchers.IO) {
-        try {
-            // 从avatarUrl中提取文件名
-            val fileName = user.avatarUrl.substringAfterLast("/")
-            val localFilePath = File(avatarDir, fileName).absolutePath
-            
-            Log.d(TAG, "开始异步下载头像: ${user.avatarUrl} -> $localFilePath")
+    private suspend fun createConversationsFromFriends(friends: List<Friend>) = withContext(Dispatchers.IO) {
+        val conversations = mutableListOf<Conversation>()
+        val existingConversations = mutableSetOf<String>()
 
-            // 先检查文件是否已经存在且有效
-            val finalFile = File(localFilePath)
-            if (finalFile.exists() && finalFile.length() > 0) {
-                Log.d(TAG, "头像文件已存在，直接更新数据库: $localFilePath")
-                userDao.updateUserAvatar(user.id, localFilePath)
-                return@withContext
+        // 为每个好友关系创建单一会话
+        friends.forEach { friend ->
+            val conversationId = generateConversationId(friend.ownerId, friend.friendId)
+
+            if (!existingConversations.contains(conversationId)) {
+                existingConversations.add(conversationId)
+
+                conversations.add(Conversation(
+                    conversationId = conversationId,
+                    ownerId = friend.ownerId,
+                    otherUserId = friend.friendId,
+                    lastMessageId = null,
+                    lastMessageContent = null,
+                    lastMessageTimestamp = 0L,
+                    unreadCount = 0,
+                    isPinned = false,
+                    conversationType = ConversationType.PRIVATE,
+                    lastModified = System.currentTimeMillis()
+                ))
             }
-
-            val urlParts = user.avatarUrl.split(".")
-            val objectKey = user.avatarUrl.substringAfter(".aliyuncs.com/")
-            
-            val latch = java.util.concurrent.CountDownLatch(1)
-            var downloadSuccess = false
-
-            ossUtil.downloadFile(
-                objectKey = objectKey,
-                localFilePath = localFilePath,
-                completedCallback = object : OSSCompletedCallback<GetObjectRequest, GetObjectResult> {
-                    override fun onSuccess(request: GetObjectRequest?, result: com.alibaba.sdk.android.oss.model.GetObjectResult?) {
-                        Log.d(TAG, "OSS下载成功回调被调用")
-                        
-                        // 确保文件写入完成 TODO:需完善保证逻辑
-                        Thread.sleep(500)
-                        
-                        // 检查文件是否实际存在且有效
-                        val downloadedFile = File(localFilePath)
-                        if (downloadedFile.exists() && downloadedFile.length() > 0) {
-                            Log.d(TAG, "文件实际写入成功: ${downloadedFile.length()} bytes")
-                            downloadSuccess = true
-                        } else {
-                            Log.e(TAG, "文件写入失败，文件不存在或大小为0")
-                            downloadSuccess = false
-                        }
-                        latch.countDown()
-                    }
-                    
-                    override fun onFailure(request: GetObjectRequest?, clientException: com.alibaba.sdk.android.oss.ClientException?, serviceException: com.alibaba.sdk.android.oss.ServiceException?) {
-                        val errorMsg = when {
-                            clientException != null -> "客户端错误: ${clientException.message}"
-                            serviceException != null -> "服务端错误: ${serviceException.message}"
-                            else -> "未知错误"
-                        }
-                        Log.e(TAG, "头像下载失败: ${user.avatarUrl}, 错误: $errorMsg", clientException ?: serviceException)
-                        downloadSuccess = false
-                        latch.countDown()
-                    }
-                }
-            )
-
-            latch.await(15, java.util.concurrent.TimeUnit.SECONDS)
-
-            val finalCheckFile = File(localFilePath)
-            if (finalCheckFile.exists() && finalCheckFile.length() > 0) {
-                Log.d(TAG, "最终检查通过，更新数据库: $localFilePath")
-                userDao.updateUserAvatar(user.id, localFilePath)
-            } else {
-                Log.e(TAG, "最终检查失败，文件不存在或大小为0: $localFilePath")
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "头像下载失败: ${user.avatarUrl}, 错误: ${e.message}", e)
         }
+
+        conversations.forEach { conversation ->
+            conversationDao.insert(conversation)
+        }
+
+        Log.d(TAG, "从好友关系创建了 ${conversations.size} 个会话记录")
     }
 
+    /**
+     * 根据消息更新会话信息
+     */
+    private suspend fun updateConversationsFromMessages(messages: List<Message>) = withContext(Dispatchers.IO) {
+
+        val messagesByConversation = messages.groupBy { it.conversationId }
+
+        val allConversations = conversationDao.getAllConversations()
+        
+        messagesByConversation.forEach { (conversationId, conversationMessages) ->
+
+            val latestMessage = conversationMessages.maxByOrNull { it.timestamp } ?: return@forEach
+
+            val relatedConversations = allConversations.filter { it.conversationId == conversationId }
+            
+            relatedConversations.forEach { conversation ->
+                val unreadCount = conversationMessages.count { msg ->
+                    msg.status == MsgStatus.UNREAD && msg.recipientId == conversation.ownerId
+                }
+                
+                val displayContent = when (latestMessage.contentType) {
+                    MsgContentType.IMAGE -> "[图片]"
+                    MsgContentType.VIDEO -> "[视频]"
+                    MsgContentType.VOICE -> "[语音]"
+                    MsgContentType.OPERATIONAL -> "[操作]"
+                    else -> latestMessage.content
+                }
+
+                conversationDao.updateConversation(conversation.copy(
+                    lastMessageId = latestMessage.id,
+                    lastMessageContent = displayContent,
+                    lastMessageTimestamp = latestMessage.timestamp,
+                    unreadCount = unreadCount,
+                    lastModified = System.currentTimeMillis()
+                ))
+            }
+        }
+        
+        Log.d(TAG, "根据消息更新了会话")
+    }
+    
+    /**
+     * 生成会话ID
+     */
+    private fun generateConversationId(userId1: String, userId2: String): String {
+        val sortedIds = listOf(userId1, userId2).sorted()
+        return "conv_${sortedIds[0]}_${sortedIds[1]}"
+    }
 
     /**
      * 会话列表
@@ -236,5 +252,38 @@ class ConversationRepository @Inject constructor(
      */
     suspend fun getMessagesByConversationId(conversationId: String) = withContext(Dispatchers.IO) {
         messageDao.getMessagesByConversationId(conversationId)
+    }
+    
+
+    /**
+     * 根据单条消息更新会话
+     */
+    private suspend fun updateConversationFromMessage(message: Message) {
+        val relatedConversations = conversationDao.getAllConversations().filter {
+            it.conversationId == message.conversationId
+        }
+        
+        relatedConversations.forEach { conv ->
+
+            val unreadCount = messageDao.getUnreadMessageCountByConversationIdAndUserId(
+                message.conversationId, conv.ownerId
+            )
+
+            val displayContent = when (message.contentType) {
+                MsgContentType.IMAGE -> "[图片]"
+                MsgContentType.VIDEO -> "[视频]"
+                MsgContentType.VOICE -> "[语音]"
+                MsgContentType.OPERATIONAL -> "[操作]"
+                else -> message.content
+            }
+            
+            conversationDao.updateConversation(conv.copy(
+                lastMessageId = message.id,
+                lastMessageContent = displayContent,
+                lastMessageTimestamp = message.timestamp,
+                unreadCount = unreadCount,
+                lastModified = System.currentTimeMillis()
+            ))
+        }
     }
 }

@@ -2,7 +2,6 @@ package com.bytedance.mynewdouyin.data.local.datasource
 
 import android.content.Context
 import com.bytedance.mynewdouyin.R
-import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
 import com.bytedance.mynewdouyin.data.local.database.entity.Friend
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.local.database.entity.User
@@ -38,6 +37,5 @@ class AppJsonDataSource @Inject constructor(
 data class AppData(
     val users: List<User> = emptyList(),
     val friends: List<Friend> = emptyList(),
-    val conversations: List<Conversation> = emptyList(),
     val messages: List<Message> = emptyList()
 )

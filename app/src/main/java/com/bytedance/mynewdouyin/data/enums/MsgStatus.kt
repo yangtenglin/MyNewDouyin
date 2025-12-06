@@ -32,15 +32,38 @@ class MsgContentTypeAdapter : TypeAdapter<MsgContentType>() {
         }
     }
 
-    override fun read(reader: JsonReader): MsgContentType? {
+    override fun read(reader: JsonReader): MsgContentType {
         return when (reader.peek()) {
             com.google.gson.stream.JsonToken.NULL -> {
                 reader.nextNull()
-                null
+                MsgContentType.TEXT
             }
             else -> {
                 val value = reader.nextString()
                 MsgContentType.fromValue(value)
+            }
+        }
+    }
+}
+
+class MsgStatusAdapter : TypeAdapter<MsgStatus>() {
+    override fun write(out: JsonWriter, value: MsgStatus?) {
+        if (value == null) {
+            out.nullValue()
+        } else {
+            out.value(value.value)
+        }
+    }
+
+    override fun read(reader: JsonReader): MsgStatus {
+        return when (reader.peek()) {
+            com.google.gson.stream.JsonToken.NULL -> {
+                reader.nextNull()
+                MsgStatus.UNREAD
+            }
+            else -> {
+                val value = reader.nextString()
+                MsgStatus.fromValue(value)
             }
         }
     }

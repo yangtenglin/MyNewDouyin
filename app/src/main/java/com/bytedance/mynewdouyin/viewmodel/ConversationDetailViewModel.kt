@@ -4,8 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bytedance.mynewdouyin.data.enums.MsgStatus
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
+import com.bytedance.mynewdouyin.data.model.OperationalMessageModel
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
 import com.bytedance.mynewdouyin.data.respository.ConversationRepository
+import com.bytedance.mynewdouyin.data.respository.MessageRepository
 import com.bytedance.mynewdouyin.data.respository.OtherUserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -22,7 +24,8 @@ import javax.inject.Inject
 @HiltViewModel 
 class ConversationDetailViewModel @Inject constructor( 
     private val otherUserRepository: OtherUserRepository,
-    private val conversationRepository: ConversationRepository
+    private val conversationRepository: ConversationRepository,
+    private val messageRepository: MessageRepository
 ) : ViewModel(){ 
     private val _userId = MutableStateFlow("") 
     val userId: StateFlow<String> = _userId
@@ -75,5 +78,13 @@ class ConversationDetailViewModel @Inject constructor(
                 flowOf(emptyList())
             }
         }
+    }
+
+    fun parseOperationalMessage(content: String): OperationalMessageModel {
+        return messageRepository.parseOperationalMessage(content)
+    }
+
+    fun handleOperationalButtonClick(action: String, actionParams: Map<String, String>? = null) {
+
     }
  }

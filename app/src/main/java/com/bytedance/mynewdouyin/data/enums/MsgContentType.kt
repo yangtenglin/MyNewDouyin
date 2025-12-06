@@ -5,6 +5,7 @@ enum class MsgContentType(val value: String) {
     IMAGE("image"),
     VIDEO("video"),
     VOICE("voice"),
+    OPERATIONAL("operational"),
     SYSTEM("system");
 
     companion object {

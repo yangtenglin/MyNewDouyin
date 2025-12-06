@@ -11,6 +11,8 @@ import com.bytedance.mynewdouyin.data.enums.ConversationType
 import com.bytedance.mynewdouyin.data.enums.ConversationTypeAdapter
 import com.bytedance.mynewdouyin.data.enums.MsgContentType
 import com.bytedance.mynewdouyin.data.enums.MsgContentTypeAdapter
+import com.bytedance.mynewdouyin.data.enums.MsgStatus
+import com.bytedance.mynewdouyin.data.enums.MsgStatusAdapter
 import com.bytedance.mynewdouyin.data.enums.UserType
 import com.bytedance.mynewdouyin.data.enums.UserTypeAdapter
 import com.google.gson.Gson
@@ -46,6 +48,7 @@ object AppModule {
             .registerTypeAdapter(MsgContentType::class.java, MsgContentTypeAdapter())
             .registerTypeAdapter(UserType::class.java, UserTypeAdapter())
             .registerTypeAdapter(ConversationType::class.java, ConversationTypeAdapter())
+            .registerTypeAdapter(MsgStatus::class.java, MsgStatusAdapter())
             .create()
     }
 

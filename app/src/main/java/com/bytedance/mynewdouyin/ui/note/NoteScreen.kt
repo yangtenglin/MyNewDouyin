@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.LightGray
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -213,7 +214,10 @@ fun NoteTextField(
                 Image(
                     imageVector = Icons.Filled.Clear,
                     contentDescription = "Clear",
-                    modifier = Modifier.clickable{ onValueChange("") }
+                    colorFilter = ColorFilter.tint(Color(0x66000000)),
+                    modifier = Modifier
+                        .clickable{ onValueChange("") }
+                        .size(20.dp)
                 )
             }
         } else null

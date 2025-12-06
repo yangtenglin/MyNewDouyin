@@ -87,14 +87,20 @@ class MessageDispatcher @Inject constructor(
         val senderId = if (isIncoming) {
             conversation.otherUserId
         } else {
-            "user_001"
+            conversation.ownerId
+        }
+        
+        val recipientId = if (isIncoming) {
+            conversation.ownerId
+        } else {
+            conversation.otherUserId
         }
 
         return Message(
             id = UUID.randomUUID().toString(),
-            ownerId = "user_001",
             conversationId = conversation.conversationId,
             senderId = senderId,
+            recipientId = recipientId,
             contentType = MsgContentType.TEXT,
             content = content,
             timestamp = System.currentTimeMillis(),
@@ -103,19 +109,32 @@ class MessageDispatcher @Inject constructor(
     }
 
     private fun updateConversation(conversation: Conversation, message: Message) {
-        // 查询当前会话的最新状态
-        val latestConversations = conversationDao.getAllConversations()
-        val latestConversation = latestConversations.find { it.conversationId == conversation.conversationId } ?: conversation
+        // 获取所有与会话ID相关的会话记录
+        val allConversations = conversationDao.getAllConversations()
+        val relatedConversations = allConversations.filter { it.conversationId == conversation.conversationId }
         
-        val updatedConversation = latestConversation.copy(
-            lastMessageId = message.id.toString(),
-            lastMessageContent = message.content,
-            lastMessageTimestamp = message.timestamp,
-            unreadCount = latestConversation.unreadCount + 1,
-            lastModified = System.currentTimeMillis()
-        )
+        relatedConversations.forEach { conv ->
+            val currentUnreadCount = allConversations.find {
+                it.conversationId == conversation.conversationId && 
+                it.ownerId == conv.ownerId 
+            }?.unreadCount ?: 0
 
-        // 更新数据库
-        conversationDao.updateConversation(updatedConversation)
+            val newUnreadCount = if (message.status == MsgStatus.UNREAD && message.recipientId == conv.ownerId) {
+                currentUnreadCount + 1
+            } else {
+                currentUnreadCount
+            }
+            
+            val updatedConversation = conv.copy(
+                lastMessageId = message.id,
+                lastMessageContent = message.content,
+                lastMessageTimestamp = message.timestamp,
+                unreadCount = newUnreadCount,
+                lastModified = System.currentTimeMillis()
+            )
+
+            // 更新数据库
+            conversationDao.updateConversation(updatedConversation)
+        }
     }
 }

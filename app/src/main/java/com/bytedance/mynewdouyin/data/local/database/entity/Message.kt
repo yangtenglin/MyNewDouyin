@@ -17,7 +17,7 @@ import java.util.UUID
 @Entity(
     tableName = "message",
     indices = [
-        Index(value = ["ownerId"]),
+        Index(value = ["recipientId"]),
         Index(value = ["conversationId"]),
         Index(value = ["timestamp"]),
         Index(value = ["status"])
@@ -26,9 +26,9 @@ import java.util.UUID
 data class Message(
     @PrimaryKey()
     val id: String = UUID.randomUUID().toString(),
-    val conversationId: String,
+    val conversationId: String = "",
     val senderId: String = "system",
-    val ownerId: String,
+    val recipientId: String,
     val contentType: MsgContentType,
     val systemMessageType: SystemMsgType? = null,
     val content: String,
