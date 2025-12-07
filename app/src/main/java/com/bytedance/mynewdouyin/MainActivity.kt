@@ -20,6 +20,7 @@ import androidx.navigation.compose.rememberNavController
 import com.bytedance.mynewdouyin.constants.NavRoutes
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
 import com.bytedance.mynewdouyin.ui.ConversationDetailScreen
+import com.bytedance.mynewdouyin.ui.CuteDoubaoScreen
 import com.bytedance.mynewdouyin.ui.SearchView
 import com.bytedance.mynewdouyin.ui.message.MessageScreen
 import com.bytedance.mynewdouyin.ui.note.NoteScreen
@@ -84,6 +85,9 @@ class MainActivity : ComponentActivity() {
                         }
                         composable(NavRoutes.PROFILE_SCREEN) {
                             ProfileScreen(navController = navController)
+                        }
+                        composable(NavRoutes.CUTE_DOUBAO_SCREEN) {
+                            CuteDoubaoScreen(navController = navController)
                         }
                     }
                 }

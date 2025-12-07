@@ -155,7 +155,7 @@ class ConversationRepository @Inject constructor(
                     MsgContentType.IMAGE -> "[图片]"
                     MsgContentType.VIDEO -> "[视频]"
                     MsgContentType.VOICE -> "[语音]"
-                    MsgContentType.OPERATIONAL -> "[操作]"
+                    MsgContentType.OPERATIONAL -> "[需要操作]"
                     else -> latestMessage.content
                 }
 
@@ -273,7 +273,7 @@ class ConversationRepository @Inject constructor(
                 MsgContentType.IMAGE -> "[图片]"
                 MsgContentType.VIDEO -> "[视频]"
                 MsgContentType.VOICE -> "[语音]"
-                MsgContentType.OPERATIONAL -> "[操作]"
+                MsgContentType.OPERATIONAL -> "[需要操作]"
                 else -> message.content
             }
             

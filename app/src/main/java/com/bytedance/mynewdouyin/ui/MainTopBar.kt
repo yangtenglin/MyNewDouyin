@@ -83,7 +83,8 @@ fun MainTopBar (
                 }
                 DropdownMenu(
                     expanded = expanded,
-                    onDismissRequest = { expanded = false }
+                    onDismissRequest = { expanded = false },
+                    modifier = Modifier.background(Color(0xFFF8F9FA))
                 ) {
                     DropdownMenuItem(
                         text = { 
@@ -93,6 +94,13 @@ fun MainTopBar (
                         },
                         onClick = {
                             onToggleDispatcher()
+                            expanded = false
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text("AI 助手") },
+                        onClick = {
+                            navController.navigate(NavRoutes.CUTE_DOUBAO_SCREEN)
                             expanded = false
                         }
                     )

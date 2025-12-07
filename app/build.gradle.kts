@@ -46,6 +46,19 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+
+    defaultConfig {
+        buildConfigField("String", "AI_API_KEY", "\"sk-diptclnkgdjnxgysysvrbllgrzqxojmynuqigoeafqhkgnzm\"")
+        buildConfigField("String", "AI_MODEL", "\"deepseek-ai/DeepSeek-R1\"")
+        buildConfigField("String", "AI_BASE_URL", "\"https://api.siliconflow.cn/v1/\"")
+    }
+
+    buildTypes {
+        release {
+            buildConfigField("String", "AI_API_KEY", "\"your-release-api-key\"")
+        }
     }
 }
 
@@ -84,6 +97,8 @@ dependencies {
     implementation("io.coil-kt.coil3:coil-compose:3.3.0")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.3.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
     implementation("androidx.constraintlayout:constraintlayout-compose:1.1.1")
     implementation("com.github.0xZhangKe:ImageViewer:1.0.3")
