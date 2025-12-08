@@ -8,12 +8,22 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 ## 项目解读
 
 | 首页消息列表 | 聊天对话页面1 | 聊天对话页面2 |
-|![alt text](images/message.jpg)|![alt text](images/chat.jpg)|![alt text](images/chat2.jpg)|
+|![image](images/message.jpg)|![image](images/chat.jpg)|![image](images/chat2.jpg)|
+
 
 
 | 顶部通知弹窗 | 对话置顶与删除 | 备注设置页 |
 |--------------|----------------|------------|
 | （界面未完全展示） | （界面未完全展示） | （界面未完全展示） |
+
+| 首页消息列表 | 聊天对话页面 | 搜索与高亮 |
+| :---: | :---: | :---: |
+| ![alt text](images/message.jpg) | ![alt text](images/chat.jpg) | ![alt text](images/chat2.jpg) |
+
+| 顶部通知弹窗 | 对话置顶与删除 | 备注设置页 |
+| :---: | :---: | :---: |
+| ![alt text](./screenshot/c564e7f3f3373088f0635e63713adc38_720.jpg) | ![alt text](./screenshot/d6b5022bebf5a2594953e2f080750bbc.jpg) | ![alt text](./screenshot/dc080fc4c6a12d556d6b3a4f415bd779.jpg) |
+
 
 ## 功能特点
 
