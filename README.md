@@ -36,37 +36,13 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 | 图片加载 | Coil | 3.3.0 |
 | 云存储 | 阿里云OSS | 2.9.21 |
 | 导航组件 | Jetpack Navigation | - |
-| AI模型 | DeepSeek-R1 | - |
 
 ## 架构设计
 
 ### 分层架构
 
 ```
-┌─────────────────────────────────────────────┐
-│                 UI Layer                     │
-│  - Jetpack Compose Screens                   │
-│  - Custom Components                         │
-└─────────────────────────────────────────────┘
-                        │
-┌─────────────────────────────────────────────┐
-│               ViewModel Layer                │
-│  - State Management                          │
-│  - Business Logic Coordination               │
-└─────────────────────────────────────────────┘
-                        │
-┌─────────────────────────────────────────────┐
-│               Repository Layer               │
-│  - Data Source Coordination                  │
-│  - Business Logic Implementation             │
-└─────────────────────────────────────────────┘
-                        │
-┌─────────────────────────────────────────────┐
-│               Data Source Layer              │
-│  - Local Database (Room)                     │
-│  - Remote API (Retrofit)                     │
-│  - Local JSON Files                          │
-└─────────────────────────────────────────────┘
+
 ```
 
 ### 核心模块
@@ -82,7 +58,6 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 ## 快速开始
 
 ### 环境要求
-- Android Studio Hedgehog | 2023.1.1 or later
 - Android SDK 34+ (minSdk)
 - Android SDK 36+ (targetSdk)
 - Kotlin 1.9+
@@ -90,11 +65,7 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 
 ### 配置说明
 
-1. **AI模型配置**
-   - 在 `app/build.gradle.kts` 中配置AI API密钥
-   - 默认使用DeepSeek-R1模型，可根据需要修改
-
-2. **OSS配置**
+**OSS配置**
    - 在 `config/OssConfig.kt` 中配置阿里云OSS参数
    - 用于图片和文件存储
 
@@ -197,72 +168,21 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 - 变量名：小驼峰命名法（camelCase）
 - 常量名：全大写，下划线分隔（UPPER_SNAKE_CASE）
 
-### 注释规范
-- 关键业务逻辑添加注释
-- 公共API添加文档注释
-- 复杂算法添加说明
 
-## 测试
 
-### 单元测试
-- 使用JUnit 5进行单元测试
-- 测试覆盖核心业务逻辑
-- 测试文件位于 `src/test/` 目录
 
-### 集成测试
-- 使用Espresso进行UI测试
-- 测试文件位于 `src/androidTest/` 目录
-
-## 部署
-
-### 构建变体
-- **debug**：调试版本，包含调试信息
-- **release**：发布版本，优化构建
-
-### 构建命令
-```bash
-# 构建debug版本
-./gradlew assembleDebug
-
-# 构建release版本
-./gradlew assembleRelease
-
-# 运行测试
-./gradlew test
-```
-
-## 贡献指南
-
-1. Fork本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 打开Pull Request
-
-## 许可证
-
-本项目采用MIT许可证，详见 [LICENSE](LICENSE) 文件。
 
 ## 联系方式
 
-- 项目维护者：[Your Name]
-- 邮箱：[your.email@example.com]
-- GitHub：[github.com/yourusername]
+- 项目维护者：[Yang Tenglin]
+- 邮箱：[2867834391@qq.com]
+- GitHub：[github.com/yangtenglin]
 
 ## 更新日志
 
 ### v1.0.0 (2025-12-08)
 - 初始版本发布
 - 实现核心消息功能
-- 集成AI聊天功能
 - 完成用户界面开发
 
-## 致谢
 
-- 感谢Jetpack Compose团队提供现代化UI框架
-- 感谢Dagger Hilt团队提供优秀的依赖注入方案
-- 感谢所有开源库的贡献者
-
----
-
-**MyNewDouyin** - 打造更有趣的社交体验！ 🚀
