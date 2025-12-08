@@ -7,23 +7,15 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 
 ## 项目解读
 
+
 | 首页消息列表 | 聊天对话页面1 | 聊天对话页面2 |
-|![image](images/message.jpg)|![image](images/chat.jpg)|![image](images/chat2.jpg)|
-
-
-
-| 顶部通知弹窗 | 对话置顶与删除 | 备注设置页 |
-|--------------|----------------|------------|
-| （界面未完全展示） | （界面未完全展示） | （界面未完全展示） |
-
-| 首页消息列表 | 聊天对话页面 | 搜索与高亮 |
 | :---: | :---: | :---: |
 | ![alt text](images/message.jpg) | ![alt text](images/chat.jpg) | ![alt text](images/chat2.jpg) |
 
-| 顶部通知弹窗 | 对话置顶与删除 | 备注设置页 |
-| :---: | :---: | :---: |
-| ![alt text](./screenshot/c564e7f3f3373088f0635e63713adc38_720.jpg) | ![alt text](./screenshot/d6b5022bebf5a2594953e2f080750bbc.jpg) | ![alt text](./screenshot/dc080fc4c6a12d556d6b3a4f415bd779.jpg) |
 
+|             备注页              |               数据面板                |                聊天对话页面2                |
+|:----------------------------:|:---------------------------------:|:-------------------------------------:|
+| ![alt text](images/note.jpg) | ![alt text](images/dashboard.jpg) | ![alt text](images/network_error.jpg) |
 
 ## 功能特点
 
@@ -72,9 +64,7 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 |------|----------|----------|
 | 消息模块 | 会话管理、消息收发 | `data/respository/ConversationRepository.kt` |
 | 用户模块 | 用户信息管理 | `data/respository/OtherUserRepository.kt` |
-| AI聊天模块 | 智能对话功能 | `data/respository/CuteDoubaoRepository.kt` |
 | 数据持久化 | 本地数据存储 | `data/local/database/` |
-| 网络通信 | API请求处理 | `config/RetrofitConfig.kt` |
 
 ## 快速开始
 
