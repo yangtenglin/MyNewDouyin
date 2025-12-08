@@ -166,18 +166,101 @@ MyNewDouyin是一个基于Android平台开发的仿抖音应用。
 | PROFILE_SCREEN | ProfileScreen | 个人资料 |
 | DATA_DASHBOARD_SCREEN | DataDashboardScreen | 数据统计 |
 
+## 项目难点与解决方案
+
+### 难点 1. TextButton间距不能修改
+Compose Button设置有问题，无法调节内边距和weight
+```kotlin
+private val TextButtonHorizontalPadding = 12.dp
+
+/**
+ * The default content padding used by [TextButton].
+ * - See [TextButtonWithIconContentPadding] for content padding used by [TextButton] that
+ *   contains [Icon].
+ */
+val TextButtonContentPadding =
+    PaddingValues(
+        start = TextButtonHorizontalPadding,
+        top = ContentPadding.calculateTopPadding(),
+        end = TextButtonHorizontalPadding,
+        bottom = ContentPadding.calculateBottomPadding(),
+    )
+```
+
+**解决方案：详细阅读源码**
+
+通过查看源码可以看到，TextButton设置了默认的边距。并且TextButton实际上实现为一个默认边框为透明的文字按钮。我们给TextButton加上边框就可以看到具体情况。
+
+TextButton是有一个默认的最小点击区域的，该区域的存在就使得TextButton的默认设置达不到理想的效果。
+
+可以通过如下的方式消除默认点击区域：
+即设置一个固定的高度和宽度在对Text文本使用Modifier.fillMaxWidth()
+
+```kotlin
+TextButton(
+    onClick = { onCancel(context, navController) },
+    contentPadding = PaddingValues(0.dp),
+    modifier = Modifier
+        .width(60.dp) // 固定宽度
+        .height(36.dp) // 固定高度
+
+) {
+    Text(
+        text = "退出",
+        fontSize = 16.sp,
+        textAlign = TextAlign.Start,
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+```
+
+### 难点 2. 图片缩放等查看功能
+
+在聊天页面中，对于发送的图片消息要支持点击进行查看大图和对图片进行缩放等操作，并且如果整个对话中存在多张图片要能够支持左右滑动切换图片。但是使用Compose没有官方支持的实用的图片预览库。
+
+**解决方案：**
+
+通过网上搜索发现了基于Kotlin实现的开源库Scale：一款基于Jetpack Compose Multiplatform开发的图片浏览库，支持过渡变换和超大图片的显示
+
+1. 引入
+
+```kotlin
+repositories {
+    mavenCentral()
+}
+
+val version = "1.1.1-beta.3"
+implementation("com.jvziyaoyao.scale:image-viewer:$version")
+implementation("com.jvziyaoyao.scale:sampling-decoder:$version")
+```
+
+2. 项目集成
+
+在项目中按照其文档给出的示例将Scale集成用于显示，但是在这一过程中遇到了示例不清晰和实现方式有所不同的问题。这时候主要是通过查看Scale的源码进行解决。介于IDEA的跳转查看源码定义功能，逐层查看实现方式，按照其定义的内容和方法完成对应集成。
+
+### 难点 3. 有时在页面中系统级返回无效
+
+在开发搜索页面时发现如果输入框中存在内容，那么系统级的滑动返回逻辑就失效了，只有清空输入框的内容时才能完成系统级返回。
+
+**解决方案：**
+
+借助AI大模型进行检查和分析。发现实际上是没有给页面注册返回时间，在该页面中输入框内存在内容即会显示搜索结果列表和没有内容即无搜索结列表是两种不同的状态。要实现在两种状态下都能直接系统级返回需要分别给两种状态添加返回响应逻辑，这样就可以使得即使输入框内存在内容也可以完成返回。
+
+#### 返回按钮设计思考
+
+由于大多数页面都存在返回逻辑，需要添加一个返回按钮，因此需要实现一个通用的返回按钮，方便在不同的页面直接调用。在实现返回按钮的时候一开始想的是直接在按钮内部定义navController.popBackStack()，即通过出栈实现返回上一级页面，但是在实际过程中发现应该设计为将点击事件作为参数传递给BackButton组件，而不是在组件内部硬编码返回逻辑。这样实现的返回按钮会更灵活、更可扩展。
+
+1. 不同的返回需求 ：在不同页面中，点击返回按钮可能需要执行不同的逻辑，而不仅仅是简单的返回上一页。例如，在某些页面可能需要先保存数据、显示确认对话框或执行其他清理操作。
+
+2. 解耦设计 ：将具体的导航逻辑与UI组件分离，符合单一职责原则。BackButton只负责UI展示，而调用方决定点击后执行什么操作。
+
+3. 导航方式多样性 ：在不同的导航架构中，返回操作可能有不同的实现方式，比如使用 navController.popBackStack() 、 finish() 方法或其他自定义导航逻辑。
+
 
 ## 联系方式
 
 - 项目维护者：[Yang Tenglin]
 - 邮箱：[2867834391@qq.com]
 - GitHub：[github.com/yangtenglin]
-
-## 更新日志
-
-### v1.0.0 (2025-12-08)
-- 初始版本发布
-- 实现核心消息功能
-- 完成用户界面开发
 
 
