@@ -162,7 +162,7 @@ MyNewDouyin是一个基于Android平台开发的仿抖音应用。
 | MESSAGE_SCREEN | MessageScreen | 消息主界面 |
 | NOTE_SCREEN/{userId} | NoteScreen | 用户动态 |
 | CONSERVATION_DETAIL_SCREEN/{userId} | ConversationDetailScreen | 会话详情 |
-| SEARCH_SCREEN | SearchView | 搜索界面 |
+| SEARCH_SCREEN | SearchScreen | 搜索界面 |
 | PROFILE_SCREEN | ProfileScreen | 个人资料 |
 | DATA_DASHBOARD_SCREEN | DataDashboardScreen | 数据统计 |
 
