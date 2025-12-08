@@ -11,11 +11,10 @@ class OssUtil(private val context: Context) {
 
     // TODO(使用配置类)
     private val endpoint = "oss-cn-hangzhou.aliyuncs.com"
-    private val accessKeyId = "REDACTED"
-    private val accessKeySecret = "REDACTED"
+    private val accessKeyId = ""
+    private val accessKeySecret = ""
     val bucketName = "mydouyin-lin"
 
-    // Using plain text credential provider which doesn't require securityToken
     private val credentialProvider = OSSPlainTextAKSKCredentialProvider(accessKeyId, accessKeySecret)
 
     val oss = OSSClient(context.applicationContext, endpoint, credentialProvider)
