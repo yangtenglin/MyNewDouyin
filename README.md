@@ -122,7 +122,7 @@ MyNewDouyin是一个基于Android平台开发的仿抖音应用。
 │   │   │   ├── service/                  # 业务服务
 │   │   │   ├── ui/                       # UI层
 │   │   │   │   ├── components/           # 自定义组件
-│   │   │   │   ├── screen/               # 屏幕组件
+│   │   │   │   ├── screen/               # 页面组件
 │   │   │   │   ├── statelayout/          # 状态布局
 │   │   │   │   └── theme/                # 主题定义
 │   │   │   ├── utils/                    # 工具类
@@ -147,14 +147,13 @@ MyNewDouyin是一个基于Android平台开发的仿抖音应用。
 - `AppDatabase.kt` - Room数据库定义
 - `ConversationRepository.kt` - 会话数据仓库
 - `MessageRepository.kt` - 消息数据仓库
-- `OtherUserRepository.kt` - 用户数据仓库
+- `OtherUserRepository.kt` - 聊天用户数据仓库
 
 ### UI层
 - `MessageScreen.kt` - 消息主界面
 - `ConversationList.kt` - 会话列表
 - `ConversationDetailScreen.kt` - 会话详情
 - `NoteScreen.kt` - 用户动态界面
-- `CuteDoubaoScreen.kt` - AI聊天界面
 
 ## 导航结构
 
@@ -166,22 +165,6 @@ MyNewDouyin是一个基于Android平台开发的仿抖音应用。
 | SEARCH_SCREEN | SearchView | 搜索界面 |
 | PROFILE_SCREEN | ProfileScreen | 个人资料 |
 | DATA_DASHBOARD_SCREEN | DataDashboardScreen | 数据统计 |
-
-## 开发规范
-
-### 代码风格
-- 遵循Kotlin官方代码风格
-- 使用Jetpack Compose最佳实践
-- 采用函数式编程思想
-
-### 命名规范
-- 类名：大驼峰命名法（PascalCase）
-- 方法名：小驼峰命名法（camelCase）
-- 变量名：小驼峰命名法（camelCase）
-- 常量名：全大写，下划线分隔（UPPER_SNAKE_CASE）
-
-
-
 
 
 ## 联系方式
