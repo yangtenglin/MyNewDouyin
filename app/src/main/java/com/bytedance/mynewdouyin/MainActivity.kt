@@ -18,7 +18,7 @@ import com.bytedance.mynewdouyin.constants.NavRoutes
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bytedance.mynewdouyin.ui.screen.ConversationDetailScreen
-import com.bytedance.mynewdouyin.ui.screen.CuteDoubaoScreen
+
 import com.bytedance.mynewdouyin.ui.screen.DataDashboardScreen
 import com.bytedance.mynewdouyin.ui.screen.SearchView
 import com.bytedance.mynewdouyin.ui.screen.MessageScreen
@@ -86,14 +86,14 @@ class MainActivity : ComponentActivity() {
                         composable(NavRoutes.PROFILE_SCREEN) {
                             ProfileScreen(navController = navController)
                         }
-                        composable(NavRoutes.CUTE_DOUBAO_SCREEN) {
-                            CuteDoubaoScreen(navController = navController)
-                        }
+                        
                         composable(NavRoutes.DATA_DASHBOARD_SCREEN) {
                             val viewModel: ConversationListViewModel = hiltViewModel()
                             val conversations by viewModel.conversations.collectAsState()
+                            val dailyUnreadCount by viewModel.dailyUnreadCount.collectAsState()
                             DataDashboardScreen(
                                 conversations = conversations,
+                                dailyUnreadCount = dailyUnreadCount,
                                 navController = navController
                             )
                         }

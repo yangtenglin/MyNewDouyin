@@ -40,6 +40,12 @@ public interface MessageDao {
 
     @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId AND timestamp BETWEEN :startTime AND :endTime")
     fun getMessageCountByTimeRange(userId: String, startTime: Long, endTime: Long): Flow<Int>
+    
+    @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId AND timestamp BETWEEN :startTime AND :endTime AND status = :status")
+    fun getMessageCountByTimeRangeAndStatus(userId: String, startTime: Long, endTime: Long, status: MsgStatus): Flow<Int>
+    
+    @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId AND timestamp >= :todayStart AND status = :status")
+    fun getUnreadMessagesByDateRange(userId: String, todayStart: Long, status: MsgStatus = MsgStatus.UNREAD): Flow<Int>
 
     @Query("SELECT COUNT(*) FROM message WHERE recipientId = :userId AND contentType = :contentType")
     fun getMessageCountByContentType(userId: String, contentType: MsgContentType): Flow<Int>

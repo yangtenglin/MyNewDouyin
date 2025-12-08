@@ -128,6 +128,7 @@ fun ConversationPullToRefresh(
                 onItemClick = onItemClick,
                 onAvatarClick = onAvatarClick,
                 onLoadMore = onLoadMore,
+                onRefresh = onRefresh,
                 refreshKey = refreshKey.value,
                 hasMore = hasMore
             )
@@ -152,6 +153,7 @@ fun ConversationList(
     onItemClick: (String) -> Unit,
     onAvatarClick: (String) -> Unit,
     onLoadMore: () -> Unit,
+    onRefresh: () -> Unit,
     refreshKey: Int = 0,
     hasMore: Boolean = true
 ) {
@@ -182,7 +184,7 @@ fun ConversationList(
             item {
                 EmptyState(
                     modifier = Modifier.fillParentMaxSize(),
-                    onRetry = {}
+                    onRetry = { onRefresh() }
                 )
             }
         } else {

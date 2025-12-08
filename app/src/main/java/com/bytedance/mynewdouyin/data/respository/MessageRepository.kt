@@ -35,8 +35,7 @@ class MessageRepository @Inject constructor(
         calendar.set(Calendar.SECOND, 0)
         calendar.set(Calendar.MILLISECOND, 0)
         val todayStart = calendar.timeInMillis
-
-        return messageDao.getMessageCountByTimeRange(currentUserId, todayStart, System.currentTimeMillis())
+        return messageDao.getUnreadMessagesByDateRange(currentUserId, todayStart)
     }
 
     fun observeTotalUnreadCount(): Flow<Int> {

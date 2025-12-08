@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,15 +24,19 @@ import com.bytedance.mynewdouyin.data.model.ConversationModel
 @Composable
 fun DataDashboardScreen(
     conversations: List<ConversationModel>,
+    dailyUnreadCount: Int,
     navController: NavController,
     modifier: Modifier = Modifier
 ) {
-    // 计算每日未读消息数
-    val unreadCount = conversations.sumOf { it.unreadCount }
     val context = LocalContext.current
     var isLoading by remember { mutableStateOf(true) }
 
-    val htmlContent = generateDashboardHtml(unreadCount)
+    var webView by remember { mutableStateOf<WebView?>(null) }
+
+    LaunchedEffect(dailyUnreadCount) {
+        val htmlContent = generateDashboardHtml(dailyUnreadCount)
+        webView?.loadDataWithBaseURL(null, htmlContent, "text/html", "UTF-8", null)
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     AndroidView(
@@ -47,12 +52,16 @@ fun DataDashboardScreen(
                         isLoading = false
                     }
                 }
+                
+                // 初始加载
+                val initialHtml = generateDashboardHtml(dailyUnreadCount)
+                loadDataWithBaseURL(null, initialHtml, "text/html", "UTF-8", null)
+                
+                webView = this
             }
         },
         modifier = modifier.fillMaxSize()
-    ) {
-        it.loadDataWithBaseURL(null, htmlContent, "text/html", "UTF-8", null)
-    }
+    )
 
     // 显示加载指示器
     if (isLoading) {
@@ -179,10 +188,10 @@ private fun generateDashboardHtml(unreadCount: Int): String {
     </head>
     <body>
         <div class="container">
-            <h1>📊 数据看板</h1>
+            <h1> 数据看板</h1>
             
             <div class="dashboard-card">
-                <h2 class="card-title">📱 消息统计</h2>
+                <h2 class="card-title"> 消息统计</h2>
                 <div class="stat-item">
                     <span class="stat-label">今日未读消息数</span>
                     <span class="stat-value highlight">$unreadCount</span>
@@ -190,14 +199,6 @@ private fun generateDashboardHtml(unreadCount: Int): String {
             </div>
             
 
-            
-            <div class="dashboard-card">
-                <h2 class="card-title">📋 统计说明</h2>
-                <p>• 数据实时更新，反映当前未读消息状态</p>
-                <p>• 未读消息数为所有会话未读消息的总和</p>
-                <p>• 点击消息列表可查看详细消息内容</p>
-                <p>• 阅读消息后，未读计数会自动更新</p>
-            </div>
         </div>
     </body>
     </html>

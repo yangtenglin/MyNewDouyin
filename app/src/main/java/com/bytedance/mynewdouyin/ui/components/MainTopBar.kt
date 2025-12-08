@@ -66,30 +66,23 @@ fun MainTopBar (
                     modifier = Modifier.background(Color(0xFFF8F9FA))
                 ) {
                     DropdownMenuItem(
-                        text = { 
-                            Text(
-                                if (isDispatcherRunning) "关闭消息分发器" else "开启消息分发器"
-                            ) 
-                        },
-                        onClick = {
-                            onToggleDispatcher()
-                            expanded = false
-                        }
-                    )
-                    DropdownMenuItem(
-                        text = { Text("AI 助手") },
-                        onClick = {
-                            navController.navigate(NavRoutes.CUTE_DOUBAO_SCREEN)
-                            expanded = false
-                        }
-                    )
-                    DropdownMenuItem(
-                        text = { Text("我的") },
-                        onClick = {
-                            navController.navigate(NavRoutes.PROFILE_SCREEN)
-                            expanded = false
-                        }
-                    )
+                    text = { 
+                        Text(
+                            if (isDispatcherRunning) "关闭消息分发器" else "开启消息分发器"
+                        ) 
+                    },
+                    onClick = {
+                        onToggleDispatcher()
+                        expanded = false
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text("我的") },
+                    onClick = {
+                        navController.navigate(NavRoutes.PROFILE_SCREEN)
+                        expanded = false
+                    }
+                )
                     DropdownMenuItem(
                         text = { Text("无数据") },
                         onClick = {

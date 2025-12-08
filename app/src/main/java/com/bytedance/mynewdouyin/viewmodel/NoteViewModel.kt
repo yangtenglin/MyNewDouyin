@@ -49,11 +49,9 @@ class NoteViewModel @Inject constructor(
         
         try {
             val ossUtil = OssUtil(context)
-            // 生成OSS上的文件路径
             val objectKey = "photos/${UUID.randomUUID()}.jpg"
             Log.d(TAG, "OSS文件路径: $objectKey")
-            
-            // 使用OSS SDK的PutObjectRequest直接从Uri上传
+
             val putObjectRequest = com.alibaba.sdk.android.oss.model.PutObjectRequest(
                 ossUtil.bucketName, 
                 objectKey, 

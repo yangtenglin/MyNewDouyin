@@ -49,17 +49,9 @@ android {
         buildConfig = true
     }
 
-    defaultConfig {
-        buildConfigField("String", "AI_API_KEY", "\"sk-diptclnkgdjnxgysysvrbllgrzqxojmynuqigoeafqhkgnzm\"")
-        buildConfigField("String", "AI_MODEL", "\"deepseek-ai/DeepSeek-R1\"")
-        buildConfigField("String", "AI_BASE_URL", "\"https://api.siliconflow.cn/v1/\"")
-    }
+    
 
-    buildTypes {
-        release {
-            buildConfigField("String", "AI_API_KEY", "\"your-release-api-key\"")
-        }
-    }
+    
 }
 
 dependencies {

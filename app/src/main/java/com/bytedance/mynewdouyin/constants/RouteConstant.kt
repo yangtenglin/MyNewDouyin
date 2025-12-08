@@ -7,6 +7,6 @@ object NavRoutes {
     const val CONSERVATION_DETAIL_SCREEN = "conservation_detail"
     const val SEARCH_SCREEN = "search"
     const val PROFILE_SCREEN = "profile"
-    const val CUTE_DOUBAO_SCREEN = "cute_doubao"
+
     const val DATA_DASHBOARD_SCREEN = "data_dashboard"
 }

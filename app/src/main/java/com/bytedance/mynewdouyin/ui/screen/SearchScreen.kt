@@ -174,7 +174,8 @@ fun Search(
                 onAvatarClick = { userId ->
                     navController.navigate("${NavRoutes.NOTE_SCREEN}/$userId")
                 },
-                onLoadMore = {}
+                onLoadMore = {},
+                onRefresh = {}
             )
         }
     }

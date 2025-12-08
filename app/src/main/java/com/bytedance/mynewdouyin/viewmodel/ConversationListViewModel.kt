@@ -4,16 +4,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bytedance.mynewdouyin.data.dispatcher.MessageDispatcher
 import com.bytedance.mynewdouyin.data.respository.ConversationRepository
+import com.bytedance.mynewdouyin.data.respository.MessageRepository
 import com.bytedance.mynewdouyin.data.model.ConversationModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class ConversationListViewModel @Inject constructor(
     private val repository: ConversationRepository,
+    private val messageRepository: MessageRepository,
     private val messageDispatcher: MessageDispatcher
 ) : ViewModel() {
 
@@ -46,6 +50,14 @@ class ConversationListViewModel @Inject constructor(
     // 消息分发器状态
     private val _isDispatcherRunning = MutableStateFlow(false) // 默认关闭
     val isDispatcherRunning: StateFlow<Boolean> = _isDispatcherRunning
+    
+    // 今日未读消息数
+    val dailyUnreadCount: StateFlow<Int> = messageRepository.observeDailyUnreadCount()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = 0
+        )
     
     // 加载数据
     init {
