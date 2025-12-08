@@ -1,8 +1,11 @@
-# MyNewDouyin - 抖音风格社交应用
+# MyNewDouyin - 仿抖音聊天
 
 ## 项目概述
 
-MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采用现代Android开发技术栈，实现了消息通信、内容浏览、AI聊天等核心功能。
+MyNewDouyin是一个基于Android平台开发的仿抖音应用。
+
+## 演示视频
+【字节客户端训练营抖音增长结项作业-哔哩哔哩】 https://b23.tv/7d8FnhP
 
 
 ## 项目解读
@@ -21,9 +24,7 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 
 ### 核心功能
 - 📱 **消息通信**：支持单聊会话，实时消息收发
-- 👥 **用户互动**：查看用户动态，支持点赞、评论
 - 🔍 **智能搜索**：快速查找用户和内容
-- 🤖 **AI聊天**：集成AI模型，支持智能对话
 - 📊 **数据统计**：会话数据可视化展示
 - 🎨 **现代化UI**：基于Jetpack Compose的流畅界面
 
@@ -33,7 +34,6 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 - 🌐 **网络请求**：Retrofit + OkHttp高效网络通信
 - 💉 **依赖注入**：Hilt实现模块化依赖管理
 - 🎯 **组件化设计**：可复用的UI组件和业务模块
-- 📱 **响应式UI**：适配不同屏幕尺寸
 
 ## 技术栈
 
@@ -54,9 +54,8 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 
 ### 分层架构
 
-```
 
-```
+![alt text](images/架构.png)
 
 ### 核心模块
 
@@ -65,6 +64,9 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 | 消息模块 | 会话管理、消息收发 | `data/respository/ConversationRepository.kt` |
 | 用户模块 | 用户信息管理 | `data/respository/OtherUserRepository.kt` |
 | 数据持久化 | 本地数据存储 | `data/local/database/` |
+
+## 功能列表
+
 
 ## 快速开始
 
@@ -163,7 +165,6 @@ MyNewDouyin是一个基于Android平台开发的抖音风格社交应用，采�
 | CONSERVATION_DETAIL_SCREEN/{userId} | ConversationDetailScreen | 会话详情 |
 | SEARCH_SCREEN | SearchView | 搜索界面 |
 | PROFILE_SCREEN | ProfileScreen | 个人资料 |
-| CUTE_DOUBAO_SCREEN | CuteDoubaoScreen | AI聊天 |
 | DATA_DASHBOARD_SCREEN | DataDashboardScreen | 数据统计 |
 
 ## 开发规范
