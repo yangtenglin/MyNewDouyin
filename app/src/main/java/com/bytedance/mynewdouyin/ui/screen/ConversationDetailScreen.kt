@@ -1,4 +1,4 @@
-package com.bytedance.mynewdouyin.ui
+package com.bytedance.mynewdouyin.ui.screen
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -53,11 +53,14 @@ import android.widget.Toast
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material3.Button
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import com.bytedance.mynewdouyin.constants.NavRoutes
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.model.OtherUserModel
 import com.bytedance.mynewdouyin.ui.components.BackButton
+import com.bytedance.mynewdouyin.utils.TimeFormatUtils
 import com.bytedance.mynewdouyin.viewmodel.ConversationDetailViewModel
 import com.jvziyaoyao.scale.image.previewer.ImagePreviewer
 import com.jvziyaoyao.scale.image.previewer.TransformImageView
@@ -65,6 +68,9 @@ import com.jvziyaoyao.scale.zoomable.pager.PagerGestureScope
 import com.jvziyaoyao.scale.zoomable.previewer.PreviewerState
 import com.jvziyaoyao.scale.zoomable.previewer.rememberPreviewerState
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun ConversationDetailScreen(
@@ -91,13 +97,6 @@ fun ConversationDetailScreen(
             } ?: run {
 //                ConservationTopBarLoading(onBackClick = { navController.popBackStack() })
             }
-        },
-        bottomBar = {
-            MessageInputBar(
-                onVoiceClick = {  },
-                onEmojiClick = {  },
-                onMoreClick = {  }
-            )
         },
         modifier = Modifier.fillMaxSize()
     ) {
@@ -175,80 +174,6 @@ fun ChatContentArea(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MessageInputBar(
-    onVoiceClick: () -> Unit,
-    onEmojiClick: () -> Unit,
-    onMoreClick: () -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(Color(0xFFF2F2F2))
-            .padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        // 语音输入按钮
-        IconButton(onClick = onVoiceClick) {
-            Icon(
-                imageVector = Icons.Default.Mic,
-                contentDescription = "语音输入",
-                tint = Color(0xFF666666),
-                modifier = Modifier.size(24.dp)
-            )
-        }
-        
-        // 消息输入框
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 8.dp)
-        ) {
-            Card(
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "发送消息",
-                        color = Color(0xFF999999),
-                        fontSize = 14.sp,
-                        modifier = Modifier.weight(1f)
-                    )
-                    
-                    // 表情按钮
-                    IconButton(onClick = onEmojiClick) {
-                        Icon(
-                            imageVector = Icons.Default.Face,
-                            contentDescription = "表情",
-                            tint = Color(0xFF666666),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-            }
-        }
-        
-        // 加号功能按钮
-        IconButton(onClick = onMoreClick) {
-            Icon(
-                imageVector = Icons.Default.Add,
-                contentDescription = "更多",
-                tint = Color(0xFF666666),
-                modifier = Modifier.size(24.dp)
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
 fun ConservationTopBar(
     otherUser: OtherUserModel,
     onBackClick: () ->Unit,
@@ -305,12 +230,10 @@ fun ChatMessageList(
         val groupedMessages = groupMessagesByTime(messages)
         
         groupedMessages.forEach { (timestamp, messageGroup) ->
-            // 添加时间戳分隔线
             item {
                 ChatTimeDivider(timestamp)
             }
-            
-            // 显示该组内的消息
+
             items(messageGroup) {
                 ChatMessageItem(
                     message = it,
@@ -336,7 +259,7 @@ fun ChatTimeDivider(timestamp: Long) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = com.bytedance.mynewdouyin.utils.TimeFormatUtils.formatChatMessageTime(timestamp),
+            text = TimeFormatUtils.formatChatMessageTime(timestamp),
             color = Color(0xFF999999),
             fontSize = 12.sp,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
@@ -349,21 +272,18 @@ fun groupMessagesByTime(messages: List<Message>): Map<Long, List<Message>> {
     if (messages.isEmpty()) {
         return emptyMap()
     }
-    
-    // 先按时间排序
+
     val sortedMessages = messages.sortedBy { it.timestamp }
     val grouped = mutableMapOf<Long, MutableList<Message>>()
-    
-    // 第一组起始时间
+
     var currentGroupTime = sortedMessages.first().timestamp
     grouped[currentGroupTime] = mutableListOf(sortedMessages.first())
-    
-    // 遍历剩余消息，每3分钟（180秒）为一组
+
     for (i in 1 until sortedMessages.size) {
         val currentMessage = sortedMessages[i]
         val previousMessage = sortedMessages[i - 1]
         
-        // 如果当前消息与上一条消息间隔超过3分钟（180000毫秒），则创建新分组
+        // 上一条消息间隔超过3分钟，则创建新分组
         if (currentMessage.timestamp - previousMessage.timestamp > 3 * 60 * 1000) {
             currentGroupTime = currentMessage.timestamp
             grouped[currentGroupTime] = mutableListOf()
@@ -580,7 +500,6 @@ fun OperationalMessageItem(
     viewModel: ConversationDetailViewModel,
     onButtonClick: (String, Map<String, String>?) -> Unit
 ) {
-    // 使用ViewModel中的方法解析运营消息内容
     val operationalMessage = viewModel.parseOperationalMessage(message.content)
 
     val context = LocalContext.current
@@ -601,7 +520,7 @@ fun OperationalMessageItem(
                 text = operationalMessage.title,
                 color = Color.Black,
                 fontSize = 18.sp,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
             
@@ -621,7 +540,7 @@ fun OperationalMessageItem(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     operationalMessage.buttons.forEach { button ->
-                        androidx.compose.material3.Button(
+                        Button(
                             onClick = {
                                 onButtonClick(button.action, button.actionParams)
                                 Toast.makeText(
@@ -650,9 +569,9 @@ fun OperationalMessageItem(
                                 text = button.text,
                                 fontSize = 14.sp,
                                 fontWeight = if (button.type == "primary") {
-                                    androidx.compose.ui.text.font.FontWeight.Bold
+                                    FontWeight.Bold
                                 } else {
-                                    androidx.compose.ui.text.font.FontWeight.Normal
+                                    FontWeight.Normal
                                 }
                             )
                         }
@@ -674,7 +593,7 @@ fun OperationalMessageItem(
 }
 
 private fun formatTimestamp(timestamp: Long): String {
-    val date = java.util.Date(timestamp)
-    val sdf = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
+    val date = Date(timestamp)
+    val sdf = SimpleDateFormat("HH:mm", Locale.getDefault())
     return sdf.format(date)
 }

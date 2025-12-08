@@ -9,6 +9,9 @@ import com.bytedance.mynewdouyin.data.local.database.dao.UserDao
 import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import jakarta.inject.Inject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.util.Timer
 import java.util.TimerTask
 import java.util.UUID
@@ -43,7 +46,7 @@ class MessageDispatcher @Inject constructor(
             override fun run() {
                 generateAndDispatchMessage()
             }
-        }, 0, 10000)
+        }, 0, 5000)
     }
 
     // 停止消息分发器
@@ -95,13 +98,17 @@ class MessageDispatcher @Inject constructor(
             conversation.otherUserId
         }
 
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val currentDate = dateFormat.format(Date())
+        val contentWithDate = "[$currentDate] $content"
+
         return Message(
             id = UUID.randomUUID().toString(),
             conversationId = conversation.conversationId,
             senderId = senderId,
             recipientId = recipientId,
             contentType = MsgContentType.TEXT,
-            content = content,
+            content = contentWithDate,
             timestamp = System.currentTimeMillis(),
             status = MsgStatus.UNREAD
         )
@@ -132,7 +139,6 @@ class MessageDispatcher @Inject constructor(
                 lastModified = System.currentTimeMillis()
             )
 
-            // 更新数据库
             conversationDao.updateConversation(updatedConversation)
         }
     }

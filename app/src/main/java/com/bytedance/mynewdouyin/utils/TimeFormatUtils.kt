@@ -113,27 +113,6 @@ object TimeFormatUtils {
             }
         }
     }
-    
-    /**
-     * 格式化时间为HH:mm
-     */
-    fun formatTime(ts: Long): String {
-        return SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(ts))
-    }
-    
-    /**
-     * 格式化日期为MM-dd
-     */
-    fun formatDate(ts: Long): String {
-        return SimpleDateFormat("MM-dd", Locale.getDefault()).format(Date(ts))
-    }
-    
-    /**
-     * 格式化日期时间为yyyy-MM-dd HH:mm:ss
-     */
-    fun formatDateTime(ts: Long): String {
-        return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(ts))
-    }
 }
 
 fun Long.toMessageTime(): String {

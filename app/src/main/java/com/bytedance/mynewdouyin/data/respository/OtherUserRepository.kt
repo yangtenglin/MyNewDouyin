@@ -34,7 +34,10 @@ class OtherUserRepository @Inject constructor(
                     sex = sexStr,
                     nickname = it.nickname,
                     avatar = it.avatarUrl,
-                    note = friend?.note
+                    note = friend?.note,
+                    photoOne = friend?.photoOne,
+                    photoTwo = friend?.photoTwo,
+                    photoThree = friend?.photoThree
                 )
             }
         }
@@ -46,5 +49,9 @@ class OtherUserRepository @Inject constructor(
 
     suspend fun updatePhone(userId: String, phone: String) {
         userDao.updateUserPhone(userId, phone)
+    }
+
+    suspend fun updatePhotos(friendId: String, photoOne: String?, photoTwo: String?, photoThree: String?) {
+        friendDao.updatePhotos(currentUserId, friendId, photoOne, photoTwo, photoThree)
     }
 }

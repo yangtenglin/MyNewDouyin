@@ -1,51 +1,37 @@
-package com.bytedance.mynewdouyin.ui.note
+package com.bytedance.mynewdouyin.ui.screen
 
 import android.content.Context
-import android.view.Surface
+import android.content.Intent
+import android.net.Uri
+import android.provider.MediaStore
+import android.util.Log
 import android.widget.Toast
-import androidx.compose.foundation.BorderStroke
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -53,15 +39,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.bytedance.mynewdouyin.R
+import coil3.compose.AsyncImage
 import com.bytedance.mynewdouyin.constants.SystemText
-import com.bytedance.mynewdouyin.data.model.OtherUserModel
-import com.bytedance.mynewdouyin.ui.conversation.ConversationList
-import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
 import com.bytedance.mynewdouyin.viewmodel.NoteViewModel
-import org.w3c.dom.Text
+
+private const val TAG = "NoteScreen"
 
 @Composable
 fun NoteScreen(
@@ -70,6 +53,7 @@ fun NoteScreen(
     modifier: Modifier = Modifier,
     viewModel: NoteViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
 
     LaunchedEffect(userId) {
         viewModel.setUserId(userId)
@@ -79,23 +63,56 @@ fun NoteScreen(
     val otherUser by viewModel.otherUser.collectAsState()
     val noteText by viewModel.noteText.collectAsState()
     val phoneText by viewModel.phoneText.collectAsState()
+    val photoUrls by viewModel.photoUrls.collectAsState()
     
     // 电话号码校验状态
     val isPhoneValid by remember { derivedStateOf { viewModel.isValidPhone() } }
 
-    // 当otherUser变化时，初始化noteText为当前备注名和phoneText为当前电话
+    var selectedImageIndex by remember { mutableStateOf(-1) }
+    val isUploading by viewModel.isUploading.collectAsState()
+    
+    // 初始化照片URL
     LaunchedEffect(otherUser) {
         otherUser?.let {
+            Log.d(TAG, "初始化用户数据，id: ${it.id}, note: ${it.note}, photos: ${it.photoOne}, ${it.photoTwo}, ${it.photoThree}")
             viewModel.updateNoteText(it.note ?: "")
             viewModel.updatePhoneText(it.phoneNumber ?: "")
+            viewModel.initPhotoUrls(it.photoOne, it.photoTwo, it.photoThree)
         }
+    }
+    
+    // 图片选择启动器
+    val pickImageLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        Log.d(TAG, "图片选择结果返回，resultCode: ${result.resultCode}, hasData: ${result.data != null}")
+        if (result.resultCode == android.app.Activity.RESULT_OK && result.data != null) {
+            val imageUri = result.data?.data
+            Log.d(TAG, "图片选择成功，Uri: $imageUri")
+            imageUri?.let { uri ->
+                if (selectedImageIndex != -1) {
+                    Log.d(TAG, "开始上传选择的图片，索引: $selectedImageIndex")
+                    viewModel.uploadImageToOss(context, uri, selectedImageIndex)
+                }
+            }
+        } else {
+            Log.d(TAG, "图片选择取消或失败，resultCode: ${result.resultCode}")
+        }
+    }
+    
+    // 启动图片选择
+    fun startImagePicker(index: Int) {
+        Log.d(TAG, "用户开始选择照片，索引: $index")
+        selectedImageIndex = index
+        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+        intent.type = "image/*"
+        pickImageLauncher.launch(intent)
     }
 
     Column(
         modifier =  Modifier
             .fillMaxWidth()
             .padding(vertical = 12.dp, horizontal = 16.dp),
-//        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Top(viewModel, navController)
         TitleText()
@@ -120,36 +137,118 @@ fun NoteScreen(
             onValueChange = { viewModel.updatePhoneText(it) },
             placeholderText = "请输入电话号码"
         )
-        // 电话号码错误提示
-        if (phoneText.isNotEmpty() && !isPhoneValid) {
+        
+        // 照片备注部分
+        SystemText("照片备注")
+        PhotoSection(
+            photoUrls = photoUrls,
+            onAddPhoto = { index -> startImagePicker(index) },
+            onRemovePhoto = { index -> viewModel.updatePhotoUrl(index, null) }
+        )
+        
+        // 上传状态提示
+        if (isUploading) {
             Text(
-                text = "电话号码必须是1开头且11位",
-                color = Color.Red,
-                fontSize = 12.sp,
-                modifier = Modifier.padding(start = 10.dp, top = 4.dp)
+                text = "上传中...",
+                fontSize = 14.sp,
+                color = Color(0xFF00C853),
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .align(Alignment.CenterHorizontally)
             )
         }
-        SystemText(SystemText.LABEL)
-        SystemText(SystemText.NOTE_PHOTO)
+    }
+}
+
+
+
+@Composable
+fun PhotoSection(
+    photoUrls: List<String?>,
+    onAddPhoto: (Int) -> Unit,
+    onRemovePhoto: (Int) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp, bottom = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        for (i in 0..2) {
+            val photoUrl = photoUrls[i]
+            PhotoItem(
+                url = photoUrl,
+                index = i,
+                isLastEmpty = photoUrl == null,
+                onAddPhoto = onAddPhoto,
+                onRemovePhoto = onRemovePhoto
+            )
+        }
     }
 }
 
 @Composable
-fun UserText(
-    otherUser: OtherUserModel?,
-    displayProperty: (OtherUserModel) -> String?,
-    fallbackText: String = "未知"
-    ){
-    val text = otherUser?.let { user ->
-        displayProperty(user)?.takeIf { it.isNotEmpty() }
-    } ?: fallbackText
-
-    Text(
-        text = text,
-        color = Color.Blue,
+fun PhotoItem(
+    url: String?,
+    index: Int,
+    isLastEmpty: Boolean,
+    onAddPhoto: (Int) -> Unit,
+    onRemovePhoto: (Int) -> Unit
+) {
+    Box(
         modifier = Modifier
-            .padding(top = 2.dp)
-    )
+            .size(100.dp)
+            .background(Color(0xFFF8F8F8), RoundedCornerShape(12.dp))
+            .clickable {
+                if (url == null) {
+                    Log.d(TAG, "点击空照片位置，索引: $index")
+                    onAddPhoto(index)
+                }
+            }
+    ) {
+        if (url != null) {
+            AsyncImage(
+                model = url,
+                contentDescription = "Photo ${index + 1}",
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(12.dp)),
+                contentScale = ContentScale.Crop
+            )
+            Image(
+                imageVector = Icons.Filled.Clear,
+                contentDescription = "Remove photo",
+                colorFilter = ColorFilter.tint(Color.White),
+                modifier = Modifier
+                    .size(24.dp)
+                    .background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(50.dp))
+                    .padding(4.dp)
+                    .align(Alignment.TopEnd)
+                    .clickable {
+                        Log.d(TAG, "用户点击删除照片按钮，索引: $index, 当前URL: $url")
+                        onRemovePhoto(index)
+                        Log.d(TAG, "照片删除成功，索引: $index")
+                    }
+            )
+        } else {
+            Image(
+                imageVector = Icons.Filled.Add,
+                contentDescription = "Add photo",
+                colorFilter = ColorFilter.tint(Color.Gray),
+                modifier = Modifier
+                    .size(48.dp)
+                    .align(Alignment.Center)
+            )
+            Text(
+                text = "添加照片",
+                fontSize = 12.sp,
+                color = Color.Gray,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 8.dp)
+            )
+        }
+    }
 }
 
 @Composable
@@ -231,7 +330,6 @@ fun SystemText(systemText: String){
 @Composable
 fun Top(viewModel: NoteViewModel, navController: NavController){
     val context = LocalContext.current
-    // 从viewModel收集phoneText状态
     val phoneText by viewModel.phoneText.collectAsState()
     Row(
         modifier = Modifier
@@ -242,9 +340,10 @@ fun Top(viewModel: NoteViewModel, navController: NavController){
         TextButton(
             onClick = { onCancel(context, navController) },
             contentPadding = PaddingValues(0.dp),
+            shape = RoundedCornerShape(6.dp),
             modifier = Modifier
-                .width(60.dp) // 固定宽度
-                .height(36.dp) // 固定高度
+                .width(50.dp)
+                .height(30.dp)
 
         ) {
             Text(
@@ -255,13 +354,14 @@ fun Top(viewModel: NoteViewModel, navController: NavController){
             )
         }
         Button(
-            modifier = Modifier.size(width = 60.dp, height = 36.dp),
+            modifier = Modifier.size(width = 50.dp, height = 30.dp),
             onClick = { onComplete(context, viewModel, navController) },
             enabled = (viewModel.isValidPhone() || phoneText.isEmpty()),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFF00C853),
                 disabledContainerColor = Color(0xFFA5D6A7),
             ),
+            shape = RoundedCornerShape(6.dp),
             contentPadding = PaddingValues(0.dp)
         ) {
             Text(text = "保存", color = Color.White, fontSize = 12.sp)

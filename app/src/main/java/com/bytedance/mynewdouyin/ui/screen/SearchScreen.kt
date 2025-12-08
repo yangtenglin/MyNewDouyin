@@ -1,16 +1,11 @@
-package com.bytedance.mynewdouyin.ui
+package com.bytedance.mynewdouyin.ui.screen
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
@@ -33,9 +28,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.LaunchedEffect
 import com.bytedance.mynewdouyin.data.model.ConversationModel
@@ -46,7 +40,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.ColorFilter
-import com.bytedance.mynewdouyin.ui.conversation.ConversationList
 
 @Composable
 fun SearchView(navController: NavController, viewModel: ConversationListViewModel = hiltViewModel()) {
@@ -76,7 +69,15 @@ fun SearchView(navController: NavController, viewModel: ConversationListViewMode
             navController.navigate("${NavRoutes.CONSERVATION_DETAIL_SCREEN}/${selectedConversation.otherUserId}")
         },
         onBackPress = handleBackPress,
-        navController = navController
+        navController = navController,
+        leadingIcon = {
+            Icon(
+                imageVector = Icons.Filled.Search,
+                contentDescription = "Search",
+                tint = Color(0x66000000),
+                modifier = Modifier.size(24.dp)
+            )
+        }
     )
 }
 
@@ -119,6 +120,7 @@ fun Search(
                 .semantics { traversalIndex = 0f },
             colors = SearchBarDefaults.colors(
                 containerColor = Color.Transparent,
+                dividerColor = Color.Transparent,
             ),
 
             inputField = {
@@ -155,7 +157,6 @@ fun Search(
             },
             expanded = displayExpanded,
             onExpandedChange = { expanded = it },
-
         ) {
             BackHandler(onBack = onBackPress)
 

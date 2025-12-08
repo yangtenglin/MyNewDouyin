@@ -83,6 +83,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.text)
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.foundation)
+    implementation(libs.suggestions)
     ksp("com.google.dagger:hilt-android-compiler:2.57.1")
     implementation("androidx.hilt:hilt-navigation-compose:1.3.0")
     implementation("androidx.room:room-runtime:2.8.4")
@@ -109,6 +110,7 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    implementation("com.github.Zhao-Yan-Yan:MultiStatePage:2.0.6")
     val version = "1.1.1-beta.3"
 // 图片浏览库
     implementation("com.jvziyaoyao.scale:image-viewer:$version")
@@ -119,4 +121,6 @@ dependencies {
     }
 //OpenImageCoilLib 引入Coil（2.4.0）图片引擎
     implementation ("io.github.flyjingfish:openimage-coil:2.4.8")
+    // WebView Compose 支持
+    implementation("androidx.webkit:webkit:1.14.0")
 }

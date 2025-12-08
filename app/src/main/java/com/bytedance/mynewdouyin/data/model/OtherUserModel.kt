@@ -15,6 +15,9 @@ data class OtherUserModel(
     val nickname: String,
     val avatar: String? = null,
     val note: String? = null,
+    val photoOne: String? = null,
+    val photoTwo: String? = null,
+    val photoThree: String? = null,
     val isOfficial: Boolean = false
 ){
     companion object {
@@ -35,7 +38,10 @@ data class OtherUserModel(
                 douyinNumber = user.douyinNumber,
                 avatar = user.avatarUrl,
                 sex = sexStr,
-                isOfficial = user.isStranger.not()
+                isOfficial = user.isStranger.not(),
+                photoOne = friend?.photoOne,
+                photoTwo = friend?.photoTwo,
+                photoThree = friend?.photoThree
             )
         }
     }

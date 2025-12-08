@@ -20,5 +20,8 @@ data class Friend(
     val friendId: String,
     val note: String? = null,
     val remark: String? = null,
+    val photoOne: String? = null,
+    val photoTwo: String? = null,
+    val photoThree: String? = null,
     val createdAt: Long = System.currentTimeMillis()
 )

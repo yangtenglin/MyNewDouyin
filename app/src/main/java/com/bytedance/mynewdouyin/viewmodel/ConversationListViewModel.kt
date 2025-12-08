@@ -41,6 +41,7 @@ class ConversationListViewModel @Inject constructor(
     // 分页
     private val _currentPage = MutableStateFlow(0)
     private val _hasMore = MutableStateFlow(true)
+    val hasMore: StateFlow<Boolean> = _hasMore
     
     // 消息分发器状态
     private val _isDispatcherRunning = MutableStateFlow(false) // 默认关闭
@@ -93,7 +94,6 @@ class ConversationListViewModel @Inject constructor(
                     _conversations.value += moreConversations
                     _currentPage.value = nextPage
                     _hasMore.value = moreConversations.size >= PAGE_SIZE
-                    _showToast.value = true
                 } else {
                     _hasMore.value = false
                 }
@@ -145,6 +145,13 @@ class ConversationListViewModel @Inject constructor(
             messageDispatcher.start()
         } else {
             messageDispatcher.stop()
+        }
+    }
+    
+    // 清空会话数据，用于模拟无数据情况
+    fun clearConversations() {
+        viewModelScope.launch {
+            _conversations.value = emptyList()
         }
     }
 }

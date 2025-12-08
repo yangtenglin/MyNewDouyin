@@ -1,4 +1,4 @@
-package com.bytedance.mynewdouyin.ui.conversation
+package com.bytedance.mynewdouyin.ui.screen
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bytedance.mynewdouyin.R
 import com.bytedance.mynewdouyin.data.model.ConversationModel
+import com.bytedance.mynewdouyin.ui.statelayout.NetworkError
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
@@ -51,6 +52,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
+import com.bytedance.mynewdouyin.ui.statelayout.EmptyState
 
 
 @Composable
@@ -104,25 +106,40 @@ fun ConversationPullToRefresh(
     onLoadMore: () -> Unit,
     onRefresh: () -> Unit,
     searchKeyword: String = "",
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isConnected: Boolean = true,
+    hasMore: Boolean = true
 ) {
     val refreshKey = remember { mutableStateOf(0) }
-    PullToRefreshBox(
-        isRefreshing = isRefreshing,
-        onRefresh = {
-            refreshKey.value++
-            onRefresh()
-        },
-        modifier = modifier
-    ) {
-        ConversationList(
-            items = items,
-            isLoading = isLoading,
-            searchKeyword = searchKeyword,
-            onItemClick = onItemClick,
-            onAvatarClick = onAvatarClick,
-            onLoadMore = onLoadMore,
-            refreshKey = refreshKey.value
+    
+    if (isConnected) {
+        PullToRefreshBox(
+            isRefreshing = isRefreshing,
+            onRefresh = {
+                refreshKey.value++
+                onRefresh()
+            },
+            modifier = modifier
+        ) {
+            ConversationList(
+                items = items,
+                isLoading = isLoading,
+                searchKeyword = searchKeyword,
+                onItemClick = onItemClick,
+                onAvatarClick = onAvatarClick,
+                onLoadMore = onLoadMore,
+                refreshKey = refreshKey.value,
+                hasMore = hasMore
+            )
+        }
+    } else {
+        NetworkError(
+            modifier = modifier,
+            onRetry = {
+                refreshKey.value++
+                onRefresh()
+            },
+            isLoading = isRefreshing
         )
     }
 }
@@ -135,7 +152,8 @@ fun ConversationList(
     onItemClick: (String) -> Unit,
     onAvatarClick: (String) -> Unit,
     onLoadMore: () -> Unit,
-    refreshKey: Int = 0
+    refreshKey: Int = 0,
+    hasMore: Boolean = true
 ) {
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -160,29 +178,52 @@ fun ConversationList(
         state = listState,
         modifier = Modifier.fillMaxSize()
     ) {
-        items(
-            items = items,
-            key = { "${it.conversationId}_$refreshKey" }
-        ) { item ->
-            ConversationRow(
-                item = item, 
-                searchKeyword = searchKeyword,
-                onItemClick = { onItemClick(item.otherUserId) },
-                onAvatarClick = { onAvatarClick(item.otherUserId) }
-            )
-            ConversationHorizontalDivider()
-        }
-        
-        // 底部加载指示器
-        if (isLoading) {
+        if (items.isEmpty() && !isLoading) {
             item {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
+                EmptyState(
+                    modifier = Modifier.fillParentMaxSize(),
+                    onRetry = {}
+                )
+            }
+        } else {
+            items(
+                items = items,
+                key = { "${it.conversationId}_$refreshKey" }
+            ) { item ->
+                ConversationRow(
+                    item = item, 
+                    searchKeyword = searchKeyword,
+                    onItemClick = { onItemClick(item.otherUserId) },
+                    onAvatarClick = { onAvatarClick(item.otherUserId) }
+                )
+                ConversationHorizontalDivider()
+            }
+
+            if (isLoading) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                }
+            } else if (!hasMore && items.isNotEmpty()) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "没有更多数据了",
+                            fontSize = 14.sp,
+                            color = Color.Gray
+                        )
+                    }
                 }
             }
         }

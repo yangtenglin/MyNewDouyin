@@ -30,4 +30,7 @@ interface FriendDao {
 
     @Query("UPDATE friend SET note = :note WHERE ownerId = :ownerId AND friendId = :friendId")
     suspend fun updateNote(ownerId: String, friendId: String, note: String)
+
+    @Query("UPDATE friend SET photoOne = :photoOne, photoTwo = :photoTwo, photoThree = :photoThree WHERE ownerId = :ownerId AND friendId = :friendId")
+    suspend fun updatePhotos(ownerId: String, friendId: String, photoOne: String?, photoTwo: String?, photoThree: String?)
 }

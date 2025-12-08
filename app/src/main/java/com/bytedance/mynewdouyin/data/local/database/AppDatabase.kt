@@ -16,11 +16,12 @@ import com.bytedance.mynewdouyin.data.local.database.entity.Conversation
 import com.bytedance.mynewdouyin.data.local.database.entity.Message
 import com.bytedance.mynewdouyin.data.local.database.entity.User
 import com.bytedance.mynewdouyin.data.local.database.entity.Friend
+import com.bytedance.mynewdouyin.data.local.database.migration.DatabaseMigrations.MIGRATION_8_9
 import kotlin.concurrent.Volatile
 
 @Database(
     entities = [Message::class, User::class, Conversation::class, Friend::class],
-    version =  8,
+    version =  9,
     exportSchema = false
 )
 
@@ -37,12 +38,13 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
+                val instance = databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "app_database.db"
                 )
-                    .fallbackToDestructiveMigration() //TODO: 临时迁移
+                    .addMigrations(MIGRATION_8_9)
+                    .fallbackToDestructiveMigration(false)
                     .build()
                 INSTANCE = instance
                 instance

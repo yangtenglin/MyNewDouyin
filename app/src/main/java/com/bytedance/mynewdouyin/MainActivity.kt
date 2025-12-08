@@ -8,24 +8,24 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.bytedance.mynewdouyin.constants.NavRoutes
 import com.bytedance.mynewdouyin.data.local.database.AppDatabase
-import com.bytedance.mynewdouyin.ui.ConversationDetailScreen
-import com.bytedance.mynewdouyin.ui.CuteDoubaoScreen
-import com.bytedance.mynewdouyin.ui.SearchView
-import com.bytedance.mynewdouyin.ui.message.MessageScreen
-import com.bytedance.mynewdouyin.ui.note.NoteScreen
-import com.bytedance.mynewdouyin.ui.profile.ProfileScreen
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.bytedance.mynewdouyin.ui.screen.ConversationDetailScreen
+import com.bytedance.mynewdouyin.ui.screen.CuteDoubaoScreen
+import com.bytedance.mynewdouyin.ui.screen.DataDashboardScreen
+import com.bytedance.mynewdouyin.ui.screen.SearchView
+import com.bytedance.mynewdouyin.ui.screen.MessageScreen
+import com.bytedance.mynewdouyin.ui.screen.NoteScreen
+import com.bytedance.mynewdouyin.ui.screen.ProfileScreen
 import com.bytedance.mynewdouyin.ui.theme.MyNewDouyinTheme
+import com.bytedance.mynewdouyin.viewmodel.ConversationListViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -88,6 +88,14 @@ class MainActivity : ComponentActivity() {
                         }
                         composable(NavRoutes.CUTE_DOUBAO_SCREEN) {
                             CuteDoubaoScreen(navController = navController)
+                        }
+                        composable(NavRoutes.DATA_DASHBOARD_SCREEN) {
+                            val viewModel: ConversationListViewModel = hiltViewModel()
+                            val conversations by viewModel.conversations.collectAsState()
+                            DataDashboardScreen(
+                                conversations = conversations,
+                                navController = navController
+                            )
                         }
                     }
                 }
